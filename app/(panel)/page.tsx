@@ -1,0 +1,94 @@
+'use client';
+
+import Link from 'next/link';
+import { QueryState } from '@/components/common/query-state';
+import { StatCard } from '@/components/common/stat-card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
+import { formatLastActivity, percentChange } from '@/lib/format';
+
+const STATUS = {
+  ok: { dot: 'bg-emerald-500', label: 'OK' },
+  warning: { dot: 'bg-amber-500', label: 'Advertencia' },
+  error: { dot: 'bg-red-500', label: 'Error' },
+} as const;
+
+export default function HomePage() {
+  const overview = useOverview();
+  const atRisk = useClubs({ atRisk: true });
+  const checks = useSystemChecks();
+  const s = overview.data;
+  const change = s ? percentChange(s.bookingsLast7d, s.bookingsPrev7d) : null;
+
+  return (
+    <div className="flex flex-col gap-8">
+      <h1 className="text-2xl font-semibold">Inicio</h1>
+
+      <QueryState isLoading={overview.isLoading} error={overview.error} onRetry={() => overview.refetch()} />
+      {s && (
+        <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen">
+          <StatCard
+            label="Clubes activos + pilotos"
+            value={String(s.activeClubs + s.pilotClubs)}
+            hint={`${s.pilotClubs} en piloto`}
+          />
+          <StatCard
+            label="Reservas últimos 7 días"
+            value={String(s.bookingsLast7d)}
+            hint={change === null ? 'Sin semana anterior' : `${change > 0 ? '+' : ''}${change}% vs semana anterior`}
+          />
+          <StatCard label="Reservas online (30 días)" value={`${s.onlineShare30d}%`} hint="El resto se cargó a mano" />
+          <StatCard label="Clubes en riesgo" value={String(s.atRiskClubs)} hint="7+ días sin usar el panel" />
+        </section>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Clubes en riesgo de abandono</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2 text-sm">
+            <QueryState isLoading={atRisk.isLoading} error={atRisk.error} onRetry={() => atRisk.refetch()} />
+            {atRisk.data?.items.length === 0 && (
+              <p className="text-muted-foreground">Todos los clubes usaron el panel en los últimos 7 días.</p>
+            )}
+            {atRisk.data?.items.map((c) => (
+              <Link
+                key={c.id}
+                href={`/clubes/${c.id}`}
+                className="flex justify-between rounded-md px-2 py-1.5 hover:bg-muted"
+              >
+                <span className="font-medium">{c.name}</span>
+                <span className="text-muted-foreground">último uso {formatLastActivity(c.lastPanelActivityAt)}</span>
+              </Link>
+            ))}
+            {atRisk.data && atRisk.data.total > atRisk.data.items.length && (
+              <Link href="/clubes" className="px-2 text-muted-foreground hover:underline">
+                Ver los {atRisk.data.total} clubes en riesgo
+              </Link>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Estado del sistema</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2 text-sm">
+            <QueryState isLoading={checks.isLoading} error={checks.error} onRetry={() => checks.refetch()} />
+            {checks.data?.map((c) => (
+              <div key={c.key} className="flex items-start gap-2">
+                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${STATUS[c.status].dot}`} aria-hidden />
+                <span className="w-40 shrink-0 font-medium">
+                  {c.label}
+                  <span className="sr-only"> — {STATUS[c.status].label}</span>
+                </span>
+                <span className="text-muted-foreground">{c.detail}</span>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

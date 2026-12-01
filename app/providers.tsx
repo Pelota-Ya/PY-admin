@@ -1,0 +1,20 @@
+'use client';
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Toaster } from 'sonner';
+import { ApiError } from '@/lib/api-client';
+
+// Reintenta solo errores de red o del servidor; un 4xx no se arregla reintentando.
+const retry = (failureCount: number, error: Error) =>
+  failureCount < 1 && !(error instanceof ApiError && error.status >= 400 && error.status < 500);
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, retry } } }));
+  return (
+    <QueryClientProvider client={client}>
+      {children}
+      <Toaster richColors position="bottom-right" />
+    </QueryClientProvider>
+  );
+}

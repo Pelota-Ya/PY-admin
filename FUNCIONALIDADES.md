@@ -1,0 +1,140 @@
+# Cancha Ya Admin — funcionalidades
+
+El panel interno del equipo de Cancha Ya. Desde acá se dan de alta los clubes, se les da soporte, se cobra y se controla que la plataforma funcione. **No lo usan los clubes ni los jugadores.**
+
+Prioridad pensada para la etapa actual: salir con 2 o 3 clubes piloto, después cobrar y después crecer.
+
+- **MVP:** lo necesario para atender a los pilotos sin entrar a la base de datos a mano.
+- **Fase 2:** cobrar y vender.
+- **Fase 3:** escalar a muchos clubes y al buscador entre clubes.
+
+Estado: `[ ]` pendiente · `[~]` maqueta con datos de ejemplo · `[x]` hecho y conectado a la API.
+
+---
+
+## 1. Acceso y seguridad del equipo · MVP
+
+Es el sistema con más poder de toda la plataforma: puede ver los datos de todos los clubes y jugadores. Se protege más que nada.
+
+- [~] Login con email y contraseña **+ segundo factor obligatorio** (app de autenticación, TOTP).
+- [ ] Sesión en cookie httpOnly emitida por la API, con duración corta (8 h) y cierre por inactividad.
+- [ ] Roles de plataforma, separados de los roles de club:
+  - `superadmin`: todo (los socios).
+  - `support`: clubes, soporte y comunicaciones. No ve cobros ni configuración.
+  - `sales`: ventas y la lista de clubes en solo lectura.
+- [ ] Cerrar todas las sesiones de una persona del equipo.
+- [ ] Opcional: limitar el acceso a IPs conocidas.
+
+## 2. Inicio · MVP
+
+- [~] Números del momento: clubes activos y en piloto, reservas de los últimos 7 días contra la semana anterior, % de reservas online y clubes en riesgo.
+- [~] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
+- [~] Estado del sistema resumido.
+- [ ] Actividad reciente: clubes nuevos, primera reserva online de un club, cancelaciones de suscripción.
+
+## 3. Clubes · MVP
+
+- [~] Lista con buscador y filtros por estado: Contacto · Configurando · Piloto · Activo · Suspendido · Dio de baja.
+- [~] Por club: reservas de 7 días, % online, último uso del panel y alerta si está en riesgo.
+- [~] Ficha del club: datos, dueño, plan, uso y **checklist de onboarding** (datos y slug → canchas → horarios y precios → usuario del dueño → link en WhatsApp Business → primera reserva online).
+- [ ] **Alta asistida de un club** (wizard): datos, slug (verificando que esté libre), canchas, franjas de precio y usuario del dueño. Pensado para hacerlo sentado con el encargado en la primera visita.
+- [ ] Editar datos, slug y zona horaria del club.
+- [ ] Generar el **material de lanzamiento**: link, QR para imprimir en el club y el texto para la respuesta automática de WhatsApp Business.
+- [ ] Usuarios del club: invitar dueño o encargado, cambiar el rol, desactivar.
+- [ ] Suspender o reactivar un club, **siempre con motivo**. Un club suspendido no recibe reservas nuevas y su link muestra un aviso.
+- [ ] Notas internas por club (historial de visitas y llamadas).
+- [ ] Cambiar de estado: contacto → configurando → piloto → activo.
+
+## 4. Soporte · MVP
+
+Lo que más se va a usar en el día a día con los pilotos.
+
+- [ ] Buscar una reserva por código (LA-4F2K), teléfono del jugador o club.
+- [ ] Ver la agenda de un club en solo lectura.
+- [ ] Cancelar o mover una reserva a pedido del club, con motivo.
+- [ ] Resetear la contraseña de un encargado (envía un link, nunca muestra la contraseña).
+- [ ] **"Entrar como el club"** (impersonación): ver el panel tal como lo ve el encargado, para guiarlo por teléfono. Solo lectura por defecto, siempre auditado y con un banner visible.
+- [ ] Ver y resolver conflictos de turnos fijos de cualquier club.
+- [ ] Reenviar la confirmación de una reserva al jugador.
+
+## 5. Auditoría · MVP
+
+- [ ] Registro de **toda** acción que cambia datos desde el admin: quién, cuándo, qué club, qué cambió (antes y después) y el motivo.
+- [ ] Registro de impersonaciones (inicio, fin y qué se hizo).
+- [ ] Filtros por persona del equipo, club, tipo de acción y fecha.
+- [ ] Exportar a CSV.
+- Regla: los registros no se editan ni se borran.
+
+## 6. Sistema · MVP
+
+- [~] Estado de la API y de la base de datos.
+- [~] Última corrida del job que agenda los turnos fijos, con conflictos pendientes.
+- [~] Avisos a clubes fallidos (email o WhatsApp).
+- [ ] Errores recientes de la API (últimas 24 h, agrupados).
+- [ ] Versión desplegada de cada repo y fecha del deploy.
+- [ ] Botones de mantenimiento: volver a correr el job de turnos fijos o reenviar avisos fallidos.
+
+## 7. Configuración · MVP
+
+- [ ] Equipo de Cancha Ya: alta, rol, baja y su segundo factor.
+- [ ] Catálogo de deportes (fútbol 5/7/11, pádel, tenis, vóley, handball, básquet…).
+- [ ] Valores por defecto para clubes nuevos: ventana de reserva (14 días), anticipación mínima (30 min), horas para cancelar (3 h) y máximo de reservas futuras por teléfono (3).
+- [ ] **Funciones por club (feature flags)**: activar algo nuevo solo en un piloto antes de abrirlo a todos.
+
+---
+
+## 8. Suscripciones y cobros · Fase 2
+
+- [ ] Planes: nombre, precio mensual, límite de canchas y qué funciones incluye.
+- [ ] Período de prueba y fecha de fin del piloto, con aviso automático 7 días antes.
+- [ ] Registrar pagos manuales (transferencia o efectivo) y, después, cobro automático con suscripciones de Mercado Pago.
+- [ ] Clubes con pago vencido: recordatorio, días de gracia y suspensión automática con aviso.
+- [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).
+- [ ] Ingresos del mes (MRR), altas, bajas y proyección.
+
+## 9. Ventas · Fase 2
+
+- [ ] Pipeline de clubes: contacto → visita → demo → piloto → cliente → baja, con motivo de pérdida.
+- [ ] Notas de cada visita (se conecta con la skill `/investigacion-ux`): qué usan hoy, qué les duele y cuántas canchas tienen.
+- [ ] Próximo paso con fecha y responsable, más recordatorios.
+- [ ] Convertir un contacto en club con un clic (arranca el wizard de alta con los datos ya cargados).
+- [ ] Mapa de clubes de la zona: clientes y prospectos.
+
+## 10. Comunicaciones · Fase 2
+
+- [ ] Anuncios que aparecen dentro del panel de los clubes (por ejemplo, "Nueva función: turnos fijos").
+- [ ] Novedades (changelog) visibles para los clubes.
+- [ ] Plantillas de WhatsApp para onboarding, recordatorio de pago y reactivación.
+- [ ] Encuesta de satisfacción (NPS) a los encargados cada 3 meses.
+
+## 11. Pagos de los clubes (señas) · Fase 2
+
+Cuando las señas con Mercado Pago estén activas:
+
+- [ ] Clubes con su cuenta de Mercado Pago conectada y su estado.
+- [ ] Webhooks fallidos y reintentos.
+- [ ] Buscar un pago y ver su estado real en Mercado Pago.
+- [ ] Asistir en reembolsos (el club cobra a su cuenta; Cancha Ya no toca la plata).
+
+---
+
+## 12. Escalar · Fase 3
+
+- [ ] **Buscador entre clubes (marketplace):** moderar qué clubes aparecen, sus fotos, ubicación y horarios.
+- [ ] Reseñas: moderación y denuncias.
+- [ ] Jugadores: buscar por teléfono, ver su historial y bloquear abusos (reservas falsas o no-shows repetidos).
+- [ ] **Datos personales (Ley 25.326):** exportar o borrar los datos de un jugador a pedido.
+- [ ] Métricas de producto: embudo de reserva (vio el club → eligió horario → confirmó), por club y en general.
+- [ ] Exportes y reportes programados por email.
+- [ ] Clubes con varias sedes y franquicias.
+
+---
+
+## Qué necesita la API (cancha-ya-api)
+
+Todo vive bajo `/admin/**`, con un guard propio (`PlatformRoleGuard`) **separado** del de los clubes:
+
+- `users.platform_role` (null para los encargados de club) + 2FA (`totp_secret` cifrado).
+- Tablas nuevas: `admin_audit_log`, `club_notes`, `club_lifecycle` (o columna `lifecycle` en `clubs`), `feature_flags`. En Fase 2: `plans`, `subscriptions`, `invoices`, `leads`.
+- Endpoints del MVP: `GET /admin/stats/overview`, `GET /admin/clubs`, `GET /admin/clubs/:id`, `POST /admin/clubs` (wizard), `PATCH /admin/clubs/:id`, `POST /admin/clubs/:id/suspend`, `GET /admin/bookings/search`, `POST /admin/impersonate/:clubId`, `GET /admin/audit`, `GET /admin/system/checks`.
+- Toda escritura pasa por un `AdminAuditInterceptor` que guarda el registro de auditoría en la misma transacción.

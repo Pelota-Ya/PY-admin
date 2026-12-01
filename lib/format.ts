@@ -1,0 +1,48 @@
+import { TZDate } from '@date-fns/tz';
+import { differenceInCalendarDays, isValid } from 'date-fns';
+import type { ClubLifecycle, Sport } from '@/lib/types/admin';
+
+export const ARG_TZ = 'America/Argentina/Buenos_Aires';
+
+/** Días calendario entre dos instantes, contados en hora argentina. null si la fecha es inválida. */
+export function calendarDaysSince(iso: string, now: Date = new Date()): number | null {
+  const date = new Date(iso);
+  if (!isValid(date)) return null;
+  return differenceInCalendarDays(new TZDate(now, ARG_TZ), new TZDate(date, ARG_TZ));
+}
+
+/** "hoy", "ayer", "hace 9 días", "nunca" o "fecha inválida". */
+export function formatLastActivity(iso: string | null, now: Date = new Date()): string {
+  if (!iso) return 'nunca';
+  const days = calendarDaysSince(iso, now);
+  if (days === null) return 'fecha inválida';
+  if (days <= 0) return 'hoy';
+  if (days === 1) return 'ayer';
+  return `hace ${days} días`;
+}
+
+export function percentChange(current: number, previous: number): number | null {
+  if (previous === 0) return null;
+  return Math.round(((current - previous) / previous) * 100);
+}
+
+export const LIFECYCLE_LABEL: Record<ClubLifecycle, string> = {
+  lead: 'Contacto',
+  onboarding: 'Configurando',
+  pilot: 'Piloto',
+  active: 'Activo',
+  suspended: 'Suspendido',
+  churned: 'Dio de baja',
+};
+
+export const SPORT_LABEL: Record<Sport, string> = {
+  futbol5: 'Fútbol 5',
+  futbol7: 'Fútbol 7',
+  futbol11: 'Fútbol 11',
+  padel: 'Pádel',
+  tenis: 'Tenis',
+  voley: 'Vóley',
+  handball: 'Handball',
+  basquet: 'Básquet',
+  otro: 'Otro',
+};
