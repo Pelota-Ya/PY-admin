@@ -5,7 +5,7 @@ Backoffice interno del equipo de Cancha Ya: clubes, soporte, auditoría, sistema
 ```bash
 nvm use 24
 npm install
-cp .env.example .env.local   # poné NEXT_PUBLIC_API_MOCKS=true para ver las pantallas con datos de ejemplo
+cp .env.example .env.local
 npm run dev                  # http://localhost:3003
 ```
 

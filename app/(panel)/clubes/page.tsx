@@ -1,9 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { ClubsTable } from '@/components/clubs/clubs-table';
 import { QueryState } from '@/components/common/query-state';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
 import { LIFECYCLE_LABEL } from '@/lib/format';
@@ -31,6 +32,9 @@ export default function ClubsPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      <Link href="/clubes/nuevo" className={cn(buttonVariants(), 'h-12 text-base md:self-start md:px-6')}>
+        Nuevo club
+      </Link>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Clubes</h1>
@@ -46,7 +50,7 @@ export default function ClubsPage() {
           <span className="sr-only">Buscar club</span>
           <Input
             id="club-search"
-            placeholder="Buscar por nombre o slug"
+            placeholder="Buscar por nombre, link o localidad"
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
