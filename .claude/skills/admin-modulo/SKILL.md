@@ -18,5 +18,4 @@ argument-hint: [módulo o funcionalidad]
    - Pantalla en `app/(panel)/<módulo>/`: reemplazar `ModulePlaceholder`. Componentes del módulo en `components/<módulo>/`. Ningún archivo de más de ~200 líneas.
    - Estados: `QueryState` para carga y error, mensaje de vacío propio, tablas dentro de `overflow-x-auto`.
    - Acciones que cambian datos: seguir la skill `accion-sensible`.
-   - Borrar el mock del recurso en `lib/mocks/` cuando el endpoint real exista.
 4. **Cerrar:** quitar `features` del módulo en `lib/navigation.ts` si ya no es placeholder, marcar `[x]` en `FUNCIONALIDADES.md`, correr `npm run lint && npm run typecheck && npm test && npm run build`, y pasar `code-reviewer` (y `security-reviewer` si toca auth, impersonación o datos personales).

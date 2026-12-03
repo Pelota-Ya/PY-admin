@@ -1,0 +1,67 @@
+'use client';
+
+import { Plus } from 'lucide-react';
+import { useState } from 'react';
+import { CourtForm } from '@/components/clubs/court-form';
+import { Button } from '@/components/ui/button';
+import { SPORT_LABEL } from '@/lib/format';
+import { describeDays, toTime } from '@/lib/schemas/court';
+import type { AdminClubDetail } from '@/lib/types/admin';
+
+const pesos = new Intl.NumberFormat('es-AR');
+
+export function CourtsSection({ club, canEdit }: { club: AdminClubDetail; canEdit: boolean }) {
+  /** id de la cancha que se edita, 'new' para el alta, o null. Un club recién creado arranca en el alta. */
+  const [editing, setEditing] = useState<string | null>(canEdit && club.courts.length === 0 ? 'new' : null);
+  const close = () => setEditing(null);
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="courts-title">
+      <h2 id="courts-title" className="text-lg font-semibold">
+        Canchas
+      </h2>
+      {club.courts.map((c) =>
+        editing === c.id ? (
+          <CourtForm key={c.id} club={club} court={c} onDone={close} />
+        ) : (
+          <div key={c.id} className="flex items-start justify-between gap-3 rounded-lg border p-4">
+            <div className="min-w-0 text-sm">
+              <p className="text-base font-medium">
+                {c.name}
+                {!c.active && <span className="font-normal text-muted-foreground"> · no se puede reservar</span>}
+              </p>
+              <p className="text-muted-foreground">
+                {SPORT_LABEL[c.sportCode]} · {c.slotMinutes} min{c.description ? ` · ${c.description}` : ''}
+              </p>
+              <ul className="mt-2 tabular-nums">
+                {c.schedule.map((b) => (
+                  <li key={`${b.days}-${b.startMinute}`}>
+                    {describeDays(b.days)}, {toTime(b.startMinute)} a {toTime(b.endMinute)}: ${pesos.format(b.price)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {canEdit && !editing && (
+              <Button
+                variant="outline"
+                className="h-10"
+                aria-label={`Editar ${c.name}`}
+                onClick={() => setEditing(c.id)}
+              >
+                Editar
+              </Button>
+            )}
+          </div>
+        ),
+      )}
+      {canEdit &&
+        (editing === 'new' ? (
+          <CourtForm club={club} onDone={close} />
+        ) : editing ? null : (
+          <Button variant="outline" className="h-12 text-base" onClick={() => setEditing('new')}>
+            <Plus aria-hidden /> Agregar cancha
+          </Button>
+        ))}
+    </section>
+  );
+}

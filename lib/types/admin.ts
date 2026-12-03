@@ -32,18 +32,67 @@ export interface AdminClubSummary {
 }
 
 export interface OnboardingStep {
-  key: 'club_data' | 'courts' | 'price_rules' | 'owner_user' | 'whatsapp_link' | 'first_booking';
+  key: string;
   label: string;
   done: boolean;
 }
 
 export interface AdminClubDetail extends AdminClubSummary {
   address: string;
+  phone: string | null;
   timezone: string;
-  ownerName: string | null;
-  ownerPhone: string | null;
-  onboarding: OnboardingStep[];
+  cancellationHours: number;
+  /** Internas del equipo: el club no las ve. */
   notes: string | null;
+  owners: { id: string; name: string; email: string; phone: string | null }[];
+  courts: AdminCourt[];
+  onboarding: OnboardingStep[];
+}
+
+/** Un horario con su precio, para los días que lo comparten. 0 = domingo. endMinute <= startMinute cruza la medianoche. */
+export interface ScheduleBlock {
+  days: number[];
+  startMinute: number;
+  endMinute: number;
+  price: number;
+}
+
+export interface CourtInput {
+  name: string;
+  description?: string;
+  sportCode: Sport;
+  slotMinutes: number;
+  schedule: ScheduleBlock[];
+}
+
+export interface AdminCourt extends Omit<CourtInput, 'description'> {
+  id: string;
+  description: string | null;
+  active: boolean;
+}
+
+export interface OwnerInput {
+  name: string;
+  email: string;
+  phone?: string;
+  password?: string;
+}
+
+export interface ClubInput {
+  name: string;
+  slug: string;
+  address: string;
+  city: string;
+  phone?: string;
+  cancellationHours: number;
+  notes?: string;
+}
+
+export interface AdminMe {
+  id: string;
+  name: string;
+  email: string;
+  platformRole: PlatformRole;
 }
 
 export interface PlatformStats {

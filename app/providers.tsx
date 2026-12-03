@@ -14,7 +14,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={client}>
       {children}
-      <Toaster richColors position="bottom-right" />
+      {/* Arriba: en el celular, abajo tapa los botones de guardar. */}
+      <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
 }

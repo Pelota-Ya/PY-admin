@@ -16,7 +16,7 @@ Next.js 15.5 (App Router, **webpack**) + React 19 + TypeScript estricto · Tailw
 app/
 ├── layout.tsx            raíz (fuentes en <html>, Providers)
 ├── providers.tsx         QueryClient + Toaster
-├── login/                login del equipo (email + contraseña + código 2FA)
+├── login/                login del equipo (email + contraseña; falta el 2FA)
 └── (panel)/              todo lo autenticado: sidebar + contenido
     ├── page.tsx          Inicio
     ├── clubes/           lista y ficha [id]
@@ -33,14 +33,14 @@ lib/
 ├── types/admin.ts        tipos del contrato
 ├── navigation.ts         módulos del menú (fase, roles, funcionalidades)
 ├── format.ts (+ .test)   fechas en hora argentina, etiquetas, riesgo de abandono
-└── mocks/                datos de EJEMPLO (solo con NEXT_PUBLIC_API_MOCKS=true)
+└── schemas/              formularios (zod) y su conversión a lo que espera la API
 middleware.ts             redirige a /login sin cookie cy_admin_session
 ```
 
 ## Comandos
 
 ```bash
-npm run dev        # http://localhost:3003  (con .env.local: NEXT_PUBLIC_API_MOCKS=true para ver datos de ejemplo)
+npm run dev        # http://localhost:3003 (necesita la API en 3001 y un usuario: `npm run admin:create` en cancha-ya-api)
 npm run build
 npm run lint && npm run typecheck && npm test
 ```
@@ -52,10 +52,10 @@ npm run lint && npm run typecheck && npm test
 - **Toda acción que modifica datos pide motivo** y queda en la auditoría (la API la guarda; la UI pide el motivo en el formulario de confirmación).
 - **Acciones destructivas** (suspender club, cancelar reserva, impersonar): diálogo de confirmación con el nombre del club escrito o un motivo obligatorio. Nunca un clic directo.
 - **Datos personales:** mostrar teléfonos de jugadores solo donde hace falta (soporte), nunca en listados masivos ni exportes sin necesidad.
-- **Mocks:** `lib/mocks/` existe solo hasta que la API tenga `/admin/**`. Al conectar un módulo, borrar su mock. Se activan solo con `NEXT_PUBLIC_API_MOCKS=true` **y** en `npm run dev` (`lib/mocks/is-mock-mode.ts`); en un build de producción quedan apagados y `next.config.ts` corta el build si la variable aparece en Vercel.
-- **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API; `lib/mocks/risk.ts` es solo la réplica para los mocks, con sus tests, para copiar al spec de la API.
+- **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API.
 - **Sesión vencida:** un 401 de la API redirige a `/login?next=…`. El login, al conectarlo, solo redirige a `next` si es una ruta interna (open redirect).
 - **Desktop primero** (es la excepción a la regla mobile-first de la raíz: se usa en la compu), pero tiene que poder usarse en el celular para urgencias: navegación en fila horizontal, tablas con scroll propio.
+- **Excepción: el alta de un club es mobile-first.** Se completa en el celular durante la visita de venta: campos de `components/common/field.tsx`, guardado por partes y nada que se pierda si se corta la señal.
 - Al implementar un módulo planificado: reemplazar su `ModulePlaceholder`, sacar sus `features` de `navigation.ts` y marcar el checkbox en `FUNCIONALIDADES.md`.
 
 ## Skills de este repo

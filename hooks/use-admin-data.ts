@@ -1,13 +1,31 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import {
+  adminAuthService,
   adminClubsService,
   adminStatsService,
   adminSystemService,
   type ClubListFilters,
 } from '@/lib/services/admin.service';
+import type { AdminClubDetail } from '@/lib/types/admin';
+
+export const useMe = () => useQuery({ queryKey: ['admin', 'me'], queryFn: adminAuthService.me, staleTime: 5 * 60_000 });
+
+/** Guardar algo de un club: la respuesta es la ficha nueva, así la pantalla queda al día sin volver a pedirla. */
+export function useSaveClub<T>(save: (input: T) => Promise<AdminClubDetail>, onSaved: (club: AdminClubDetail) => void) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: save,
+    onSuccess: (club) => {
+      qc.setQueryData(['admin', 'club', club.id], club);
+      void qc.invalidateQueries({ queryKey: ['admin', 'clubs'] });
+      void qc.invalidateQueries({ queryKey: ['admin', 'overview'] });
+      onSaved(club);
+    },
+  });
+}
 
 /** Mantiene la tabla anterior mientras llega la nueva (búsqueda, filtros, páginas). */
 export const useClubs = (filters: ClubListFilters) =>
