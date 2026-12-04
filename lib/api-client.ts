@@ -26,14 +26,16 @@ export async function api<T>(path: string, { timeoutMs = 10_000, signal, ...init
       headers: { 'Content-Type': 'application/json', ...init.headers },
     });
   } catch (e) {
-    if (timeout.aborted) throw new ApiError(0, 'TIMEOUT', 'La API tardó demasiado en responder. Probá de nuevo.');
+    if (timeout.aborted)
+      throw new ApiError(0, 'TIMEOUT', 'Tardó demasiado en responder. Revisá la señal y probá de nuevo.');
     if (signal?.aborted) throw e;
-    throw new ApiError(0, 'NETWORK', 'No hay conexión con la API. Revisá que esté levantada.');
+    throw new ApiError(0, 'NETWORK', 'No hay conexión. Revisá la señal y probá de nuevo.');
   }
 
   if (res.status === 401 && typeof window !== 'undefined' && window.location.pathname !== '/login') {
     const next = window.location.pathname + window.location.search;
-    window.location.assign(`/login?next=${encodeURIComponent(next)}`);
+    // vencida: el login avisa por qué volvió a pedir los datos.
+    window.location.assign(`/login?next=${encodeURIComponent(next)}&vencida=1`);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -43,6 +45,6 @@ export async function api<T>(path: string, { timeoutMs = 10_000, signal, ...init
   try {
     return (await res.json()) as T;
   } catch {
-    throw new ApiError(res.status, 'BAD_RESPONSE', 'La API respondió algo que no esperábamos.');
+    throw new ApiError(res.status, 'BAD_RESPONSE', 'Algo salió mal. Probá de nuevo en un rato.');
   }
 }

@@ -9,6 +9,8 @@ import { FormError } from '@/components/common/field';
 import { Button } from '@/components/ui/button';
 import { useSaveClub } from '@/hooks/use-admin-data';
 import { EMPTY_OWNER, type OwnerForm, ownerSchema, toOwnerInput } from '@/lib/schemas/club';
+import { ApiError } from '@/lib/api-client';
+import { OWNER_FIELD } from '@/lib/server-fields';
 import { adminClubsService } from '@/lib/services/admin.service';
 import type { AdminClubDetail } from '@/lib/types/admin';
 
@@ -47,19 +49,31 @@ function AddOwner({ clubId, onDone }: { clubId: string; onDone: () => void }) {
   const form = useForm<OwnerForm>({ resolver: zodResolver(ownerSchema), defaultValues: EMPTY_OWNER });
   const save = useSaveClub(
     (v: OwnerForm) => adminClubsService.addOwner(clubId, toOwnerInput(v)),
-    () => {
-      toast.success('Dueño agregado');
+    (club) => {
+      // Si el email ya tenía usuario, la API lo suma con SU nombre: se avisa si no es el que se escribió.
+      const typed = form.getValues();
+      const added = club.owners.find((o) => o.email.toLowerCase() === typed.ownerEmail.trim().toLowerCase());
+      if (added && added.name.trim() !== typed.ownerName.trim())
+        toast.success(`Dueño agregado. Ya tenía usuario: figura como «${added.name}».`);
+      else toast.success('Dueño agregado');
       onDone();
     },
   );
   return (
     <form
-      onSubmit={form.handleSubmit((v) => save.mutate(v))}
+      onSubmit={form.handleSubmit((v) =>
+        save.mutate(v, {
+          onError: (err) => {
+            const field = err instanceof ApiError ? OWNER_FIELD[err.code] : undefined;
+            if (field) form.setError(field, { message: err.message }, { shouldFocus: true });
+          },
+        }),
+      )}
       noValidate
       className="flex flex-col gap-4 rounded-lg border p-4"
     >
       <OwnerFields form={form} />
-      <FormError error={save.error} />
+      <FormError error={save.error instanceof ApiError && OWNER_FIELD[save.error.code] ? null : save.error} />
       <div className="grid grid-cols-2 gap-3">
         <Button type="submit" className="h-11" disabled={save.isPending}>
           {save.isPending ? 'Guardando…' : 'Guardar dueño'}

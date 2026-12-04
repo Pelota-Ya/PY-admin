@@ -1,13 +1,14 @@
 'use client';
 
-import Link from 'next/link';
 import { use } from 'react';
+import { BackToClubs } from '@/components/clubs/back-to-clubs';
 import { ClubDataSection } from '@/components/clubs/club-data-section';
 import { CourtsSection } from '@/components/clubs/courts-section';
 import { LifecycleSection } from '@/components/clubs/lifecycle-section';
 import { OnboardingChecklist } from '@/components/clubs/onboarding-checklist';
 import { OwnersSection } from '@/components/clubs/owners-section';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
+import { PublicLink } from '@/components/clubs/public-link';
 import { QueryState } from '@/components/common/query-state';
 import { StatCard } from '@/components/common/stat-card';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,12 +25,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href="/clubes"
-        className="inline-flex min-h-11 items-center self-start text-sm text-muted-foreground hover:underline"
-      >
-        ← Clubes
-      </Link>
+      <BackToClubs />
       <QueryState
         isLoading={club.isLoading || me.isLoading}
         error={club.error ?? me.error}
@@ -37,13 +33,15 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
           void club.refetch();
           void me.refetch();
         }}
+        notFound="No encontramos ese club. Puede que el link esté mal o que se haya borrado."
+        back={{ href: '/clubes', label: 'Ver todos los clubes' }}
       />
       {c && role && (
         <>
           <header className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-semibold">{c.name}</h1>
             <LifecycleBadge lifecycle={c.lifecycle} />
-            <span className="text-sm text-muted-foreground">canchaya.com.ar/{c.slug}</span>
+            <PublicLink slug={c.slug} />
           </header>
 
           <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">

@@ -14,6 +14,14 @@ export function newId(): string {
 
 export const clearDraft = (key: string) => sessionStorage.removeItem(key);
 
+/** Si quedó algo escrito sin guardar (para reabrir el formulario al recargar). Solo en el navegador. */
+export const hasDraft = (key: string) => typeof window !== 'undefined' && sessionStorage.getItem(key) !== null;
+
+export const editDraftKey = {
+  club: (clubId: string) => `club-edit:${clubId}`,
+  court: (courtId: string) => `cancha-edit:${courtId}`,
+};
+
 /**
  * Guarda lo escrito mientras la pestaña exista: si vence la sesión o el celular recarga la página en plena visita,
  * al volver está todo. Nunca guarda los campos de `secret`.

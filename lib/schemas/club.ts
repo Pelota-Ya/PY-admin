@@ -11,12 +11,28 @@ export const slugify = (name: string) =>
     .slice(0, 60)
     .replace(/^-|-$/g, '');
 
-const text = (min: number, message: string) => z.string().trim().min(min, message);
+/** Mismos topes que la API: el error sale en el campo y no como un cartel al pie después de guardar. */
+const text = (min: number, max: number, message: string) =>
+  z.string().trim().min(min, message).max(max, `Hasta ${max} letras.`);
+
+export const MAX = { name: 80, address: 120, city: 80, owner: 80, phone: 30, email: 200 } as const;
+/** Rutas propias de la web pública (las mismas que rechaza la API). */
+export const RESERVED_SLUGS = [
+  'admin',
+  'api',
+  'ayuda',
+  'buscar',
+  'login',
+  'panel',
+  'privacidad',
+  'reserva',
+  'terminos',
+];
 
 export const ownerSchema = z.object({
-  ownerName: text(2, 'Ingresá el nombre.'),
-  ownerEmail: z.email('Ingresá un email válido.'),
-  ownerPhone: z.string().trim(),
+  ownerName: text(2, MAX.owner, 'Ingresá el nombre.'),
+  ownerEmail: z.email('Ingresá un email válido.').max(MAX.email, `Hasta ${MAX.email} letras.`),
+  ownerPhone: z.string().trim().max(MAX.phone, `Hasta ${MAX.phone} caracteres.`),
   ownerPassword: z.string(),
 });
 export type OwnerForm = z.infer<typeof ownerSchema>;
@@ -30,19 +46,22 @@ export const toOwnerInput = (v: OwnerForm): OwnerInput => ({
 });
 
 export const clubSchema = z.object({
-  name: text(2, 'Ingresá el nombre del club.'),
+  name: text(2, MAX.name, 'Ingresá el nombre del club.'),
   slug: z
     .string()
     .trim()
     .min(3, 'Al menos 3 letras.')
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Solo minúsculas, números y guiones.'),
-  address: text(2, 'Ingresá la dirección.'),
-  city: text(2, 'Ingresá la localidad.'),
-  phone: z.string().trim(),
+    .max(60, 'Hasta 60 letras.')
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Solo minúsculas, números y guiones.')
+    .refine((s) => !RESERVED_SLUGS.includes(s), 'Ese link está reservado. Elegí otro.'),
+  address: text(2, MAX.address, 'Ingresá la dirección.'),
+  city: text(2, MAX.city, 'Ingresá la localidad.'),
+  phone: z.string().trim().max(MAX.phone, `Hasta ${MAX.phone} caracteres.`),
   // Vacío no es 0: con 0 se podría cancelar hasta el minuto en que empieza el turno.
   cancellationHours: z
     .string()
-    .regex(/^\d{1,2}$/, 'Ingresá las horas, sin decimales.')
+    .trim()
+    .regex(/^\d+$/, 'Ingresá las horas, sin decimales.')
     .transform(Number)
     .refine((h) => h <= 72, 'Hasta 72 horas.'),
   notes: z.string().trim().max(2000, 'Hasta 2000 letras.'),

@@ -1,11 +1,11 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { BackToClubs } from '@/components/clubs/back-to-clubs';
 import { ClubFields } from '@/components/clubs/club-fields';
 import { OwnerFields } from '@/components/clubs/owner-fields';
 import { FormError } from '@/components/common/field';
@@ -25,15 +25,27 @@ import {
   toClubInput,
   toOwnerInput,
 } from '@/lib/schemas/club';
+import { CLUB_FIELD, OWNER_FIELD } from '@/lib/server-fields';
 import { adminClubsService } from '@/lib/services/admin.service';
 
 const CLUB_DRAFT = 'club-nuevo';
 const OWNER_DRAFT = 'club-nuevo:dueno';
+const OWNER_LATER_DRAFT = 'club-nuevo:sin-dueno';
 
 /** Se completa en la visita, mientras el dueño cuenta cómo es el club. Al guardar, sigue en la ficha con las canchas. */
 export default function NewClubPage() {
   const router = useRouter();
   const [ownerLater, setOwnerLater] = useState(false);
+  const errorBox = useRef<HTMLDivElement>(null);
+  // "Lo cargo después" también sobrevive a una recarga o a la sesión vencida.
+  useEffect(() => {
+    if (sessionStorage.getItem(OWNER_LATER_DRAFT)) setOwnerLater(true);
+  }, []);
+  const toggleOwnerLater = (later: boolean) => {
+    setOwnerLater(later);
+    if (later) sessionStorage.setItem(OWNER_LATER_DRAFT, '1');
+    else sessionStorage.removeItem(OWNER_LATER_DRAFT);
+  };
   const club = useForm<ClubForm, unknown, ClubValues>({
     resolver: zodResolver(clubSchema),
     defaultValues: toClubForm(),
@@ -59,14 +71,14 @@ export default function NewClubPage() {
     (created) => {
       clearDraft(CLUB_DRAFT);
       clearDraft(OWNER_DRAFT);
+      clearDraft(OWNER_LATER_DRAFT);
       toast.success(`${created.name} creado. Ahora cargá sus canchas.`);
       router.replace(`/clubes/${created.id}`);
     },
   );
 
   // Estos ya se muestran en su campo.
-  const inField =
-    save.error instanceof ApiError && ['SLUG_TAKEN', 'OWNER_PASSWORD', 'OWNER_EXISTS'].includes(save.error.code);
+  const inField = save.error instanceof ApiError && (save.error.code in CLUB_FIELD || save.error.code in OWNER_FIELD);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,10 +87,12 @@ export default function NewClubPage() {
       if (!ownerOk) return;
       save.mutate(v, {
         onError: (err) => {
-          if (!(err instanceof ApiError)) return;
-          if (err.code === 'SLUG_TAKEN') club.setError('slug', { message: err.message }, { shouldFocus: true });
-          if (err.code === 'OWNER_PASSWORD' || err.code === 'OWNER_EXISTS')
-            owner.setError('ownerPassword', { message: err.message }, { shouldFocus: true });
+          const code = err instanceof ApiError ? err.code : '';
+          if (CLUB_FIELD[code]) club.setError(CLUB_FIELD[code], { message: err.message }, { shouldFocus: true });
+          else if (OWNER_FIELD[code])
+            owner.setError(OWNER_FIELD[code], { message: err.message }, { shouldFocus: true });
+          // Sin campo: se lleva la vista y el foco al aviso, que está al pie.
+          else requestAnimationFrame(() => errorBox.current?.focus());
         },
       });
     })();
@@ -87,12 +101,7 @@ export default function NewClubPage() {
   return (
     <form onSubmit={submit} noValidate className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
-        <Link
-          href="/clubes"
-          className="inline-flex min-h-11 items-center self-start text-sm text-muted-foreground hover:underline"
-        >
-          ← Clubes
-        </Link>
+        <BackToClubs />
         <h1 className="mt-2 text-2xl font-semibold">Nuevo club</h1>
       </header>
 
@@ -111,14 +120,16 @@ export default function NewClubPage() {
             type="checkbox"
             className="size-5"
             checked={ownerLater}
-            onChange={(e) => setOwnerLater(e.target.checked)}
+            onChange={(e) => toggleOwnerLater(e.target.checked)}
           />
           No está ahora, lo cargo después
         </label>
         {!ownerLater && <OwnerFields form={owner} />}
       </section>
 
-      <FormError error={inField ? null : save.error} />
+      <div ref={errorBox} tabIndex={-1} className="outline-none">
+        <FormError error={inField ? null : save.error} />
+      </div>
       <Button type="submit" className="h-12 text-base" disabled={save.isPending || save.isSuccess}>
         {save.isPending ? 'Guardando…' : 'Crear club y cargar canchas'}
       </Button>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AdminCourt } from '@/lib/types/admin';
 import { safeNext } from '../safe-next';
-import { slugify } from './club';
+import { clubSchema, slugify } from './club';
 import { courtSchema, lastSlotEnd, toCourtForm, toCourtInput } from './court';
 
 const court: AdminCourt = {
@@ -62,5 +62,28 @@ describe('después del login', () => {
       'javascript:alert(1)',
     ])
       expect(at(bad)).toBe('/clubes');
+  });
+});
+
+describe('clubSchema: topes y links reservados', () => {
+  const base = {
+    name: 'Club',
+    slug: 'club-x',
+    address: 'Calle 1',
+    city: 'Pueblo',
+    phone: '',
+    cancellationHours: '3',
+    notes: '',
+  };
+  const first = (v: object) => clubSchema.safeParse({ ...base, ...v }).error?.issues[0].message;
+  it('un nombre largo dice el tope, no "Ingresá el nombre"', () => {
+    expect(first({ name: 'x'.repeat(93) })).toBe('Hasta 80 letras.');
+    expect(first({ address: 'x'.repeat(130) })).toBe('Hasta 120 letras.');
+  });
+  it('rechaza los links que usa la web pública', () => {
+    expect(first({ slug: 'admin' })).toBe('Ese link está reservado. Elegí otro.');
+  });
+  it('más de 72 horas dice el tope', () => {
+    expect(first({ cancellationHours: '100' })).toBe('Hasta 72 horas.');
   });
 });

@@ -1,6 +1,6 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { control, Field } from '@/components/common/field';
-import type { OwnerForm } from '@/lib/schemas/club';
+import { MAX, type OwnerForm } from '@/lib/schemas/club';
 
 /** Datos del dueño. Los usa el alta del club y "Agregar dueño". */
 export function OwnerFields({ form }: { form: UseFormReturn<OwnerForm> }) {
@@ -9,9 +9,9 @@ export function OwnerFields({ form }: { form: UseFormReturn<OwnerForm> }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Field label="Nombre y apellido" error={errors.ownerName?.message}>
-        <input {...register('ownerName')} autoComplete="off" className={control} />
+        <input {...register('ownerName')} autoComplete="off" maxLength={MAX.owner} className={control} />
       </Field>
-      <Field label="Celular (opcional)">
+      <Field label="Celular (opcional)" error={errors.ownerPhone?.message}>
         <input {...register('ownerPhone')} type="tel" maxLength={30} autoComplete="off" className={control} />
       </Field>
       <Field label="Email" hint="Con este email entra a su panel." error={errors.ownerEmail?.message}>

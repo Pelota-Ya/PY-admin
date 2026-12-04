@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { formatLastActivity, SPORT_LABEL } from '@/lib/format';
+import { formatLastActivity, SPORT_LABEL, plural } from '@/lib/format';
 import type { AdminClubSummary } from '@/lib/types/admin';
 import { cn } from '@/lib/utils';
 
@@ -26,7 +26,7 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
                   {c.city} · {sports(c)}
                 </p>
                 <p className="text-sm text-muted-foreground tabular-nums">
-                  {c.bookingsLast7d} reservas en 7 días ·{' '}
+                  {plural(c.bookingsLast7d, 'reserva', 'reservas')} en 7 días ·{' '}
                   <span className={cn(c.atRisk && 'font-medium text-destructive')}>
                     panel: {formatLastActivity(c.lastPanelActivityAt)}
                   </span>

@@ -1,13 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { ClubsTable } from '@/components/clubs/clubs-table';
 import { QueryState } from '@/components/common/query-state';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
-import { LIFECYCLE_LABEL } from '@/lib/format';
+import { LIFECYCLE_LABEL, plural } from '@/lib/format';
+import { rememberList } from '@/lib/last-list';
 import type { ClubLifecycle } from '@/lib/types/admin';
 import { cn } from '@/lib/utils';
 
@@ -21,11 +23,49 @@ const FILTERS: (ClubLifecycle | undefined)[] = [
   'churned',
 ];
 
+// useSearchParams necesita un Suspense para que Next pueda armar la página.
 export default function ClubsPage() {
-  const [q, setQ] = useState('');
-  const [lifecycle, setLifecycle] = useState<ClubLifecycle | undefined>();
-  const [page, setPage] = useState(1);
+  return (
+    <Suspense>
+      <ClubsList />
+    </Suspense>
+  );
+}
+
+/**
+ * Búsqueda, filtro y página viven en la URL: al volver de la ficha de un club (o recargar) se sigue donde estaba.
+ */
+function ClubsList() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const lifecycle = (FILTERS.find((f) => f && f === params.get('estado')) ?? undefined) as ClubLifecycle | undefined;
+  const page = Math.max(1, Number(params.get('pagina')) || 1);
+  const [q, setQ] = useState(params.get('q') ?? '');
   const debouncedQ = useDebouncedValue(q);
+
+  const go = (next: { q?: string; estado?: ClubLifecycle; pagina?: number }) => {
+    const p = new URLSearchParams();
+    if (next.q) p.set('q', next.q);
+    if (next.estado) p.set('estado', next.estado);
+    if (next.pagina && next.pagina > 1) p.set('pagina', String(next.pagina));
+    router.replace(p.size ? `${pathname}?${p}` : pathname, { scroll: false });
+  };
+  // Para que "← Clubes" desde un club vuelva a esta misma vista.
+  useEffect(() => {
+    rememberList(params.size ? `${pathname}?${params}` : pathname);
+  }, [pathname, params]);
+  const setLifecycle = (estado?: ClubLifecycle) => go({ q: debouncedQ, estado });
+  const setPage = (pagina: number) => {
+    go({ q: debouncedQ, estado: lifecycle, pagina });
+    // La página nueva arranca arriba: si no, el celular queda mirando el final de la lista.
+    window.scrollTo({ top: 0 });
+  };
+  // Lo escrito pasa a la URL cuando se deja de tipear (y vuelve a la página 1).
+  useEffect(() => {
+    if (debouncedQ !== (params.get('q') ?? '')) go({ q: debouncedQ, estado: lifecycle });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedQ]);
   const clubs = useClubs({ q: debouncedQ, lifecycle, page });
   const d = clubs.data;
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
@@ -41,8 +81,8 @@ export default function ClubsPage() {
           <p className="text-muted-foreground" aria-live="polite">
             {d
               ? d.total > d.items.length
-                ? `Mostrando ${d.items.length} de ${d.total} clubes`
-                : `${d.total} clubes`
+                ? `Mostrando ${d.items.length} de ${plural(d.total, 'club', 'clubes')}`
+                : plural(d.total, 'club', 'clubes')
               : ' '}
           </p>
         </div>
@@ -51,13 +91,11 @@ export default function ClubsPage() {
           <Input
             id="club-search"
             type="search"
-            className="h-11 md:h-9"
+            className="h-11 text-base md:h-10 md:text-base"
+            maxLength={80}
             placeholder="Buscar por nombre, link o localidad"
             value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => setQ(e.target.value)}
           />
         </label>
       </header>
@@ -73,10 +111,7 @@ export default function ClubsPage() {
             key={f ?? 'all'}
             type="button"
             aria-pressed={lifecycle === f}
-            onClick={() => {
-              setLifecycle(f);
-              setPage(1);
-            }}
+            onClick={() => setLifecycle(f)}
             className={cn(
               'min-h-11 shrink-0 rounded-full border px-4 text-sm md:min-h-8 md:px-3',
               lifecycle === f ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground',

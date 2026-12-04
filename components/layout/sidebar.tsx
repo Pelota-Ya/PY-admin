@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { NAV } from '@/lib/navigation';
+import { useNav } from '@/hooks/use-nav';
 
 export function Sidebar() {
   const pathname = usePathname();
+  const nav = useNav();
   return (
     <aside className="hidden w-60 shrink-0 flex-col gap-1 border-r bg-sidebar p-3 md:flex">
       <div className="px-2 pb-4 pt-1">
@@ -14,7 +15,7 @@ export function Sidebar() {
         <p className="text-xs text-muted-foreground">Admin interno</p>
       </div>
       <nav className="flex flex-col gap-0.5" aria-label="Módulos">
-        {NAV.map((m) => {
+        {nav.map((m) => {
           const active = m.href === '/' ? pathname === '/' : pathname.startsWith(m.href);
           return (
             <Link
@@ -28,7 +29,11 @@ export function Sidebar() {
             >
               <m.icon className="size-4" aria-hidden />
               <span className="flex-1">{m.label}</span>
-              {m.phase !== 'MVP' && <span className="text-[10px] text-muted-foreground">{m.phase}</span>}
+              {m.tag && (
+                <span className="rounded border border-sidebar-foreground/30 px-1 text-xs text-sidebar-foreground">
+                  {m.tag}
+                </span>
+              )}
             </Link>
           );
         })}
