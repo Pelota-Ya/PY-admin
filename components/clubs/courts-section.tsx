@@ -1,9 +1,10 @@
 'use client';
 
 import { Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CourtForm } from '@/components/clubs/court-form';
 import { Button } from '@/components/ui/button';
+import { editDraftKey, hasDraft } from '@/hooks/use-draft';
 import { SPORT_LABEL } from '@/lib/format';
 import { describeDays, toTime } from '@/lib/schemas/court';
 import type { AdminClubDetail } from '@/lib/types/admin';
@@ -14,6 +15,12 @@ export function CourtsSection({ club, canEdit }: { club: AdminClubDetail; canEdi
   /** id de la cancha que se edita, 'new' para el alta, o null. Un club recién creado arranca en el alta. */
   const [editing, setEditing] = useState<string | null>(canEdit && club.courts.length === 0 ? 'new' : null);
   const close = () => setEditing(null);
+  // Una edición a medias sobrevive a la recarga: se reabre la cancha que tenía borrador.
+  useEffect(() => {
+    if (!canEdit) return;
+    const pending = club.courts.find((c) => hasDraft(editDraftKey.court(c.id)));
+    if (pending) setEditing(pending.id);
+  }, [canEdit, club.courts]);
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="courts-title">

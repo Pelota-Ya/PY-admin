@@ -38,8 +38,34 @@ export function describeDays(days: number[]): string {
 
 const time = z.string().regex(/^\d{2}:\d{2}$/, 'Elegí la hora.');
 
+export const MAX_PRICE = 100_000_000;
+const DAY_NAME = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/**
+ * El primer horario que se pisa con otro (también de madrugada y entre sábado y domingo), con el día. Misma regla
+ * que la API (courts/core/schedule.ts): acá sirve para marcar EL horario en vez de un error al pie.
+ */
+export function overlappingBlock(blocks: { days: number[]; from: string; to: string }[]) {
+  const week = blocks
+    .flatMap((b, index) =>
+      b.days.map((day) => {
+        const start = toMinutes(b.from);
+        const end = toMinutes(b.to) || 1440;
+        return { index, day, start: day * 1440 + start, length: end > start ? end - start : end + 1440 - start };
+      }),
+    )
+    .filter((r) => !Number.isNaN(r.start) && !Number.isNaN(r.length))
+    .sort((a, b) => a.start - b.start);
+  for (let i = 0; i < week.length && week.length > 1; i++) {
+    const next = week[(i + 1) % week.length];
+    const gap = i + 1 < week.length ? next.start - week[i].start : next.start + 7 * 1440 - week[i].start;
+    if (gap < week[i].length) return { index: Math.max(next.index, week[i].index), day: DAY_NAME[next.day] };
+  }
+  return null;
+}
+
 export const courtSchema = z.object({
-  name: z.string().trim().min(1, 'Ingresá el nombre.'),
+  name: z.string().trim().min(1, 'Ingresá el nombre.').max(60, 'Hasta 60 letras.'),
   description: z.string().trim(),
   sportCode: z.string(),
   slotMinutes: z.number(),
@@ -52,11 +78,27 @@ export const courtSchema = z.object({
         to: time,
         price: z
           .string()
+          .refine((v) => !v.includes(','), 'Sin centavos: el precio va en pesos enteros.')
           .transform((v) => v.replace(/[.$\s]/g, ''))
-          .pipe(z.string().regex(/^\d+$/, 'Ingresá el precio.').transform(Number)),
+          .pipe(
+            z
+              .string()
+              .regex(/^\d+$/, 'Ingresá el precio.')
+              .transform(Number)
+              .refine((p) => p <= MAX_PRICE, 'Hasta $100.000.000.'),
+          ),
       }),
     )
-    .min(1, 'Cargá al menos un horario.'),
+    .min(1, 'Cargá al menos un horario.')
+    .superRefine((blocks, ctx) => {
+      const clash = overlappingBlock(blocks);
+      if (clash)
+        ctx.addIssue({
+          code: 'custom',
+          path: [clash.index, 'days'],
+          message: `Se pisa con otro horario el ${clash.day}. Cambiá los días o las horas.`,
+        });
+    }),
 });
 export type CourtForm = z.input<typeof courtSchema>;
 export type CourtValues = z.output<typeof courtSchema>;

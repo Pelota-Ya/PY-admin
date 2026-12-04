@@ -1,14 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { ScheduleFields } from '@/components/clubs/schedule-fields';
 import { control, Field, FormError } from '@/components/common/field';
 import { Button } from '@/components/ui/button';
 import { useSaveClub } from '@/hooks/use-admin-data';
-import { clearDraft, newId, useDraft } from '@/hooks/use-draft';
+import { clearDraft, editDraftKey, newId, useDraft } from '@/hooks/use-draft';
 import { SPORT_LABEL } from '@/lib/format';
 import {
   type CourtForm as Form,
@@ -24,13 +24,20 @@ import type { AdminClubDetail, AdminCourt } from '@/lib/types/admin';
 /** Alta (sin `court`) o edición de una cancha. */
 export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; court?: AdminCourt; onDone: () => void }) {
   const [id] = useState(newId);
-  const draft = court ? null : `cancha-nueva:${club.id}`;
+  const draft = court ? editDraftKey.court(court.id) : `cancha-nueva:${club.id}`;
+  // Un precio $0 se publica como gratis: se pide un segundo toque en Guardar para confirmarlo.
+  const [zeroOk, setZeroOk] = useState(false);
   const [reason, setReason] = useState('Cambio de horarios o precios');
   const form = useForm<Form, unknown, CourtValues>({
     resolver: zodResolver(courtSchema),
     defaultValues: toCourtForm(court, club.courts.at(-1), club.courts.length),
   });
   useDraft(draft, form);
+  // Si corrige el precio después del aviso de $0, el aviso y "Guardar igual" se van.
+  useEffect(
+    () => form.subscribe({ name: 'schedule', formState: { values: true }, callback: () => setZeroOk(false) }),
+    [form],
+  );
   const { register, handleSubmit, formState } = form;
   const save = useSaveClub(
     (v: CourtValues) =>
@@ -38,20 +45,23 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
         ? adminClubsService.updateCourt(club.id, court.id, { ...toCourtInput(v), active: v.active, reason })
         : adminClubsService.addCourt(club.id, { id, ...toCourtInput(v) }),
     () => {
-      if (draft) clearDraft(draft);
+      clearDraft(draft);
       toast.success(court ? 'Cancha guardada' : 'Cancha agregada');
       onDone();
     },
   );
 
   function cancel() {
-    if (draft) clearDraft(draft);
+    clearDraft(draft);
     onDone();
   }
 
   return (
     <form
-      onSubmit={handleSubmit((v) => save.mutate(v))}
+      onSubmit={handleSubmit((v) => {
+        if (!zeroOk && v.schedule.some((b) => b.price === 0)) return setZeroOk(true);
+        save.mutate(v);
+      })}
       noValidate
       className="flex flex-col gap-4 rounded-lg border p-4"
     >
@@ -99,10 +109,15 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
           </Field>
         </>
       )}
+      {zeroOk && (
+        <p role="alert" className="rounded-lg border border-amber-600/40 p-3 text-sm">
+          Hay un horario con precio <b>$0</b>: en la web se va a ver gratis. Si está bien, tocá <b>Guardar igual</b>.
+        </p>
+      )}
       <FormError error={save.error} />
       <div className="grid grid-cols-2 gap-3">
         <Button type="submit" className="h-11" disabled={save.isPending || (!!court && reason.trim().length < 3)}>
-          {save.isPending ? 'Guardando…' : 'Guardar cancha'}
+          {save.isPending ? 'Guardando…' : zeroOk ? 'Guardar igual' : 'Guardar cancha'}
         </Button>
         <Button type="button" variant="outline" className="h-11" onClick={cancel}>
           Cancelar

@@ -1,6 +1,6 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { control, Field } from '@/components/common/field';
-import type { ClubForm, ClubValues } from '@/lib/schemas/club';
+import { type ClubForm, type ClubValues, MAX } from '@/lib/schemas/club';
 import { cn } from '@/lib/utils';
 
 export function ClubFields({
@@ -20,19 +20,27 @@ export function ClubFields({
         <input
           {...register('name', { onChange: (e) => onNameChange?.(e.target.value) })}
           autoComplete="off"
+          maxLength={MAX.name}
           className={control}
         />
       </Field>
       <Field label="Link: canchaya.com.ar/…" hint={slugHint} error={errors.slug?.message}>
-        <input {...register('slug')} autoComplete="off" autoCapitalize="none" spellCheck={false} className={control} />
+        <input
+          {...register('slug')}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={60}
+          className={control}
+        />
       </Field>
       <Field label="Dirección" error={errors.address?.message}>
-        <input {...register('address')} autoComplete="off" className={control} />
+        <input {...register('address')} autoComplete="off" maxLength={MAX.address} className={control} />
       </Field>
       <Field label="Localidad" error={errors.city?.message}>
-        <input {...register('city')} autoComplete="off" className={control} />
+        <input {...register('city')} autoComplete="off" maxLength={MAX.city} className={control} />
       </Field>
-      <Field label="WhatsApp del club (opcional)" hint="Lo ven los jugadores.">
+      <Field label="WhatsApp del club (opcional)" hint="Lo ven los jugadores." error={errors.phone?.message}>
         <input
           {...register('phone')}
           type="tel"
@@ -51,7 +59,7 @@ export function ClubFields({
         error={errors.notes?.message}
         className="md:col-span-2"
       >
-        <textarea {...register('notes')} rows={3} className={cn(control, 'h-auto py-2')} />
+        <textarea {...register('notes')} rows={3} maxLength={2000} className={cn(control, 'h-auto py-2')} />
       </Field>
     </div>
   );

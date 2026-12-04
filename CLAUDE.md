@@ -49,7 +49,8 @@ npm run lint && npm run typecheck && npm test
 
 - **Es la herramienta más poderosa del sistema:** ve y cambia datos de todos los clubes y jugadores. Todo cambio de auth, roles o impersonación se revisa con el subagente `security-reviewer`.
 - **La API autoriza; la UI solo oculta.** Cada ruta `/admin/**` de la API verifica el rol de plataforma. `navigation.ts` filtra el menú por rol, pero eso no es seguridad.
-- **Toda acción que modifica datos pide motivo** y queda en la auditoría (la API la guarda; la UI pide el motivo en el formulario de confirmación).
+- **Toda acción que cambia o saca datos que ya existen pide motivo** (editar datos o una cancha, cambiar el estado, suspender) y queda en la auditoría (la API la guarda; la UI pide el motivo en el formulario de confirmación). Las altas (club, cancha o dueño nuevos) no piden motivo: quedan en la auditoría con lo que se creó, y en la visita de venta un motivo más es fricción sin información (decidido el 2026-12-04).
+- **Errores del servidor que tienen campo** (link tomado, teléfono del club o del dueño, contraseña del dueño) se muestran en ese campo con el foco ahí; el resto, en el aviso al pie con el foco en el aviso. Los topes de los formularios (zod + `maxLength`) son los mismos que los de la API.
 - **Acciones destructivas** (suspender club, cancelar reserva, impersonar): diálogo de confirmación con el nombre del club escrito o un motivo obligatorio. Nunca un clic directo.
 - **Datos personales:** mostrar teléfonos de jugadores solo donde hace falta (soporte), nunca en listados masivos ni exportes sin necesidad.
 - **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API.

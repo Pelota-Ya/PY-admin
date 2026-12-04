@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { NAV } from '@/lib/navigation';
+import { useNav } from '@/hooks/use-nav';
 
 /** En el celular, los módulos van en una fila desplazable arriba. Altura cómoda para el dedo: el alta de clubes se hace desde el celular. */
 export function MobileNav() {
   const pathname = usePathname();
+  const nav = useNav();
   return (
     <nav className="flex gap-1 overflow-x-auto border-b px-3 py-1 md:hidden" aria-label="Módulos">
-      {NAV.map((m) => {
+      {nav.map((m) => {
         const active = m.href === '/' ? pathname === '/' : pathname.startsWith(m.href);
         return (
           <Link
@@ -23,6 +24,7 @@ export function MobileNav() {
             )}
           >
             {m.label}
+            {m.tag && <span className="ml-1 text-xs">· {m.tag}</span>}
           </Link>
         );
       })}
