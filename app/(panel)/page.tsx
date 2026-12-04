@@ -56,14 +56,14 @@ export default function HomePage() {
               <Link
                 key={c.id}
                 href={`/clubes/${c.id}`}
-                className="flex justify-between rounded-md px-2 py-1.5 hover:bg-muted"
+                className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded-md px-2 py-1.5 hover:bg-muted"
               >
                 <span className="font-medium">{c.name}</span>
                 <span className="text-muted-foreground">último uso {formatLastActivity(c.lastPanelActivityAt)}</span>
               </Link>
             ))}
             {atRisk.data && atRisk.data.total > atRisk.data.items.length && (
-              <Link href="/clubes" className="px-2 text-muted-foreground hover:underline">
+              <Link href="/clubes" className="flex min-h-11 items-center px-2 text-muted-foreground hover:underline">
                 Ver los {atRisk.data.total} clubes en riesgo
               </Link>
             )}
@@ -79,7 +79,7 @@ export default function HomePage() {
             {checks.data?.map((c) => (
               <div key={c.key} className="flex items-start gap-2">
                 <span className={`mt-1.5 size-2 shrink-0 rounded-full ${STATUS[c.status].dot}`} aria-hidden />
-                <span className="w-40 shrink-0 font-medium">
+                <span className="w-32 shrink-0 font-medium sm:w-40">
                   {c.label}
                   <span className="sr-only"> — {STATUS[c.status].label}</span>
                 </span>

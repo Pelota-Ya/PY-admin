@@ -25,7 +25,7 @@ export function CourtsSection({ club, canEdit }: { club: AdminClubDetail; canEdi
           <CourtForm key={c.id} club={club} court={c} onDone={close} />
         ) : (
           <div key={c.id} className="flex items-start justify-between gap-3 rounded-lg border p-4">
-            <div className="min-w-0 text-sm">
+            <div className="min-w-0 flex-1 text-sm">
               <p className="text-base font-medium">
                 {c.name}
                 {!c.active && <span className="font-normal text-muted-foreground"> · no se puede reservar</span>}
@@ -33,10 +33,13 @@ export function CourtsSection({ club, canEdit }: { club: AdminClubDetail; canEdi
               <p className="text-muted-foreground">
                 {SPORT_LABEL[c.sportCode]} · {c.slotMinutes} min{c.description ? ` · ${c.description}` : ''}
               </p>
-              <ul className="mt-2 tabular-nums">
+              <ul className="mt-2 flex flex-col gap-1 tabular-nums">
                 {c.schedule.map((b) => (
-                  <li key={`${b.days}-${b.startMinute}`}>
-                    {describeDays(b.days)}, {toTime(b.startMinute)} a {toTime(b.endMinute)}: ${pesos.format(b.price)}
+                  <li key={`${b.days}-${b.startMinute}`} className="flex flex-wrap justify-between gap-x-3">
+                    <span>
+                      {describeDays(b.days)}, {toTime(b.startMinute)} a {toTime(b.endMinute)}
+                    </span>
+                    <span className="font-medium">${pesos.format(b.price)}</span>
                   </li>
                 ))}
               </ul>
@@ -44,7 +47,7 @@ export function CourtsSection({ club, canEdit }: { club: AdminClubDetail; canEdi
             {canEdit && !editing && (
               <Button
                 variant="outline"
-                className="h-10"
+                className="h-11"
                 aria-label={`Editar ${c.name}`}
                 onClick={() => setEditing(c.id)}
               >

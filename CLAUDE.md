@@ -54,8 +54,8 @@ npm run lint && npm run typecheck && npm test
 - **Datos personales:** mostrar teléfonos de jugadores solo donde hace falta (soporte), nunca en listados masivos ni exportes sin necesidad.
 - **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API.
 - **Sesión vencida:** un 401 de la API redirige a `/login?next=…`. El login, al conectarlo, solo redirige a `next` si es una ruta interna (open redirect).
-- **Desktop primero** (es la excepción a la regla mobile-first de la raíz: se usa en la compu), pero tiene que poder usarse en el celular para urgencias: navegación en fila horizontal, tablas con scroll propio.
-- **Excepción: el alta de un club es mobile-first.** Se completa en el celular durante la visita de venta: campos de `components/common/field.tsx`, guardado por partes y nada que se pierda si se corta la señal.
+- **Clubes (lista, alta y ficha) es mobile-first** (decidido el 2026-12-03): los clubes se cargan y se manejan desde el celular, en la visita de venta. Campos de `components/common/field.tsx`, áreas táctiles de 44px (`min-h-11`), listas como tarjetas en el celular y tabla desde `md`, guardado por partes y nada que se pierda si se corta la señal. Probar a 375px antes de dar algo por terminado.
+- El resto de los módulos (soporte, auditoría, sistema…) puede pensarse primero para la compu, pero tiene que poder usarse en el celular: navegación en fila horizontal, tablas con scroll propio.
 - Al implementar un módulo planificado: reemplazar su `ModulePlaceholder`, sacar sus `features` de `navigation.ts` y marcar el checkbox en `FUNCIONALIDADES.md`.
 
 ## Skills de este repo

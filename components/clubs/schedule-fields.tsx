@@ -70,7 +70,7 @@ export function ScheduleFields({ form }: { form: UseFormReturn<CourtForm, unknow
             </p>
           )}
           {blocks.fields.length > 1 && (
-            <Button type="button" variant="ghost" className="h-10 self-start" onClick={() => blocks.remove(i)}>
+            <Button type="button" variant="ghost" className="h-11 self-start" onClick={() => blocks.remove(i)}>
               <Trash2 aria-hidden /> Quitar este horario
             </Button>
           )}

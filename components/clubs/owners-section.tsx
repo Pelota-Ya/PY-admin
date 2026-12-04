@@ -27,7 +27,7 @@ export function OwnersSection({ club, canEdit }: { club: AdminClubDetail; canEdi
           <p className="text-base font-medium">{o.name}</p>
           <p className="break-all text-muted-foreground">{o.email}</p>
           {o.phone && (
-            <a href={`tel:${o.phone}`} className="underline">
+            <a href={`tel:${o.phone}`} className="inline-flex min-h-11 items-center underline">
               {o.phone}
             </a>
           )}

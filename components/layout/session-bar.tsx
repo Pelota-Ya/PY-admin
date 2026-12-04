@@ -10,7 +10,7 @@ export function SessionBar() {
       <span className="truncate">{me.data?.name}</span>
       <button
         type="button"
-        className="py-2 underline"
+        className="min-h-11 underline"
         onClick={() => void adminAuthService.logout().finally(() => window.location.assign('/login'))}
       >
         Cerrar sesión

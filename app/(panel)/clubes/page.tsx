@@ -46,10 +46,12 @@ export default function ClubsPage() {
               : ' '}
           </p>
         </div>
-        <label className="flex w-full max-w-xs flex-col gap-1 text-sm">
+        <label className="flex w-full flex-col gap-1 text-sm md:max-w-xs">
           <span className="sr-only">Buscar club</span>
           <Input
             id="club-search"
+            type="search"
+            className="h-11 md:h-9"
             placeholder="Buscar por nombre, link o localidad"
             value={q}
             onChange={(e) => {
@@ -60,7 +62,12 @@ export default function ClubsPage() {
         </label>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
+      {/* En el celular, una sola fila que se desliza: siete filtros en varias filas empujan la lista para abajo. */}
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0"
+        role="group"
+        aria-label="Filtrar por estado"
+      >
         {FILTERS.map((f) => (
           <button
             key={f ?? 'all'}
@@ -71,7 +78,7 @@ export default function ClubsPage() {
               setPage(1);
             }}
             className={cn(
-              'rounded-full border px-3 py-1 text-sm',
+              'min-h-11 shrink-0 rounded-full border px-4 text-sm md:min-h-8 md:px-3',
               lifecycle === f ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground',
             )}
           >
@@ -85,14 +92,19 @@ export default function ClubsPage() {
         <div className={cn('flex flex-col gap-4', clubs.isPlaceholderData && 'opacity-60')}>
           <ClubsTable clubs={d.items} />
           {pages > 1 && (
-            <nav className="flex items-center gap-3 text-sm" aria-label="Páginas">
-              <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            <nav className="flex items-center justify-between gap-3 text-sm md:justify-start" aria-label="Páginas">
+              <Button variant="outline" className="h-11 px-4" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 Anterior
               </Button>
               <span className="tabular-nums">
                 Página {page} de {pages}
               </span>
-              <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+              <Button
+                variant="outline"
+                className="h-11 px-4"
+                disabled={page >= pages}
+                onClick={() => setPage(page + 1)}
+              >
                 Siguiente
               </Button>
             </nav>
