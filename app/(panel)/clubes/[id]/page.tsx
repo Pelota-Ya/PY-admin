@@ -24,7 +24,10 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/clubes" className="text-sm text-muted-foreground hover:underline">
+      <Link
+        href="/clubes"
+        className="inline-flex min-h-11 items-center self-start text-sm text-muted-foreground hover:underline"
+      >
         ← Clubes
       </Link>
       <QueryState
@@ -61,7 +64,11 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
               <section className="grid grid-cols-2 gap-4" aria-label="Uso">
                 <StatCard label="Turnos 7 días" value={String(c.bookingsLast7d)} />
                 <StatCard label="Online 30 días" value={`${c.onlineShare30d}%`} />
-                <StatCard label="Último uso del panel" value={formatLastActivity(c.lastPanelActivityAt)} />
+                <StatCard
+                  label="Último uso del panel"
+                  value={formatLastActivity(c.lastPanelActivityAt)}
+                  className="col-span-2"
+                />
               </section>
               {canEdit && <LifecycleSection key={c.lifecycle} club={c} />}
             </aside>

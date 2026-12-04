@@ -87,7 +87,10 @@ export default function NewClubPage() {
   return (
     <form onSubmit={submit} noValidate className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
-        <Link href="/clubes" className="text-sm text-muted-foreground hover:underline">
+        <Link
+          href="/clubes"
+          className="inline-flex min-h-11 items-center self-start text-sm text-muted-foreground hover:underline"
+        >
           ← Clubes
         </Link>
         <h1 className="mt-2 text-2xl font-semibold">Nuevo club</h1>

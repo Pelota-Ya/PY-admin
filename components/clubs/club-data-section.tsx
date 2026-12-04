@@ -27,7 +27,7 @@ export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canE
           Datos
         </h2>
         {canEdit && !editing && (
-          <Button variant="outline" className="h-10" onClick={() => setEditing(true)}>
+          <Button variant="outline" className="h-11" onClick={() => setEditing(true)}>
             Editar datos
           </Button>
         )}
