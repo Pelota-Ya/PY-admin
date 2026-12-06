@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // El workspace de arriba tiene su propio package-lock.json: la raíz de esta app es esta carpeta.
+  outputFileTracingRoot: __dirname,
   async headers() {
     return [
       {
