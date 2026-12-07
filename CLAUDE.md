@@ -16,7 +16,7 @@ Next.js 15.5 (App Router, **webpack**) + React 19 + TypeScript estricto · Tailw
 app/
 ├── layout.tsx            raíz (fuentes en <html>, Providers)
 ├── providers.tsx         QueryClient + Toaster
-├── login/                login del equipo (email + contraseña; falta el 2FA)
+├── login/                login del equipo: contraseña → código de la app (2FA obligatorio; components/auth/)
 └── (panel)/              todo lo autenticado: sidebar + contenido
     ├── page.tsx          Inicio
     ├── clubes/           lista y ficha [id]

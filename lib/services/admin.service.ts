@@ -2,6 +2,8 @@ import { api } from '@/lib/api-client';
 import type {
   AdminMe,
   ClubInput,
+  LoginNext,
+  TwoFactorSetup,
   CourtInput,
   OwnerInput,
   AdminClubDetail,
@@ -45,9 +47,19 @@ export const adminClubsService = {
     send('PUT', `${club(id)}/courts/${encodeURIComponent(courtId)}`, court),
 };
 
+/** Login en dos pasos: contraseña → código de la app (2FA obligatorio). */
 export const adminAuthService = {
   login: (email: string, password: string) =>
-    api<AdminMe>('/admin/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+    api<{ next: LoginNext }>('/admin/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  setup2fa: () => api<TwoFactorSetup>('/admin/auth/2fa/setup', { method: 'POST' }),
+  confirm2fa: (code: string) =>
+    api<{ user: AdminMe; backupCodes: string[] }>('/admin/auth/2fa/confirm', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    }),
+  verify2fa: (code: string) =>
+    api<AdminMe>('/admin/auth/2fa/verify', { method: 'POST', body: JSON.stringify({ code }) }),
+  revokeAllSessions: () => api<void>('/admin/auth/sessions/revoke', { method: 'POST' }),
   logout: () => api<void>('/admin/auth/logout', { method: 'POST' }),
   me: () => api<AdminMe>('/admin/auth/me'),
 };
