@@ -16,13 +16,13 @@ Estado: `[ ]` pendiente · `[~]` maqueta con datos de ejemplo · `[x]` hecho y c
 
 Es el sistema con más poder de toda la plataforma: puede ver los datos de todos los clubes y jugadores. Se protege más que nada.
 
-- [~] Login con email y contraseña **+ segundo factor obligatorio** (app de autenticación, TOTP).
+- [x] Login con email y contraseña **+ segundo factor obligatorio** (app de autenticación, TOTP). La primera vez se configura con un QR (o la clave, o el enlace que abre la app en el celular) y se reciben 10 códigos de respaldo de un solo uso. Si alguien pierde el celular y los códigos: `npm run admin:reset-2fa -- email` en la API.
 - [~] Sesión en cookie httpOnly emitida por la API, de 8 h. Falta el cierre por inactividad.
 - [x] Roles de plataforma, separados de los roles de club:
   - `superadmin`: todo (los socios).
   - `support`: clubes, soporte y comunicaciones. No ve cobros ni configuración.
   - `sales`: ventas y la lista de clubes en solo lectura.
-- [ ] Cerrar todas las sesiones de una persona del equipo.
+- [x] Cerrar todas mis sesiones (en la barra de sesión). Que un superadmin cierre las de otra persona va con el módulo Equipo.
 - [ ] Opcional: limitar el acceso a IPs conocidas.
 
 ## 2. Inicio · MVP

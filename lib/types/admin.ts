@@ -95,6 +95,17 @@ export interface AdminMe {
   platformRole: PlatformRole;
 }
 
+/** Después de la contraseña: pedir el código de la app, o configurarla (primera vez). */
+export type LoginNext = 'totp' | 'setup';
+
+export interface TwoFactorSetup {
+  /** Clave en base32, para escribirla a mano si no se puede escanear el QR. */
+  secret: string;
+  otpauthUrl: string;
+  /** QR en SVG, generado en la API (nunca por un servicio externo: lleva el secreto). */
+  qrSvg: string;
+}
+
 export interface PlatformStats {
   activeClubs: number;
   pilotClubs: number;
