@@ -142,7 +142,7 @@ export const NAV: NavModule[] = [
     roles: ['superadmin'],
     summary: 'Ajustes globales y del equipo.',
     features: [
-      'Equipo de Cancha Ya y sus roles',
+      'Equipo de Pelota Ya y sus roles',
       'Catálogo de deportes',
       'Valores por defecto para clubes nuevos (ventana de reserva, cancelación)',
       'Funciones activadas por club (feature flags)',

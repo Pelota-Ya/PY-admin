@@ -11,7 +11,7 @@ export function Sidebar() {
   return (
     <aside className="hidden w-60 shrink-0 flex-col gap-1 border-r bg-sidebar p-3 md:flex">
       <div className="px-2 pb-4 pt-1">
-        <p className="text-sm font-semibold">Cancha Ya</p>
+        <p className="text-sm font-semibold">Pelota Ya</p>
         <p className="text-xs text-muted-foreground">Admin interno</p>
       </div>
       <nav className="flex flex-col gap-0.5" aria-label="Módulos">

@@ -87,7 +87,7 @@ export default function LoginPage() {
     return (
       <main className="flex min-h-dvh items-center justify-center p-4">
         <div className="flex w-full max-w-sm flex-col gap-4">
-          <h1 className="text-2xl font-semibold">Cancha Ya · Admin</h1>
+          <h1 className="text-2xl font-semibold">Pelota Ya · Admin</h1>
           {step === 'totp' && <VerifyStep onDone={goNext} onExpired={backToPassword} />}
           {step === 'setup' && <SetupStep onCodes={(codes) => setStep({ codes })} onExpired={backToPassword} />}
           {typeof step !== 'object' && (
@@ -105,7 +105,7 @@ export default function LoginPage() {
     <main className="flex min-h-dvh items-center justify-center p-4">
       <form className="flex w-full max-w-sm flex-col gap-4" method="post" noValidate onSubmit={submit}>
         <div>
-          <h1 className="text-2xl font-semibold">Cancha Ya · Admin</h1>
+          <h1 className="text-2xl font-semibold">Pelota Ya · Admin</h1>
           <p className="text-sm text-muted-foreground">Acceso solo para el equipo.</p>
         </div>
         {notice && !login.error && (
