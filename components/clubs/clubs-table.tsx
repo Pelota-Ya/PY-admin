@@ -1,10 +1,15 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
+import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatLastActivity, SPORT_LABEL, plural } from '@/lib/format';
 import type { AdminClubSummary } from '@/lib/types/admin';
 import { cn } from '@/lib/utils';
+
+/** Algún dueño no eligió su contraseña: todavía no puede entrar a su panel. */
+const Incomplete = ({ club }: { club: AdminClubSummary }) =>
+  club.ownerWithoutPassword ? <Badge variant="outline">Incompleto</Badge> : null;
 
 const sports = (c: AdminClubSummary) => c.sports.map((s) => SPORT_LABEL[s]).join(', ') || 'Sin canchas';
 
@@ -21,6 +26,7 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{c.name}</span>
                   <LifecycleBadge lifecycle={c.lifecycle} />
+                  <Incomplete club={c} />
                 </div>
                 <p className="truncate text-sm text-muted-foreground">
                   {c.city} · {sports(c)}
@@ -62,7 +68,10 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
                   </p>
                 </TableCell>
                 <TableCell>
-                  <LifecycleBadge lifecycle={c.lifecycle} />
+                  <span className="flex flex-wrap gap-1.5">
+                    <LifecycleBadge lifecycle={c.lifecycle} />
+                    <Incomplete club={c} />
+                  </span>
                 </TableCell>
                 <TableCell className="text-sm">{sports(c)}</TableCell>
                 <TableCell className="text-right tabular-nums">{c.bookingsLast7d}</TableCell>
