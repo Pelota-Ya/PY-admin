@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { ClubsTable } from '@/components/clubs/clubs-table';
 import { QueryState } from '@/components/common/query-state';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
-import { LIFECYCLE_LABEL } from '@/lib/format';
+import { LIFECYCLE_LABEL, plural } from '@/lib/format';
+import { rememberList } from '@/lib/last-list';
 import type { ClubLifecycle } from '@/lib/types/admin';
 import { cn } from '@/lib/utils';
 
@@ -20,54 +23,97 @@ const FILTERS: (ClubLifecycle | undefined)[] = [
   'churned',
 ];
 
+// useSearchParams necesita un Suspense para que Next pueda armar la página.
 export default function ClubsPage() {
-  const [q, setQ] = useState('');
-  const [lifecycle, setLifecycle] = useState<ClubLifecycle | undefined>();
-  const [page, setPage] = useState(1);
+  return (
+    <Suspense>
+      <ClubsList />
+    </Suspense>
+  );
+}
+
+/**
+ * Búsqueda, filtro y página viven en la URL: al volver de la ficha de un club (o recargar) se sigue donde estaba.
+ */
+function ClubsList() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const lifecycle = (FILTERS.find((f) => f && f === params.get('estado')) ?? undefined) as ClubLifecycle | undefined;
+  const page = Math.max(1, Number(params.get('pagina')) || 1);
+  const [q, setQ] = useState(params.get('q') ?? '');
   const debouncedQ = useDebouncedValue(q);
+
+  const go = (next: { q?: string; estado?: ClubLifecycle; pagina?: number }) => {
+    const p = new URLSearchParams();
+    if (next.q) p.set('q', next.q);
+    if (next.estado) p.set('estado', next.estado);
+    if (next.pagina && next.pagina > 1) p.set('pagina', String(next.pagina));
+    router.replace(p.size ? `${pathname}?${p}` : pathname, { scroll: false });
+  };
+  // Para que "← Clubes" desde un club vuelva a esta misma vista.
+  useEffect(() => {
+    rememberList(params.size ? `${pathname}?${params}` : pathname);
+  }, [pathname, params]);
+  const setLifecycle = (estado?: ClubLifecycle) => go({ q: debouncedQ, estado });
+  const setPage = (pagina: number) => {
+    go({ q: debouncedQ, estado: lifecycle, pagina });
+    // La página nueva arranca arriba: si no, el celular queda mirando el final de la lista.
+    window.scrollTo({ top: 0 });
+  };
+  // Lo escrito pasa a la URL cuando se deja de tipear (y vuelve a la página 1).
+  useEffect(() => {
+    if (debouncedQ !== (params.get('q') ?? '')) go({ q: debouncedQ, estado: lifecycle });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedQ]);
   const clubs = useClubs({ q: debouncedQ, lifecycle, page });
   const d = clubs.data;
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
 
   return (
     <div className="flex flex-col gap-6">
+      <Link href="/clubes/nuevo" className={cn(buttonVariants(), 'h-12 text-base md:self-start md:px-6')}>
+        Nuevo club
+      </Link>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Clubes</h1>
           <p className="text-muted-foreground" aria-live="polite">
             {d
               ? d.total > d.items.length
-                ? `Mostrando ${d.items.length} de ${d.total} clubes`
-                : `${d.total} clubes`
+                ? `Mostrando ${d.items.length} de ${plural(d.total, 'club', 'clubes')}`
+                : plural(d.total, 'club', 'clubes')
               : ' '}
           </p>
         </div>
-        <label className="flex w-full max-w-xs flex-col gap-1 text-sm">
+        <label className="flex w-full flex-col gap-1 text-sm md:max-w-xs">
           <span className="sr-only">Buscar club</span>
           <Input
             id="club-search"
-            placeholder="Buscar por nombre o slug"
+            type="search"
+            className="h-11 text-base md:h-10 md:text-base"
+            maxLength={80}
+            placeholder="Buscar por nombre, link o localidad"
             value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => setQ(e.target.value)}
           />
         </label>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
+      {/* En el celular, una sola fila que se desliza: siete filtros en varias filas empujan la lista para abajo. */}
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0"
+        role="group"
+        aria-label="Filtrar por estado"
+      >
         {FILTERS.map((f) => (
           <button
             key={f ?? 'all'}
             type="button"
             aria-pressed={lifecycle === f}
-            onClick={() => {
-              setLifecycle(f);
-              setPage(1);
-            }}
+            onClick={() => setLifecycle(f)}
             className={cn(
-              'rounded-full border px-3 py-1 text-sm',
+              'min-h-11 shrink-0 rounded-full border px-4 text-sm md:min-h-8 md:px-3',
               lifecycle === f ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground',
             )}
           >
@@ -81,14 +127,19 @@ export default function ClubsPage() {
         <div className={cn('flex flex-col gap-4', clubs.isPlaceholderData && 'opacity-60')}>
           <ClubsTable clubs={d.items} />
           {pages > 1 && (
-            <nav className="flex items-center gap-3 text-sm" aria-label="Páginas">
-              <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            <nav className="flex items-center justify-between gap-3 text-sm md:justify-start" aria-label="Páginas">
+              <Button variant="outline" className="h-11 px-4" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 Anterior
               </Button>
               <span className="tabular-nums">
                 Página {page} de {pages}
               </span>
-              <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+              <Button
+                variant="outline"
+                className="h-11 px-4"
+                disabled={page >= pages}
+                onClick={() => setPage(page + 1)}
+              >
                 Siguiente
               </Button>
             </nav>

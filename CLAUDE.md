@@ -16,7 +16,7 @@ Next.js 15.5 (App Router, **webpack**) + React 19 + TypeScript estricto · Tailw
 app/
 ├── layout.tsx            raíz (fuentes en <html>, Providers)
 ├── providers.tsx         QueryClient + Toaster
-├── login/                login del equipo (email + contraseña + código 2FA)
+├── login/                login del equipo: contraseña → código de la app (2FA obligatorio; components/auth/)
 └── (panel)/              todo lo autenticado: sidebar + contenido
     ├── page.tsx          Inicio
     ├── clubes/           lista y ficha [id]
@@ -33,14 +33,14 @@ lib/
 ├── types/admin.ts        tipos del contrato
 ├── navigation.ts         módulos del menú (fase, roles, funcionalidades)
 ├── format.ts (+ .test)   fechas en hora argentina, etiquetas, riesgo de abandono
-└── mocks/                datos de EJEMPLO (solo con NEXT_PUBLIC_API_MOCKS=true)
+└── schemas/              formularios (zod) y su conversión a lo que espera la API
 middleware.ts             redirige a /login sin cookie cy_admin_session
 ```
 
 ## Comandos
 
 ```bash
-npm run dev        # http://localhost:3003  (con .env.local: NEXT_PUBLIC_API_MOCKS=true para ver datos de ejemplo)
+npm run dev        # http://localhost:3003 (necesita la API en 3001 y un usuario: `npm run admin:create` en cancha-ya-api)
 npm run build
 npm run lint && npm run typecheck && npm test
 ```
@@ -49,13 +49,14 @@ npm run lint && npm run typecheck && npm test
 
 - **Es la herramienta más poderosa del sistema:** ve y cambia datos de todos los clubes y jugadores. Todo cambio de auth, roles o impersonación se revisa con el subagente `security-reviewer`.
 - **La API autoriza; la UI solo oculta.** Cada ruta `/admin/**` de la API verifica el rol de plataforma. `navigation.ts` filtra el menú por rol, pero eso no es seguridad.
-- **Toda acción que modifica datos pide motivo** y queda en la auditoría (la API la guarda; la UI pide el motivo en el formulario de confirmación).
+- **Toda acción que cambia o saca datos que ya existen pide motivo** (editar datos o una cancha, cambiar el estado, suspender) y queda en la auditoría (la API la guarda; la UI pide el motivo en el formulario de confirmación). Las altas (club, cancha o dueño nuevos) no piden motivo: quedan en la auditoría con lo que se creó, y en la visita de venta un motivo más es fricción sin información (decidido el 2026-12-04).
+- **Errores del servidor que tienen campo** (link tomado, teléfono del club o del dueño, contraseña del dueño) se muestran en ese campo con el foco ahí; el resto, en el aviso al pie con el foco en el aviso. Los topes de los formularios (zod + `maxLength`) son los mismos que los de la API.
 - **Acciones destructivas** (suspender club, cancelar reserva, impersonar): diálogo de confirmación con el nombre del club escrito o un motivo obligatorio. Nunca un clic directo.
 - **Datos personales:** mostrar teléfonos de jugadores solo donde hace falta (soporte), nunca en listados masivos ni exportes sin necesidad.
-- **Mocks:** `lib/mocks/` existe solo hasta que la API tenga `/admin/**`. Al conectar un módulo, borrar su mock. Se activan solo con `NEXT_PUBLIC_API_MOCKS=true` **y** en `npm run dev` (`lib/mocks/is-mock-mode.ts`); en un build de producción quedan apagados y `next.config.ts` corta el build si la variable aparece en Vercel.
-- **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API; `lib/mocks/risk.ts` es solo la réplica para los mocks, con sus tests, para copiar al spec de la API.
+- **Reglas de negocio en la API, no acá:** por ejemplo, "club en riesgo" (`atRisk`) lo calcula la API.
 - **Sesión vencida:** un 401 de la API redirige a `/login?next=…`. El login, al conectarlo, solo redirige a `next` si es una ruta interna (open redirect).
-- **Desktop primero** (es la excepción a la regla mobile-first de la raíz: se usa en la compu), pero tiene que poder usarse en el celular para urgencias: navegación en fila horizontal, tablas con scroll propio.
+- **Clubes (lista, alta y ficha) es mobile-first** (decidido el 2026-12-03): los clubes se cargan y se manejan desde el celular, en la visita de venta. Campos de `components/common/field.tsx`, áreas táctiles de 44px (`min-h-11`), listas como tarjetas en el celular y tabla desde `md`, guardado por partes y nada que se pierda si se corta la señal. Probar a 375px antes de dar algo por terminado.
+- El resto de los módulos (soporte, auditoría, sistema…) puede pensarse primero para la compu, pero tiene que poder usarse en el celular: navegación en fila horizontal, tablas con scroll propio.
 - Al implementar un módulo planificado: reemplazar su `ModulePlaceholder`, sacar sus `features` de `navigation.ts` y marcar el checkbox en `FUNCIONALIDADES.md`.
 
 ## Skills de este repo

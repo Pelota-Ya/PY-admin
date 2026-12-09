@@ -16,34 +16,34 @@ Estado: `[ ]` pendiente · `[~]` maqueta con datos de ejemplo · `[x]` hecho y c
 
 Es el sistema con más poder de toda la plataforma: puede ver los datos de todos los clubes y jugadores. Se protege más que nada.
 
-- [~] Login con email y contraseña **+ segundo factor obligatorio** (app de autenticación, TOTP).
-- [ ] Sesión en cookie httpOnly emitida por la API, con duración corta (8 h) y cierre por inactividad.
-- [ ] Roles de plataforma, separados de los roles de club:
+- [x] Login con email y contraseña **+ segundo factor obligatorio** (app de autenticación, TOTP). La primera vez se configura con un QR (o la clave, o el enlace que abre la app en el celular) y se reciben 10 códigos de respaldo de un solo uso. Si alguien pierde el celular y los códigos: `npm run admin:reset-2fa -- email` en la API.
+- [~] Sesión en cookie httpOnly emitida por la API, de 8 h. Falta el cierre por inactividad.
+- [x] Roles de plataforma, separados de los roles de club:
   - `superadmin`: todo (los socios).
   - `support`: clubes, soporte y comunicaciones. No ve cobros ni configuración.
   - `sales`: ventas y la lista de clubes en solo lectura.
-- [ ] Cerrar todas las sesiones de una persona del equipo.
+- [x] Cerrar todas mis sesiones (en la barra de sesión). Que un superadmin cierre las de otra persona va con el módulo Equipo.
 - [ ] Opcional: limitar el acceso a IPs conocidas.
 
 ## 2. Inicio · MVP
 
-- [~] Números del momento: clubes activos y en piloto, reservas de los últimos 7 días contra la semana anterior, % de reservas online y clubes en riesgo.
-- [~] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
-- [~] Estado del sistema resumido.
+- [x] Números del momento: clubes activos y en piloto, reservas de los últimos 7 días contra la semana anterior, % de reservas online y clubes en riesgo.
+- [x] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
+- [x] Estado del sistema resumido.
 - [ ] Actividad reciente: clubes nuevos, primera reserva online de un club, cancelaciones de suscripción.
 
 ## 3. Clubes · MVP
 
-- [~] Lista con buscador y filtros por estado: Contacto · Configurando · Piloto · Activo · Suspendido · Dio de baja.
-- [~] Por club: reservas de 7 días, % online, último uso del panel y alerta si está en riesgo.
-- [~] Ficha del club: datos, dueño, plan, uso y **checklist de onboarding** (datos y slug → canchas → horarios y precios → usuario del dueño → link en WhatsApp Business → primera reserva online).
-- [ ] **Alta asistida de un club** (wizard): datos, slug (verificando que esté libre), canchas, franjas de precio y usuario del dueño. Pensado para hacerlo sentado con el encargado en la primera visita.
-- [ ] Editar datos, slug y zona horaria del club.
+- [x] Lista con buscador y filtros por estado: Contacto · Configurando · Piloto · Activo · Suspendido · Dio de baja.
+- [x] Por club: reservas de 7 días, % online, último uso del panel y alerta si está en riesgo.
+- [x] Ficha del club: datos, dueño, plan, uso y **checklist de onboarding** (datos y slug → canchas → horarios y precios → usuario del dueño → link en WhatsApp Business → primera reserva online).
+- [x] **Alta asistida de un club** (por partes, en el celular): datos, slug (verificando que esté libre), canchas, franjas de precio y usuario del dueño. Pensado para hacerlo sentado con el encargado en la primera visita.
+- [~] Editar datos, slug, canchas, horarios y precios. Falta la zona horaria.
 - [ ] Generar el **material de lanzamiento**: link, QR para imprimir en el club y el texto para la respuesta automática de WhatsApp Business.
-- [ ] Usuarios del club: invitar dueño o encargado, cambiar el rol, desactivar.
-- [ ] Suspender o reactivar un club, **siempre con motivo**. Un club suspendido no recibe reservas nuevas y su link muestra un aviso.
-- [ ] Notas internas por club (historial de visitas y llamadas).
-- [ ] Cambiar de estado: contacto → configurando → piloto → activo.
+- [~] Usuarios del club: sumar dueños. Falta encargados, cambiar el rol, desactivar y resetear la contraseña.
+- [x] Suspender, dar de baja o reactivar un club, **siempre con motivo**. Un club suspendido no recibe reservas nuevas y su link muestra un aviso.
+- [~] Notas internas por club. Falta el historial.
+- [x] Cambiar de estado: contacto → configurando → piloto → activo.
 
 ## 4. Soporte · MVP
 

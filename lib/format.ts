@@ -46,3 +46,6 @@ export const SPORT_LABEL: Record<Sport, string> = {
   basquet: 'Básquet',
   otro: 'Otro',
 };
+
+/** "1 club", "3 clubes", "1 reserva", "0 reservas". */
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
