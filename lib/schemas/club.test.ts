@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AdminCourt } from '@/lib/types/admin';
 import { safeNext } from '../safe-next';
-import { clubSchema, slugify } from './club';
+import { clubSchema, EMPTY_OWNER, ownerSchema, slugify } from './club';
 import { courtSchema, lastSlotEnd, toCourtForm, toCourtInput } from './court';
 
 const court: AdminCourt = {
@@ -18,6 +18,14 @@ const court: AdminCourt = {
 };
 
 describe('alta de un club', () => {
+  it('la contraseña del dueño es opcional y tiene el tope de la API: 72 bytes (la ñ ocupa 2)', () => {
+    const owner = (ownerPassword: string) =>
+      ownerSchema.safeParse({ ...EMPTY_OWNER, ownerName: 'Ramiro', ownerEmail: 'r@x.com', ownerPassword }).success;
+    expect(owner('')).toBe(true);
+    expect(owner('ñ'.repeat(36))).toBe(true);
+    expect(owner('ñ'.repeat(37))).toBe(false);
+  });
+
   it('el link sale del nombre, sin acentos ni símbolos', () => {
     expect(slugify('  Club Ñandú "5 de Mayo" ')).toBe('club-nandu-5-de-mayo');
   });

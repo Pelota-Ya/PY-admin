@@ -18,8 +18,8 @@ export function OwnerFields({ form }: { form: UseFormReturn<OwnerForm> }) {
         <input {...register('ownerEmail')} type="email" autoComplete="off" autoCapitalize="none" className={control} />
       </Field>
       <Field
-        label="Contraseña"
-        hint="Pasale el celular para que la escriba: 8 caracteres o más. Si ya tiene usuario, dejala vacía."
+        label="Contraseña (opcional)"
+        hint="Mejor dejala vacía: al guardar, le mandás un link por WhatsApp para que la elija él. Si la escribe acá, 8 caracteres o más."
         error={errors.ownerPassword?.message}
       >
         <input {...register('ownerPassword')} type="password" autoComplete="new-password" className={control} />

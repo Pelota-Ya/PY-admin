@@ -1,5 +1,6 @@
 import { TZDate } from '@date-fns/tz';
-import { differenceInCalendarDays, isValid } from 'date-fns';
+import { differenceInCalendarDays, format, isValid } from 'date-fns';
+import { es } from 'date-fns/locale';
 import type { ClubLifecycle, Sport } from '@/lib/types/admin';
 
 export const ARG_TZ = 'America/Argentina/Buenos_Aires';
@@ -20,6 +21,9 @@ export function formatLastActivity(iso: string | null, now: Date = new Date()): 
   if (days === 1) return 'ayer';
   return `hace ${days} días`;
 }
+
+/** "vie 11/12 · 21:30" en hora argentina. */
+export const formatDayTime = (iso: string) => format(new TZDate(iso, ARG_TZ), 'EEE d/M · HH:mm', { locale: es });
 
 export function percentChange(current: number, previous: number): number | null {
   if (previous === 0) return null;
