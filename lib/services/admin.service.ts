@@ -10,6 +10,7 @@ import type {
   AdminClubSummary,
   ClubLifecycle,
   Paginated,
+  PasswordLink,
   PlatformStats,
   SystemCheck,
 } from '@/lib/types/admin';
@@ -42,6 +43,12 @@ export const adminClubsService = {
   setLifecycle: (id: string, lifecycle: ClubLifecycle, reason: string) =>
     send('PATCH', `${club(id)}/lifecycle`, { lifecycle, reason }),
   addOwner: (id: string, owner: OwnerInput) => send('POST', `${club(id)}/owners`, owner),
+  /** Anula el link anterior del dueño. Queda en la auditoría con el motivo. */
+  passwordLink: (id: string, userId: string, reason: string) =>
+    api<PasswordLink>(`${club(id)}/owners/${encodeURIComponent(userId)}/password-link`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    }),
   addCourt: (id: string, court: CourtInput & { id: string }) => send('POST', `${club(id)}/courts`, court),
   updateCourt: (id: string, courtId: string, court: CourtInput & { active: boolean; reason: string }) =>
     send('PUT', `${club(id)}/courts/${encodeURIComponent(courtId)}`, court),

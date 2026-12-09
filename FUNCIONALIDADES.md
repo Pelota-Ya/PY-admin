@@ -40,7 +40,7 @@ Es el sistema con más poder de toda la plataforma: puede ver los datos de todos
 - [x] **Alta asistida de un club** (por partes, en el celular): datos, slug (verificando que esté libre), canchas, franjas de precio y usuario del dueño. Pensado para hacerlo sentado con el encargado en la primera visita.
 - [~] Editar datos, slug, canchas, horarios y precios. Falta la zona horaria.
 - [ ] Generar el **material de lanzamiento**: link, QR para imprimir en el club y el texto para la respuesta automática de WhatsApp Business.
-- [~] Usuarios del club: sumar dueños. Falta encargados, cambiar el rol, desactivar y resetear la contraseña.
+- [~] Usuarios del club: sumar dueños, con o sin contraseña, y mandarles por WhatsApp un link de un solo uso para que la elijan o la cambien (vence a las 72 h, con motivo y auditado; el club figura "Incompleto" hasta que la eligen). Falta encargados, cambiar el rol y desactivar.
 - [x] Suspender, dar de baja o reactivar un club, **siempre con motivo**. Un club suspendido no recibe reservas nuevas y su link muestra un aviso.
 - [~] Notas internas por club. Falta el historial.
 - [x] Cambiar de estado: contacto → configurando → piloto → activo.
@@ -52,7 +52,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 - [ ] Buscar una reserva por código (LA-4F2K), teléfono del jugador o club.
 - [ ] Ver la agenda de un club en solo lectura.
 - [ ] Cancelar o mover una reserva a pedido del club, con motivo.
-- [ ] Resetear la contraseña de un encargado (envía un link, nunca muestra la contraseña).
+- [~] Resetear la contraseña (envía un link, nunca muestra la contraseña): hecho para dueños, desde la ficha del club. Falta para encargados, cuando existan.
 - [ ] **"Entrar como el club"** (impersonación): ver el panel tal como lo ve el encargado, para guiarlo por teléfono. Solo lectura por defecto, siempre auditado y con un banner visible.
 - [ ] Ver y resolver conflictos de turnos fijos de cualquier club.
 - [ ] Reenviar la confirmación de una reserva al jugador.

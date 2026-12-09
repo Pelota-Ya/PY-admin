@@ -28,7 +28,26 @@ export interface AdminClubSummary {
    * (hora del club) sin que nadie entre al panel. Es la señal de que volvió al WhatsApp.
    */
   atRisk: boolean;
+  /** Algún dueño todavía no eligió su contraseña: el club está incompleto (no puede entrar al panel). */
+  ownerWithoutPassword: boolean;
   createdAt: string;
+}
+
+export interface AdminOwner {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  /** false: se dio de alta sin contraseña y todavía no la eligió con el link. */
+  hasPassword: boolean;
+}
+
+/** Link de un solo uso para que el dueño elija su contraseña. El token no se guarda en ningún lado del admin. */
+export interface PasswordLink {
+  token: string;
+  /** ISO 8601. */
+  expiresAt: string;
+  owner: { name: string; phone: string | null };
 }
 
 export interface OnboardingStep {
@@ -44,7 +63,7 @@ export interface AdminClubDetail extends AdminClubSummary {
   cancellationHours: number;
   /** Internas del equipo: el club no las ve. */
   notes: string | null;
-  owners: { id: string; name: string; email: string; phone: string | null }[];
+  owners: AdminOwner[];
   courts: AdminCourt[];
   onboarding: OnboardingStep[];
 }
