@@ -34,7 +34,7 @@ lib/
 ├── navigation.ts         módulos del menú (fase, roles, funcionalidades)
 ├── format.ts (+ .test)   fechas en hora argentina, etiquetas, riesgo de abandono
 └── schemas/              formularios (zod) y su conversión a lo que espera la API
-middleware.ts             redirige a /login sin cookie cy_admin_session
+middleware.ts             redirige a /login sin la cookie de aviso cy_admin (el token queda en la API)
 ```
 
 ## Comandos
