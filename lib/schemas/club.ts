@@ -33,7 +33,13 @@ export const ownerSchema = z.object({
   ownerName: text(2, MAX.owner, 'Ingresá el nombre.'),
   ownerEmail: z.email('Ingresá un email válido.').max(MAX.email, `Hasta ${MAX.email} letras.`),
   ownerPhone: z.string().trim().max(MAX.phone, `Hasta ${MAX.phone} caracteres.`),
-  ownerPassword: z.string(),
+  // bcrypt usa solo los primeros 72 bytes: la API rechaza el resto.
+  ownerPassword: z
+    .string()
+    .refine(
+      (p) => new TextEncoder().encode(p).length <= 72,
+      'Es demasiado larga: usá una más corta (la ñ y las letras con tilde cuentan doble).',
+    ),
 });
 export type OwnerForm = z.infer<typeof ownerSchema>;
 export const EMPTY_OWNER: OwnerForm = { ownerName: '', ownerEmail: '', ownerPhone: '', ownerPassword: '' };

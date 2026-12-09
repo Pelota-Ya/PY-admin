@@ -1,13 +1,13 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Copy, KeyRound, MessageCircle } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { control, Field, FormError } from '@/components/common/field';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { formatDayTime } from '@/lib/format';
-import { passwordLinkMessage, passwordLinkUrl, whatsappTo } from '@/lib/password-link';
+import { PANEL_URL, passwordLinkMessage, passwordLinkUrl, whatsappTo } from '@/lib/password-link';
 import { adminClubsService } from '@/lib/services/admin.service';
 import type { AdminClubDetail, AdminOwner } from '@/lib/types/admin';
 
@@ -26,8 +26,13 @@ export function PasswordLinkAction({ club, owner }: { club: AdminClubDetail; own
   const sending = useRef(false);
   // Al cancelar, el foco vuelve al botón que abrió el formulario.
   const refocus = useRef(false);
+  const qc = useQueryClient();
+  // Estable a propósito: una función nueva por render volvería a robar el foco en cada render.
+  const focusResult = useCallback((el: HTMLDivElement | null) => el?.focus(), []);
   const create = useMutation({
     mutationFn: () => adminClubsService.passwordLink(club.id, owner.id, reason === 'Otro' ? other.trim() : reason),
+    // La ficha se vuelve a pedir: así se ve al momento si el dueño ya eligió su contraseña.
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'club', club.id] }),
     onSettled: () => {
       sending.current = false;
     },
@@ -35,13 +40,27 @@ export function PasswordLinkAction({ club, owner }: { club: AdminClubDetail; own
   const first = owner.name.trim().split(/\s+/)[0];
   const ready = reason !== 'Otro' || other.trim().length >= 3;
 
+  if (!PANEL_URL) {
+    return (
+      <p role="alert" className="text-sm text-destructive">
+        Falta configurar NEXT_PUBLIC_PANEL_URL en el admin: sin eso no se puede armar el link.
+      </p>
+    );
+  }
+
   if (create.data) {
     const expires = formatDayTime(create.data.expiresAt);
-    const url = passwordLinkUrl(create.data.token);
+    const url = passwordLinkUrl(create.data.token, PANEL_URL);
     const text = passwordLinkMessage({ ownerName: owner.name, clubName: club.name, url, expires });
     const chat = whatsappTo(create.data.owner.phone, text);
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-lg bg-muted/50 p-3">
+      // El botón que lo generó desaparece: el foco pasa al resultado para no perder el lugar con teclado.
+      <div
+        ref={focusResult}
+        tabIndex={-1}
+        role="status"
+        className="flex flex-col gap-3 rounded-lg bg-muted/50 p-3 outline-none"
+      >
         <p className="text-sm">
           Link listo para {first}. Vence el {expires} y sirve una sola vez. Si generás otro, este deja de andar.
         </p>
@@ -65,6 +84,9 @@ export function PasswordLinkAction({ club, owner }: { club: AdminClubDetail; own
           </Button>
         </div>
         {!chat && <p className="text-sm text-muted-foreground">{first} no tiene celular cargado: copiá el mensaje.</p>}
+        <Button variant="ghost" className="h-11 self-start" onClick={() => create.reset()}>
+          Generar otro link
+        </Button>
       </div>
     );
   }

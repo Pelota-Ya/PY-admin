@@ -1,8 +1,8 @@
-/** Sin variable de entorno se usa el dominio de producción: es solo para armar el link, no un secreto. */
-export const PANEL_URL = process.env.NEXT_PUBLIC_PANEL_URL ?? 'https://panel.pelotaya.com.ar';
+/** Sin respaldo a propósito: en preview un link a producción mandaría al dueño al panel equivocado. */
+export const PANEL_URL = process.env.NEXT_PUBLIC_PANEL_URL;
 
 /** La pantalla del panel donde el dueño elige su contraseña. */
-export const passwordLinkUrl = (token: string, base = PANEL_URL) => `${base.replace(/\/+$/, '')}/clave/${token}`;
+export const passwordLinkUrl = (token: string, base: string) => `${base.replace(/\/+$/, '')}/clave/${token}`;
 
 /** El link va solo en su renglón: así WhatsApp lo reconoce entero. `expires`: el vencimiento que dio la API. */
 export const passwordLinkMessage = ({
