@@ -1,13 +1,13 @@
 ---
 name: admin-modulo
-description: Implementa un módulo nuevo o una funcionalidad del backoffice cancha-ya-admin (clubes, soporte, auditoría, sistema, configuración, suscripciones, ventas, comunicaciones) de punta a punta — endpoint /admin en la API, tipos, service, hook, pantalla y checkbox en FUNCIONALIDADES.md. Usar cuando se pide "hacé el módulo X del admin", "agregá al admin…" o al reemplazar un ModulePlaceholder.
+description: Implementa un módulo nuevo o una funcionalidad del backoffice pelota-ya-admin (clubes, soporte, auditoría, sistema, configuración, suscripciones, ventas, comunicaciones) de punta a punta — endpoint /admin en la API, tipos, service, hook, pantalla y checkbox en FUNCIONALIDADES.md. Usar cuando se pide "hacé el módulo X del admin", "agregá al admin…" o al reemplazar un ModulePlaceholder.
 argument-hint: [módulo o funcionalidad]
 ---
 
 # Módulo del admin — $ARGUMENTS
 
-1. **Ubicar la funcionalidad** en `cancha-ya-admin/FUNCIONALIDADES.md` (fase y alcance). Si no está, agregarla ahí primero y confirmar con el usuario.
-2. **API primero** (`cancha-ya-api`, skills `nest-modulo` y `endpoint-seguro`):
+1. **Ubicar la funcionalidad** en `pelota-ya-admin/FUNCIONALIDADES.md` (fase y alcance). Si no está, agregarla ahí primero y confirmar con el usuario.
+2. **API primero** (`pelota-ya-api`, skills `nest-modulo` y `endpoint-seguro`):
    - Rutas bajo `/admin/**`, en `src/admin/<módulo>/`, con `PlatformRoleGuard` + `@PlatformRoles(...)` (nunca el guard de club).
    - Escrituras con `AdminAuditInterceptor` y `reason` obligatorio en el DTO.
    - Las queries del admin **sí** cruzan clubes, pero paginadas (máx. 100) y sin traer datos personales que la pantalla no muestra.

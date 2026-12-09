@@ -7,8 +7,8 @@ const sans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const mono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Cancha Ya · Admin',
-  description: 'Backoffice interno del equipo de Cancha Ya',
+  title: 'Pelota Ya · Admin',
+  description: 'Backoffice interno del equipo de Pelota Ya',
   robots: { index: false, follow: false },
 };
 

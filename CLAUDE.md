@@ -1,6 +1,6 @@
-# CLAUDE.md — cancha-ya-admin
+# CLAUDE.md — pelota-ya-admin
 
-Backoffice **interno** del equipo de Cancha Ya (los devs y socios). Desde acá se gestionan los clubes clientes, el soporte, los cobros y la salud de la plataforma. Leer también el `CLAUDE.md` de la raíz.
+Backoffice **interno** del equipo de Pelota Ya (los devs y socios). Desde acá se gestionan los clubes clientes, el soporte, los cobros y la salud de la plataforma. Leer también el `CLAUDE.md` de la raíz.
 
 **Qué tiene y qué falta:** ver `FUNCIONALIDADES.md` (lista priorizada MVP / Fase 2 / Fase 3 con estado). Actualizar los checkboxes al terminar cada funcionalidad.
 
@@ -34,13 +34,13 @@ lib/
 ├── navigation.ts         módulos del menú (fase, roles, funcionalidades)
 ├── format.ts (+ .test)   fechas en hora argentina, etiquetas, riesgo de abandono
 └── schemas/              formularios (zod) y su conversión a lo que espera la API
-middleware.ts             redirige a /login sin la cookie de aviso cy_admin (el token queda en la API)
+middleware.ts             redirige a /login sin la cookie de aviso py_admin (el token queda en la API)
 ```
 
 ## Comandos
 
 ```bash
-npm run dev        # http://localhost:3003 (necesita la API en 3001 y un usuario: `npm run admin:create` en cancha-ya-api)
+npm run dev        # http://localhost:3003 (necesita la API en 3001 y un usuario: `npm run admin:create` en pelota-ya-api)
 npm run build
 npm run lint && npm run typecheck && npm test
 ```

@@ -24,7 +24,7 @@ export function ClubFields({
           className={control}
         />
       </Field>
-      <Field label="Link: canchaya.com.ar/…" hint={slugHint} error={errors.slug?.message}>
+      <Field label="Link: pelotaya.com.ar/…" hint={slugHint} error={errors.slug?.message}>
         <input
           {...register('slug')}
           autoComplete="off"

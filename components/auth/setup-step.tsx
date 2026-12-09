@@ -73,7 +73,7 @@ export function SetupStep({
           Instalá en tu celular una app de autenticación: Google Authenticator, Microsoft Authenticator o la que uses.
         </li>
         <li>
-          Agregá Cancha Ya Admin a la app:
+          Agregá Pelota Ya Admin a la app:
           <QueryState isLoading={setup.isLoading} error={setup.error} onRetry={() => void setup.refetch()} />
           {s && (
             <div className="mt-2 flex flex-col items-start gap-2">

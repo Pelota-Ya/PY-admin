@@ -1,5 +1,5 @@
-// Tipos del contrato con cancha-ya-api para las rutas /admin/**.
-// Espejo de cancha-ya-api/docs/contrato-api.md (sección Admin). Si la API cambia, actualizar acá en el mismo PR.
+// Tipos del contrato con pelota-ya-api para las rutas /admin/**.
+// Espejo de pelota-ya-api/docs/contrato-api.md (sección Admin). Si la API cambia, actualizar acá en el mismo PR.
 
 export type PlatformRole = 'superadmin' | 'support' | 'sales';
 
