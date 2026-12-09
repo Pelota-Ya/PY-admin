@@ -39,7 +39,7 @@ export function VerifyStep({ onDone, onExpired }: { onDone: () => void; onExpire
         <p className="text-sm text-muted-foreground">
           {backup
             ? 'Escribí uno de tus códigos de respaldo.'
-            : 'Abrí tu app de autenticación y escribí el código de Cancha Ya Admin.'}
+            : 'Abrí tu app de autenticación y escribí el código de Pelota Ya Admin.'}
         </p>
       </div>
       <CodeField key={String(backup)} backup={backup} error={missing} autoFocus />

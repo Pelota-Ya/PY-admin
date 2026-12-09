@@ -1,6 +1,6 @@
-# cancha-ya-admin
+# pelota-ya-admin
 
-Backoffice interno del equipo de Cancha Ya: clubes, soporte, auditoría, sistema y (fase 2) cobros y ventas.
+Backoffice interno del equipo de Pelota Ya: clubes, soporte, auditoría, sistema y (fase 2) cobros y ventas.
 
 ```bash
 nvm use 24

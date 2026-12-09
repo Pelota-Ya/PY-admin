@@ -49,7 +49,7 @@ it('avisa si al final del horario sobra tiempo que no se puede reservar', () => 
 });
 
 describe('después del login', () => {
-  const at = (next: string | null) => safeNext(next, 'https://admin.canchaya.com.ar');
+  const at = (next: string | null) => safeNext(next, 'https://admin.pelotaya.com.ar');
   it('vuelve a la pantalla interna que se pidió, nunca a otro sitio', () => {
     expect(at('/clubes/123?x=1')).toBe('/clubes/123?x=1');
     for (const bad of [

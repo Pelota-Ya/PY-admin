@@ -1,6 +1,6 @@
-# Cancha Ya Admin — funcionalidades
+# Pelota Ya Admin — funcionalidades
 
-El panel interno del equipo de Cancha Ya. Desde acá se dan de alta los clubes, se les da soporte, se cobra y se controla que la plataforma funcione. **No lo usan los clubes ni los jugadores.**
+El panel interno del equipo de Pelota Ya. Desde acá se dan de alta los clubes, se les da soporte, se cobra y se controla que la plataforma funcione. **No lo usan los clubes ni los jugadores.**
 
 Prioridad pensada para la etapa actual: salir con 2 o 3 clubes piloto, después cobrar y después crecer.
 
@@ -76,7 +76,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 
 ## 7. Configuración · MVP
 
-- [ ] Equipo de Cancha Ya: alta, rol, baja y su segundo factor.
+- [ ] Equipo de Pelota Ya: alta, rol, baja y su segundo factor.
 - [ ] Catálogo de deportes (fútbol 5/7/11, pádel, tenis, vóley, handball, básquet…).
 - [ ] Valores por defecto para clubes nuevos: ventana de reserva (14 días), anticipación mínima (30 min), horas para cancelar (3 h) y máximo de reservas futuras por teléfono (3).
 - [ ] **Funciones por club (feature flags)**: activar algo nuevo solo en un piloto antes de abrirlo a todos.
@@ -114,7 +114,7 @@ Cuando las señas con Mercado Pago estén activas:
 - [ ] Clubes con su cuenta de Mercado Pago conectada y su estado.
 - [ ] Webhooks fallidos y reintentos.
 - [ ] Buscar un pago y ver su estado real en Mercado Pago.
-- [ ] Asistir en reembolsos (el club cobra a su cuenta; Cancha Ya no toca la plata).
+- [ ] Asistir en reembolsos (el club cobra a su cuenta; Pelota Ya no toca la plata).
 
 ---
 
@@ -130,7 +130,7 @@ Cuando las señas con Mercado Pago estén activas:
 
 ---
 
-## Qué necesita la API (cancha-ya-api)
+## Qué necesita la API (pelota-ya-api)
 
 Todo vive bajo `/admin/**`, con un guard propio (`PlatformRoleGuard`) **separado** del de los clubes:
 

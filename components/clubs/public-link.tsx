@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 
 /** Sin variable de entorno se usa el dominio de producción: es solo para mostrar y copiar, no un secreto. */
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://canchaya.com.ar';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pelotaya.com.ar';
 
 /** El link del club: se abre para ver cómo queda y se copia para pegarlo en el WhatsApp del club. */
 export function PublicLink({ slug }: { slug: string }) {
