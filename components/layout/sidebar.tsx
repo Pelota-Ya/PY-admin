@@ -29,11 +29,6 @@ export function Sidebar() {
             >
               <m.icon className="size-4" aria-hidden />
               <span className="flex-1">{m.label}</span>
-              {m.tag && (
-                <span className="rounded border border-sidebar-foreground/30 px-1 text-xs text-sidebar-foreground">
-                  {m.tag}
-                </span>
-              )}
             </Link>
           );
         })}
