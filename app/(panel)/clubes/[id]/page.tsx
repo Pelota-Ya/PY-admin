@@ -10,6 +10,7 @@ import { OwnersSection } from '@/components/clubs/owners-section';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
 import { PublicLink } from '@/components/clubs/public-link';
 import { QueryState } from '@/components/common/query-state';
+import { ClubDetailSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClub, useMe } from '@/hooks/use-admin-data';
@@ -35,6 +36,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
         }}
         notFound="No encontramos ese club. Puede que el link esté mal o que se haya borrado."
         back={{ href: '/clubes', label: 'Ver todos los clubes' }}
+        loading={<ClubDetailSkeleton />}
       />
       {c && role && (
         <>

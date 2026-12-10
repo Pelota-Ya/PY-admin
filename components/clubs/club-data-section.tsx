@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { ClubFields } from '@/components/clubs/club-fields';
@@ -17,6 +17,7 @@ import type { AdminClubDetail } from '@/lib/types/admin';
 
 export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canEdit: boolean }) {
   const [editing, setEditing] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   // Si se recargó con la edición a medias, se reabre con lo escrito (sessionStorage solo existe en el navegador).
   useEffect(() => {
     if (canEdit && hasDraft(editDraftKey.club(club.id))) setEditing(true);
@@ -28,7 +29,7 @@ export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canE
     ['Notas internas', club.notes ?? 'Sin notas'],
   ];
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="data-title">
+    <section ref={ref} className="flex flex-col scroll-mt-4 gap-3" aria-labelledby="data-title">
       <div className="flex items-center justify-between">
         <h2 id="data-title" className="text-lg font-semibold">
           Datos
@@ -40,7 +41,14 @@ export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canE
         )}
       </div>
       {editing ? (
-        <EditForm club={club} onDone={() => setEditing(false)} />
+        <EditForm
+          club={club}
+          onDone={() => {
+            setEditing(false);
+            // El formulario es mucho más alto que los datos: sin esto, en el celular quedan fuera de la pantalla.
+            ref.current?.scrollIntoView({ block: 'start' });
+          }}
+        />
       ) : (
         <dl className="grid grid-cols-[8rem_1fr] gap-y-2 rounded-lg border p-4 text-sm">
           {rows.map(([label, value]) => (

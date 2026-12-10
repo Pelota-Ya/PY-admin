@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { FormError } from '@/components/common/field';
 import { QueryState } from '@/components/common/query-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { ApiError } from '@/lib/api-client';
 import { adminAuthService } from '@/lib/services/admin.service';
@@ -74,7 +75,19 @@ export function SetupStep({
         </li>
         <li>
           Agregá Pelota Ya Admin a la app:
-          <QueryState isLoading={setup.isLoading} error={setup.error} onRetry={() => void setup.refetch()} />
+          <QueryState
+            isLoading={setup.isLoading}
+            error={setup.error}
+            onRetry={() => void setup.refetch()}
+            loading={
+              <div className="mt-2 flex flex-col items-start gap-2">
+                <Skeleton className="size-48 rounded-lg" />
+                <Skeleton className="h-11 w-56" />
+                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-11 w-full" />
+              </div>
+            }
+          />
           {s && (
             <div className="mt-2 flex flex-col items-start gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- SVG generado por la API, no hay nada que optimizar */}

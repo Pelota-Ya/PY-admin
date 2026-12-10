@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { ClubsTable } from '@/components/clubs/clubs-table';
 import { QueryState } from '@/components/common/query-state';
+import { ClubsTableSkeleton } from '@/components/common/skeletons';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
@@ -26,7 +27,7 @@ const FILTERS: (ClubLifecycle | undefined)[] = [
 // useSearchParams necesita un Suspense para que Next pueda armar la página.
 export default function ClubsPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<ClubsTableSkeleton />}>
       <ClubsList />
     </Suspense>
   );
@@ -36,7 +37,6 @@ export default function ClubsPage() {
  * Búsqueda, filtro y página viven en la URL: al volver de la ficha de un club (o recargar) se sigue donde estaba.
  */
 function ClubsList() {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const lifecycle = (FILTERS.find((f) => f && f === params.get('estado')) ?? undefined) as ClubLifecycle | undefined;
@@ -49,7 +49,9 @@ function ClubsList() {
     if (next.q) p.set('q', next.q);
     if (next.estado) p.set('estado', next.estado);
     if (next.pagina && next.pagina > 1) p.set('pagina', String(next.pagina));
-    router.replace(p.size ? `${pathname}?${p}` : pathname, { scroll: false });
+    // Historial nativo, no router.replace: no espera al server (~600 ms con señal mala) y Next mantiene
+    // useSearchParams al día con replaceState.
+    window.history.replaceState(null, '', p.size ? `${pathname}?${p}` : pathname);
   };
   // Para que "← Clubes" desde un club vuelva a esta misma vista.
   useEffect(() => {
@@ -78,12 +80,19 @@ function ClubsList() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Clubes</h1>
-          <p className="text-muted-foreground" aria-live="polite">
-            {d
-              ? d.total > d.items.length
-                ? `Mostrando ${d.items.length} de ${plural(d.total, 'club', 'clubes')}`
-                : plural(d.total, 'club', 'clubes')
-              : ' '}
+          <p className="min-h-6 text-muted-foreground" aria-live="polite">
+            {d ? (
+              d.total > d.items.length ? (
+                `Mostrando ${d.items.length} de ${plural(d.total, 'club', 'clubes')}`
+              ) : (
+                plural(d.total, 'club', 'clubes')
+              )
+            ) : (
+              <span
+                aria-hidden
+                className="inline-block h-4 w-48 rounded-md bg-muted align-middle motion-safe:animate-pulse"
+              />
+            )}
           </p>
         </div>
         <label className="flex w-full flex-col gap-1 text-sm md:max-w-xs">
@@ -122,7 +131,12 @@ function ClubsList() {
         ))}
       </div>
 
-      <QueryState isLoading={clubs.isLoading} error={clubs.error} onRetry={() => clubs.refetch()} />
+      <QueryState
+        isLoading={clubs.isLoading}
+        error={clubs.error}
+        onRetry={() => clubs.refetch()}
+        loading={<ClubsTableSkeleton />}
+      />
       {d && (
         <div className={cn('flex flex-col gap-4', clubs.isPlaceholderData && 'opacity-60')}>
           <ClubsTable clubs={d.items} />
