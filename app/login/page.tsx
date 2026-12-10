@@ -8,6 +8,7 @@ import { SetupStep } from '@/components/auth/setup-step';
 import { VerifyStep } from '@/components/auth/verify-step';
 import { control, Field, FormError } from '@/components/common/field';
 import { Button } from '@/components/ui/button';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { safeNext } from '@/lib/safe-next';
 import { adminAuthService } from '@/lib/services/admin.service';
 import type { LoginNext } from '@/lib/types/admin';
@@ -23,6 +24,7 @@ type Step = 'password' | LoginNext | { codes: string[] };
 /** Login del equipo en dos pasos: contraseña → código de la app (2FA obligatorio). La primera vez, configurar la app. */
 export default function LoginPage() {
   const [step, setStep] = useState<Step>('password');
+  const hydrated = useHydrated();
   // Pase vencido (más de 5 min en el segundo paso): vuelve a la contraseña con el motivo.
   const [notice, setNotice] = useState<string>();
   // El email sobrevive al ir y volver del segundo paso: en el celular, en plena visita, no hay que escribirlo de nuevo.
@@ -150,7 +152,7 @@ export default function LoginPage() {
         <div ref={errorBox} tabIndex={-1} className="outline-none">
           <FormError error={login.error} />
         </div>
-        <Button type="submit" className="h-11" disabled={login.isPending}>
+        <Button type="submit" className="h-11" disabled={login.isPending || !hydrated}>
           {login.isPending ? 'Entrando…' : 'Continuar'}
         </Button>
       </form>

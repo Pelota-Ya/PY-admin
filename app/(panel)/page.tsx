@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { QueryState } from '@/components/common/query-state';
+import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
@@ -24,7 +25,23 @@ export default function HomePage() {
     <div className="flex flex-col gap-8">
       <h1 className="text-2xl font-semibold">Inicio</h1>
 
-      <QueryState isLoading={overview.isLoading} error={overview.error} onRetry={() => overview.refetch()} />
+      <QueryState
+        isLoading={overview.isLoading}
+        error={overview.error}
+        onRetry={() => overview.refetch()}
+        loading={
+          <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatCardsSkeleton
+              cards={[
+                { label: 'Clubes activos + pilotos', hint: '0 en piloto' },
+                { label: 'Reservas últimos 7 días', hint: '+0% vs semana anterior' },
+                { label: 'Reservas online (30 días)', hint: 'El resto se cargó a mano' },
+                { label: 'Clubes en riesgo', hint: '7+ días sin usar el panel' },
+              ]}
+            />
+          </section>
+        }
+      />
       {s && (
         <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen">
           <StatCard
@@ -48,7 +65,12 @@ export default function HomePage() {
             <CardTitle>Clubes en riesgo de abandono</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 text-sm">
-            <QueryState isLoading={atRisk.isLoading} error={atRisk.error} onRetry={() => atRisk.refetch()} />
+            <QueryState
+              isLoading={atRisk.isLoading}
+              error={atRisk.error}
+              onRetry={() => atRisk.refetch()}
+              loading={<RowsSkeleton count={3} tall />}
+            />
             {atRisk.data?.items.length === 0 && (
               <p className="text-muted-foreground">Todos los clubes usaron el panel en los últimos 7 días.</p>
             )}
@@ -75,7 +97,12 @@ export default function HomePage() {
             <CardTitle>Estado del sistema</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 text-sm">
-            <QueryState isLoading={checks.isLoading} error={checks.error} onRetry={() => checks.refetch()} />
+            <QueryState
+              isLoading={checks.isLoading}
+              error={checks.error}
+              onRetry={() => checks.refetch()}
+              loading={<RowsSkeleton count={2} />}
+            />
             {checks.data?.map((c) => (
               <div key={c.key} className="flex items-start gap-2">
                 <span className={`mt-1.5 size-2 shrink-0 rounded-full ${STATUS[c.status].dot}`} aria-hidden />
