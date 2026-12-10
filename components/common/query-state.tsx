@@ -12,6 +12,7 @@ export function QueryState({
   onRetry,
   notFound,
   back,
+  loading,
 }: {
   isLoading: boolean;
   error: Error | null;
@@ -19,7 +20,18 @@ export function QueryState({
   /** Texto para un 400/404 (por ejemplo, un link viejo a un club borrado). */
   notFound?: string;
   back?: { href: string; label: string };
+  /** Skeleton con la forma de lo que va a aparecer, en lugar del texto "Cargando…". */
+  loading?: React.ReactNode;
 }) {
+  if (isLoading && loading)
+    return (
+      <div>
+        <p role="status" className="sr-only">
+          Cargando…
+        </p>
+        {loading}
+      </div>
+    );
   if (isLoading)
     return (
       <p className="py-8 text-sm text-muted-foreground" aria-live="polite">

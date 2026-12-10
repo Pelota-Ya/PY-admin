@@ -12,6 +12,7 @@ import { FormError } from '@/components/common/field';
 import { Button } from '@/components/ui/button';
 import { useSaveClub } from '@/hooks/use-admin-data';
 import { clearDraft, newId, useDraft } from '@/hooks/use-draft';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { ApiError } from '@/lib/api-client';
 import {
   type ClubForm,
@@ -34,6 +35,7 @@ const OWNER_LATER_DRAFT = 'club-nuevo:sin-dueno';
 
 /** Se completa en la visita, mientras el dueño cuenta cómo es el club. Al guardar, sigue en la ficha con las canchas. */
 export default function NewClubPage() {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [ownerLater, setOwnerLater] = useState(false);
   const errorBox = useRef<HTMLDivElement>(null);
@@ -99,7 +101,8 @@ export default function NewClubPage() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="mx-auto flex max-w-3xl flex-col gap-8">
+    // post: si se toca antes de que cargue el JS, la contraseña del dueño no queda en la URL.
+    <form method="post" onSubmit={submit} noValidate className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
         <BackToClubs />
         <h1 className="mt-2 text-2xl font-semibold">Nuevo club</h1>
@@ -130,7 +133,7 @@ export default function NewClubPage() {
       <div ref={errorBox} tabIndex={-1} className="outline-none">
         <FormError error={inField ? null : save.error} />
       </div>
-      <Button type="submit" className="h-12 text-base" disabled={save.isPending || save.isSuccess}>
+      <Button type="submit" className="h-12 text-base" disabled={save.isPending || save.isSuccess || !hydrated}>
         {save.isPending ? 'Guardando…' : 'Crear club y cargar canchas'}
       </Button>
     </form>
