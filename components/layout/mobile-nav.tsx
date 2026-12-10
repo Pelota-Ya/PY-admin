@@ -24,7 +24,6 @@ export function MobileNav() {
             )}
           >
             {m.label}
-            {m.tag && <span className="ml-1 text-xs">· {m.tag}</span>}
           </Link>
         );
       })}

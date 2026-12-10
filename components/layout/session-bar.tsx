@@ -15,14 +15,10 @@ export function SessionBar() {
   return (
     <div className="flex items-center justify-end gap-3 border-b px-4 text-sm text-muted-foreground">
       <span className="min-w-0 truncate">{me.data?.name}</span>
-      <button
-        type="button"
-        aria-label="Cerrar todas las sesiones"
-        className="min-h-11 shrink-0 underline"
-        onClick={revokeAll}
-      >
-        <span className="sm:hidden">Cerrar todas</span>
-        <span className="max-sm:hidden">Cerrar todas las sesiones</span>
+      <button type="button" className="min-h-11 shrink-0 underline" onClick={revokeAll}>
+        {/* "Cerrar todas" se confundía con "Cerrar sesión": dice dónde cierra. */}
+        <span className="sm:hidden">Cerrar en todos lados</span>
+        <span className="max-sm:hidden">Cerrar sesión en todos lados</span>
       </button>
       <button
         type="button"
