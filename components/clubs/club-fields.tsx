@@ -2,6 +2,7 @@ import type { UseFormReturn } from 'react-hook-form';
 import { control, Field } from '@/components/common/field';
 import { type ClubForm, type ClubValues, MAX } from '@/lib/schemas/club';
 import { cn } from '@/lib/utils';
+import { inputRule } from '@/lib/input-rules';
 
 export function ClubFields({
   form,
@@ -27,6 +28,7 @@ export function ClubFields({
       <Field label="Link: pelotaya.com.ar/…" hint={slugHint} error={errors.slug?.message}>
         <input
           {...register('slug')}
+          {...inputRule('slug', 60)}
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -44,14 +46,14 @@ export function ClubFields({
         <input
           {...register('phone')}
           type="tel"
-          maxLength={30}
+          {...inputRule('telefono', 20)}
           autoComplete="off"
           placeholder="11 2345-6789"
           className={control}
         />
       </Field>
       <Field label="Cancelación online: horas antes del turno" error={errors.cancellationHours?.message}>
-        <input {...register('cancellationHours')} inputMode="numeric" className={control} />
+        <input {...register('cancellationHours')} {...inputRule('entero', 2)} className={control} />
       </Field>
       <Field
         label="Notas internas (opcional)"

@@ -29,6 +29,7 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
   const [zeroOk, setZeroOk] = useState(false);
   const [reason, setReason] = useState('Cambio de horarios o precios');
   const form = useForm<Form, unknown, CourtValues>({
+    mode: 'onTouched',
     resolver: zodResolver(courtSchema),
     defaultValues: toCourtForm(court, club.courts.at(-1), club.courts.length),
   });
@@ -67,7 +68,7 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
     >
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Nombre" error={formState.errors.name?.message}>
-          <input {...register('name')} autoComplete="off" className={control} />
+          <input {...register('name')} maxLength={60} autoComplete="off" className={control} />
         </Field>
         <Field label="Detalle (opcional)">
           <input
@@ -106,7 +107,7 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
             Se puede reservar
           </label>
           <Field label="Motivo del cambio" hint="Queda en el registro del equipo.">
-            <input value={reason} onChange={(e) => setReason(e.target.value)} className={control} />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className={control} />
           </Field>
         </>
       )}

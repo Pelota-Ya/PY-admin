@@ -59,7 +59,11 @@ export function OwnersSection({ club, canEdit }: { club: AdminClubDetail; canEdi
 }
 
 function AddOwner({ clubId, onDone }: { clubId: string; onDone: () => void }) {
-  const form = useForm<OwnerForm>({ resolver: zodResolver(ownerSchema), defaultValues: EMPTY_OWNER });
+  const form = useForm<OwnerForm>({
+    mode: 'onTouched',
+    resolver: zodResolver(ownerSchema),
+    defaultValues: EMPTY_OWNER,
+  });
   const save = useSaveClub(
     (v: OwnerForm) => adminClubsService.addOwner(clubId, toOwnerInput(v)),
     (club) => {

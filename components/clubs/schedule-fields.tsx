@@ -4,6 +4,7 @@ import { control, Field } from '@/components/common/field';
 import { Button } from '@/components/ui/button';
 import { type CourtForm, type CourtValues, EMPTY_BLOCK, lastSlotEnd, WEEK } from '@/lib/schemas/court';
 import { cn } from '@/lib/utils';
+import { inputRule } from '@/lib/input-rules';
 
 /** Horarios y precios como los dicta el club: "todos los días de 9 a 18, $30.000; de 18 a 1, $38.000". */
 export function ScheduleFields({ form }: { form: UseFormReturn<CourtForm, unknown, CourtValues> }) {
@@ -58,7 +59,7 @@ export function ScheduleFields({ form }: { form: UseFormReturn<CourtForm, unknow
             <Field label="Precio del turno" className="col-span-2 md:col-span-1" error={errors?.[i]?.price?.message}>
               <input
                 {...register(`schedule.${i}.price`)}
-                inputMode="numeric"
+                {...inputRule('precio', 15)}
                 placeholder="$ 30.000"
                 className={control}
               />
