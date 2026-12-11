@@ -91,6 +91,7 @@ export function CourtForm({ club, court, onDone }: { club: AdminClubDetail; cour
           <select {...register('slotMinutes', { valueAsNumber: true })} className={control}>
             {SLOT_MINUTES.map((m) => (
               <option key={m} value={m}>
+                {/* plural-ok: SLOT_MINUTES va de 30 a 120 */}
                 {m} minutos
               </option>
             ))}

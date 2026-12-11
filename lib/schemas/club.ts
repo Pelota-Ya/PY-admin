@@ -13,6 +13,7 @@ export const slugify = (name: string) =>
 
 /** Mismos topes que la API: el error sale en el campo y no como un cartel al pie después de guardar. */
 const text = (min: number, max: number, message: string) =>
+  // plural-ok: los topes son de varias letras
   z.string().trim().min(min, message).max(max, `Hasta ${max} letras.`);
 
 export const MAX = { name: 80, address: 120, city: 80, owner: 80, phone: 30, email: 200 } as const;

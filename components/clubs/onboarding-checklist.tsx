@@ -6,6 +6,7 @@ export function OnboardingChecklist({ steps }: { steps: OnboardingStep[] }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
+        {/* plural-ok: la lista siempre tiene varios pasos */}
         {done} de {steps.length} pasos completos
       </p>
       <ol className="flex flex-col gap-2 text-sm">

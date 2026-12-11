@@ -86,6 +86,7 @@ export default function HomePage() {
             ))}
             {atRisk.data && atRisk.data.total > atRisk.data.items.length && (
               <Link href="/clubes" className="flex min-h-11 items-center px-2 text-muted-foreground hover:underline">
+                {/* plural-ok: solo aparece si hay más de los que ya se listan */}
                 Ver los {atRisk.data.total} clubes en riesgo
               </Link>
             )}
