@@ -57,18 +57,21 @@ function ClubsList() {
   useEffect(() => {
     rememberList(params.size ? `${pathname}?${params}` : pathname);
   }, [pathname, params]);
-  const setLifecycle = (estado?: ClubLifecycle) => go({ q: debouncedQ, estado });
+  const setLifecycle = (estado?: ClubLifecycle) => go({ q, estado });
   const setPage = (pagina: number) => {
-    go({ q: debouncedQ, estado: lifecycle, pagina });
+    go({ q, estado: lifecycle, pagina });
     // La página nueva arranca arriba: si no, el celular queda mirando el final de la lista.
     window.scrollTo({ top: 0 });
   };
-  // Lo escrito pasa a la URL cuando se deja de tipear (y vuelve a la página 1).
-  useEffect(() => {
-    if (debouncedQ !== (params.get('q') ?? '')) go({ q: debouncedQ, estado: lifecycle });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedQ]);
+  // Lo escrito pasa a la URL al tipear (y vuelve a la página 1), no al dejar de tipear: una escritura tardía
+  // cancelaba la navegación si la persona tocaba un club enseguida. La búsqueda en la API sí espera.
+  const search = (value: string) => {
+    setQ(value);
+    go({ q: value, estado: lifecycle });
+  };
   const clubs = useClubs({ q: debouncedQ, lifecycle, page });
+  // Mientras la búsqueda espera, la paginación todavía es la de la búsqueda anterior: no sirve tocarla.
+  const searching = q !== debouncedQ;
   const d = clubs.data;
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
 
@@ -104,7 +107,7 @@ function ClubsList() {
             maxLength={80}
             placeholder="Buscar por nombre, link o localidad"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => search(e.target.value)}
           />
         </label>
       </header>
@@ -142,16 +145,21 @@ function ClubsList() {
           <ClubsTable clubs={d.items} />
           {pages > 1 && (
             <nav className="flex items-center justify-between gap-3 text-sm md:justify-start" aria-label="Páginas">
-              <Button variant="outline" className="h-11 px-4" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+              <Button
+                variant="outline"
+                className="h-11 px-4"
+                disabled={searching || page <= 1}
+                onClick={() => setPage(page - 1)}
+              >
                 Anterior
               </Button>
-              <span className="tabular-nums">
+              <span className="whitespace-nowrap tabular-nums">
                 Página {page} de {pages}
               </span>
               <Button
                 variant="outline"
                 className="h-11 px-4"
-                disabled={page >= pages}
+                disabled={searching || page >= pages}
                 onClick={() => setPage(page + 1)}
               >
                 Siguiente
