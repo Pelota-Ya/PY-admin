@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Eye, EyeOff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -89,7 +90,18 @@ export default function LoginPage() {
     return (
       <main className="flex min-h-dvh items-center justify-center p-4">
         <div className="flex w-full max-w-sm flex-col gap-4">
-          <h1 className="text-2xl font-semibold">Pelota Ya · Admin</h1>
+          <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
+            <Image
+              src="/brand/logo-claro.svg"
+              alt="Pelota Ya"
+              width={969}
+              height={209}
+              priority
+              unoptimized
+              className="h-8 w-auto"
+            />{' '}
+            <span>Admin</span>
+          </h1>
           {step === 'totp' && <VerifyStep onDone={goNext} onExpired={backToPassword} />}
           {step === 'setup' && <SetupStep onCodes={(codes) => setStep({ codes })} onExpired={backToPassword} />}
           {typeof step !== 'object' && (
@@ -107,7 +119,18 @@ export default function LoginPage() {
     <main className="flex min-h-dvh items-center justify-center p-4">
       <form className="flex w-full max-w-sm flex-col gap-4" method="post" noValidate onSubmit={submit}>
         <div>
-          <h1 className="text-2xl font-semibold">Pelota Ya · Admin</h1>
+          <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
+            <Image
+              src="/brand/logo-claro.svg"
+              alt="Pelota Ya"
+              width={969}
+              height={209}
+              priority
+              unoptimized
+              className="h-8 w-auto"
+            />{' '}
+            <span>Admin</span>
+          </h1>
           <p className="text-sm text-muted-foreground">Acceso solo para el equipo.</p>
         </div>
         {notice && !login.error && (
