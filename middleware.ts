@@ -15,5 +15,6 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!login(?:/|$)|_next/static|_next/image|favicon.ico).*)'],
+  // brand/ e íconos: el login los muestra antes de que haya sesión.
+  matcher: ['/((?!login(?:/|$)|brand/|icon\\.svg|apple-icon\\.png|_next/static|_next/image|favicon.ico).*)'],
 };
