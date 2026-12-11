@@ -43,6 +43,7 @@ middleware.ts             redirige a /login sin la cookie de aviso py_admin (el 
 npm run dev        # http://localhost:3003 (necesita la API en 3001 y un usuario: `npm run admin:create` en pelota-ya-api)
 npm run build
 npm run lint && npm run typecheck && npm test
+npm run e2e        # Playwright contra la API real (login con 2FA, clubes); skill e2e-playwright
 ```
 
 ## Reglas específicas (además de las de la raíz)
