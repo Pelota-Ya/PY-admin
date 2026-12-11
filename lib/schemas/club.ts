@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isArPhone, PERSON_NAME, PERSON_NAME_MESSAGE, PHONE_MESSAGE } from '@/lib/input-rules';
 import type { AdminClubDetail, ClubInput, OwnerInput } from '@/lib/types/admin';
 
 /** "Club Ñandú 5 de Mayo" → "club-nandu-5-de-mayo" */
@@ -31,12 +32,22 @@ export const RESERVED_SLUGS = [
 ];
 
 export const ownerSchema = z.object({
-  ownerName: text(2, MAX.owner, 'Ingresá el nombre.'),
-  ownerEmail: z.email('Ingresá un email válido.').max(MAX.email, `Hasta ${MAX.email} letras.`),
-  ownerPhone: z.string().trim().max(MAX.phone, `Hasta ${MAX.phone} caracteres.`),
+  ownerName: text(1, MAX.owner, 'Ingresá el nombre.')
+    .min(2, 'Al menos 2 letras.')
+    .regex(PERSON_NAME, PERSON_NAME_MESSAGE),
+  ownerEmail: z
+    .string()
+    .trim()
+    .pipe(z.email('Ingresá un email válido.').max(MAX.email, `Hasta ${MAX.email} letras.`)),
+  ownerPhone: z
+    .string()
+    .trim()
+    .max(MAX.phone, `Hasta ${MAX.phone} caracteres.`)
+    .refine((v) => !v || isArPhone(v), PHONE_MESSAGE),
   // bcrypt usa solo los primeros 72 bytes: la API rechaza el resto.
   ownerPassword: z
     .string()
+    .refine((p) => !p || p.length >= 8, 'Tiene que tener 8 caracteres o más.')
     .refine(
       (p) => new TextEncoder().encode(p).length <= 72,
       'Es demasiado larga: usá una más corta (la ñ y las letras con tilde cuentan doble).',
@@ -63,7 +74,11 @@ export const clubSchema = z.object({
     .refine((s) => !RESERVED_SLUGS.includes(s), 'Ese link está reservado. Elegí otro.'),
   address: text(2, MAX.address, 'Ingresá la dirección.'),
   city: text(2, MAX.city, 'Ingresá la localidad.'),
-  phone: z.string().trim().max(MAX.phone, `Hasta ${MAX.phone} caracteres.`),
+  phone: z
+    .string()
+    .trim()
+    .max(MAX.phone, `Hasta ${MAX.phone} caracteres.`)
+    .refine((v) => !v || isArPhone(v), PHONE_MESSAGE),
   // Vacío no es 0: con 0 se podría cancelar hasta el minuto en que empieza el turno.
   cancellationHours: z
     .string()

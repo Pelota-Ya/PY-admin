@@ -66,6 +66,7 @@ export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canE
 function EditForm({ club, onDone }: { club: AdminClubDetail; onDone: () => void }) {
   const [reason, setReason] = useState('Corrección de datos');
   const form = useForm<ClubForm, unknown, ClubValues>({
+    mode: 'onTouched',
     resolver: zodResolver(clubSchema),
     defaultValues: toClubForm(club),
   });
@@ -100,7 +101,7 @@ function EditForm({ club, onDone }: { club: AdminClubDetail; onDone: () => void 
         slugHint="Si lo cambiás, el link anterior deja de funcionar: hay que actualizarlo en el WhatsApp del club."
       />
       <Field label="Motivo del cambio" hint="Queda en el registro del equipo.">
-        <input value={reason} onChange={(e) => setReason(e.target.value)} className={control} />
+        <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className={control} />
       </Field>
       <FormError error={save.error instanceof ApiError && CLUB_FIELD[save.error.code] ? null : save.error} />
       <div className="grid grid-cols-2 gap-3">

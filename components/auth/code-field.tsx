@@ -1,4 +1,5 @@
 import { Field, control } from '@/components/common/field';
+import { inputRule } from '@/lib/input-rules';
 
 /**
  * El código de 6 números de la app (o uno de respaldo): teclado numérico y autocompletar del celular. Con `autoFocus`,
@@ -20,16 +21,15 @@ export function CodeField({ backup, error, autoFocus }: { backup?: boolean; erro
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          maxLength={12}
+          {...inputRule('codigo-respaldo', 12)}
           className={control}
         />
       ) : (
         <input
           name="code"
           autoFocus={autoFocus}
-          inputMode="numeric"
+          {...inputRule('codigo', 6)}
           autoComplete="one-time-code"
-          maxLength={7}
           className={`${control} font-mono tracking-[0.3em]`}
         />
       )}
