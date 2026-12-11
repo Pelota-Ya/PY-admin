@@ -66,7 +66,7 @@ export function overlappingBlock(blocks: { days: number[]; from: string; to: str
 
 export const courtSchema = z.object({
   name: z.string().trim().min(1, 'Ingresá el nombre.').max(60, 'Hasta 60 letras.'),
-  description: z.string().trim(),
+  description: z.string().trim().max(100, 'Hasta 100 letras.'),
   sportCode: z.string(),
   slotMinutes: z.number(),
   active: z.boolean(),

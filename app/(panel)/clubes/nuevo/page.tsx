@@ -49,6 +49,7 @@ export default function NewClubPage() {
     else sessionStorage.removeItem(OWNER_LATER_DRAFT);
   };
   const club = useForm<ClubForm, unknown, ClubValues>({
+    mode: 'onTouched',
     resolver: zodResolver(clubSchema),
     defaultValues: toClubForm(),
   });

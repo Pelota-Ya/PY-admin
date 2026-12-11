@@ -8,6 +8,7 @@ import { useSaveClub } from '@/hooks/use-admin-data';
 import { LIFECYCLE_LABEL } from '@/lib/format';
 import { adminClubsService } from '@/lib/services/admin.service';
 import type { AdminClubDetail, ClubLifecycle } from '@/lib/types/admin';
+import { inputRule } from '@/lib/input-rules';
 
 const EFFECT: Record<ClubLifecycle, string> = {
   lead: 'El link del club no funciona.',
@@ -56,13 +57,14 @@ export function LifecycleSection({ club }: { club: AdminClubDetail }) {
         {next !== club.lifecycle && (
           <>
             <Field label="Motivo">
-              <input value={reason} onChange={(e) => setReason(e.target.value)} className={control} />
+              <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className={control} />
             </Field>
             {harmful && (
               <Field label={`Para confirmar, escribí ${club.slug}`}>
                 <input
                   value={typed}
                   onChange={(e) => setTyped(e.target.value)}
+                  {...inputRule('slug', 60)}
                   autoCapitalize="none"
                   autoComplete="off"
                   className={control}
