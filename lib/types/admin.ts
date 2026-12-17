@@ -149,3 +149,39 @@ export interface Paginated<T> {
   page: number;
   pageSize: number;
 }
+
+export type BillingState = 'none' | 'trial' | 'active' | 'overdue';
+export type PaymentMethod = 'transfer' | 'mercadopago' | 'cash';
+
+/** Fechas YYYY-MM-DD en la zona del club. dueOn es el último día cubierto; daysLeft < 0 = vencido hace N días. */
+export interface Billing {
+  trialEndsOn: string | null;
+  state: BillingState;
+  dueOn: string | null;
+  daysLeft: number | null;
+}
+
+export interface BillingRow extends Billing {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+}
+
+export interface ClubPayment {
+  id: string;
+  amount: number;
+  method: PaymentMethod;
+  paidOn: string;
+  /** periodTo no está incluido. */
+  periodFrom: string;
+  periodTo: string;
+  note: string | null;
+  createdAt: string;
+  voidedAt: string | null;
+  voidReason: string | null;
+}
+
+export interface ClubBilling extends Billing {
+  payments: ClubPayment[];
+}
