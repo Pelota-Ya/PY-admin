@@ -2,6 +2,7 @@ import {
   Activity,
   Building2,
   CreditCard,
+  Filter,
   Handshake,
   LayoutDashboard,
   LifeBuoy,
@@ -45,6 +46,15 @@ export const NAV: NavModule[] = [
     phase: 'MVP',
     roles: ALL,
     summary: 'Todos los clientes y su estado.',
+    features: [],
+  },
+  {
+    href: '/embudo',
+    label: 'Embudo',
+    icon: Filter,
+    phase: 'MVP',
+    roles: ALL,
+    summary: 'En qué paso se van los jugadores antes de reservar.',
     features: [],
   },
   {

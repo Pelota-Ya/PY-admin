@@ -10,6 +10,7 @@ import {
   type ClubListFilters,
 } from '@/lib/services/admin.service';
 import type { AdminClubDetail } from '@/lib/types/admin';
+import type { Device, FunnelPeriod } from '@/lib/types/funnel';
 
 export const useMe = () => useQuery({ queryKey: ['admin', 'me'], queryFn: adminAuthService.me, staleTime: 5 * 60_000 });
 
@@ -40,6 +41,20 @@ export const useClub = (id: string) =>
 
 export const useOverview = () =>
   useQuery({ queryKey: ['admin', 'overview'], queryFn: adminStatsService.overview, refetchInterval: 60_000 });
+
+export const useFunnel = (period: FunnelPeriod) =>
+  useQuery({
+    queryKey: ['admin', 'funnel', period],
+    queryFn: () => adminStatsService.funnel(period),
+    placeholderData: keepPreviousData,
+  });
+
+export const useClubFunnel = (id: string, period: FunnelPeriod, device?: Device) =>
+  useQuery({
+    queryKey: ['admin', 'club-funnel', id, period, device],
+    queryFn: () => adminStatsService.clubFunnel(id, period, device),
+    placeholderData: keepPreviousData,
+  });
 
 export const useSystemChecks = () =>
   useQuery({ queryKey: ['admin', 'system'], queryFn: adminSystemService.checks, refetchInterval: 30_000 });

@@ -52,4 +52,7 @@ export const SPORT_LABEL: Record<Sport, string> = {
 };
 
 /** "1 club", "3 clubes", "1 reserva", "0 reservas". */
-export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+/** 12345 → "12.345". */
+export const formatCount = (n: number) => n.toLocaleString('es-AR');
+
+export const plural = (n: number, one: string, many: string) => `${formatCount(n)} ${n === 1 ? one : many}`;
