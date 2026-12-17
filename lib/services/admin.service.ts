@@ -9,6 +9,9 @@ import type {
   OwnerInput,
   AdminClubDetail,
   AdminClubSummary,
+  BillingRow,
+  ClubBilling,
+  PaymentMethod,
   ClubLifecycle,
   Paginated,
   PasswordLink,
@@ -77,6 +80,21 @@ export const adminStatsService = {
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
   clubFunnel: (id: string, period: FunnelPeriod, device?: Device) =>
     api<ClubFunnel>(`${club(id)}/funnel?${new URLSearchParams({ period, ...(device && { device }) })}`),
+};
+
+/** Cobros: solo superadmin y sales. Toda escritura devuelve el plan del club actualizado. */
+export const adminBillingService = {
+  overview: () => api<BillingRow[]>('/admin/billing'),
+  get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
+  setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
+    api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),
+  addPayment: (id: string, payment: { amount: number; method: PaymentMethod; paidOn: string; note?: string }) =>
+    api<ClubBilling>(`${club(id)}/payments`, { method: 'POST', body: JSON.stringify(payment) }),
+  voidPayment: (id: string, paymentId: string, reason: string) =>
+    api<ClubBilling>(`${club(id)}/payments/${encodeURIComponent(paymentId)}/void`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    }),
 };
 
 export const adminSystemService = {

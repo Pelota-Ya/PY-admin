@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { use } from 'react';
+import { PlanSection } from '@/components/billing/plan-section';
 import { BackToClubs } from '@/components/clubs/back-to-clubs';
 import { ClubDataSection } from '@/components/clubs/club-data-section';
 import { CourtsSection } from '@/components/clubs/courts-section';
@@ -26,6 +27,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
   const c = club.data;
   const role = me.data?.platformRole;
   const canEdit = role === 'superadmin';
+  const canBill = role === 'superadmin' || role === 'sales';
 
   return (
     <div className="flex flex-col gap-6">
@@ -79,6 +81,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
                   Ver embudo de reservas
                 </Link>
               </section>
+              {canBill && <PlanSection clubId={c.id} />}
               {canEdit && <LifecycleSection key={c.lifecycle} club={c} />}
             </aside>
           </div>

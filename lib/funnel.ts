@@ -94,6 +94,7 @@ export function percent(part: number, total: number) {
 }
 
 /** "40% (4 de 10)" */
-export const share = (part: number, total: number) => `${percent(part, total)}% (${formatCount(part)} de ${formatCount(total)})`;
+export const share = (part: number, total: number) =>
+  `${percent(part, total)}% (${formatCount(part)} de ${formatCount(total)})`;
 
 export const visitsLabel = (n: number) => plural(n, 'visita', 'visitas');

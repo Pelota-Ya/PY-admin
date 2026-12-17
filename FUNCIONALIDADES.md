@@ -83,11 +83,12 @@ Lo que más se va a usar en el día a día con los pilotos.
 
 ---
 
-## 8. Suscripciones y cobros · Fase 2
+## 8. Suscripciones y cobros
 
 - [ ] Planes: nombre, precio mensual, límite de canchas y qué funciones incluye.
-- [ ] Período de prueba y fecha de fin del piloto, con aviso automático 7 días antes.
-- [ ] Registrar pagos manuales (transferencia o efectivo) y, después, cobro automático con suscripciones de Mercado Pago.
+- [x] Período de prueba y fecha de fin del piloto (ficha del club → Plan). El aviso 7 días antes lo ve el club en "Mi plan" del panel.
+- [x] Registrar y anular pagos manuales (transferencia, Mercado Pago o efectivo) con auditoría. Pantalla Suscripciones: todos los clubes, los que vencen antes primero.
+- [ ] Cobro automático con Checkout Pro / suscripciones de Mercado Pago.
 - [ ] Clubes con pago vencido: recordatorio, días de gracia y suspensión automática con aviso.
 - [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).
 - [ ] Ingresos del mes (MRR), altas, bajas y proyección.

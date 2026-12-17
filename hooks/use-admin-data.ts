@@ -1,15 +1,16 @@
 'use client';
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   adminAuthService,
+  adminBillingService,
   adminClubsService,
   adminStatsService,
   adminSystemService,
   type ClubListFilters,
 } from '@/lib/services/admin.service';
-import type { AdminClubDetail } from '@/lib/types/admin';
+import type { AdminClubDetail, ClubBilling } from '@/lib/types/admin';
 import type { Device, FunnelPeriod } from '@/lib/types/funnel';
 
 export const useMe = () => useQuery({ queryKey: ['admin', 'me'], queryFn: adminAuthService.me, staleTime: 5 * 60_000 });
@@ -55,6 +56,36 @@ export const useClubFunnel = (id: string, period: FunnelPeriod, device?: Device)
     queryFn: () => adminStatsService.clubFunnel(id, period, device),
     placeholderData: keepPreviousData,
   });
+
+export const useBillingOverview = () =>
+  useQuery({ queryKey: ['admin', 'billing'], queryFn: adminBillingService.overview });
+
+export const useClubBilling = (id: string) =>
+  useQuery({ queryKey: ['admin', 'billing', id], queryFn: () => adminBillingService.get(id) });
+
+/** Como useSaveClub: la respuesta es el plan nuevo del club; la lista de Suscripciones se vuelve a pedir. */
+export function useSaveBilling<T>(id: string, save: (input: T) => Promise<ClubBilling>, onSaved: () => void) {
+  const qc = useQueryClient();
+  // Un doble clic llega antes de que isPending deshabilite el botón: sin este freno se cargaban dos pagos.
+  const busy = useRef(false);
+  const mutation = useMutation({
+    mutationFn: save,
+    onSuccess: (billing) => {
+      void qc.invalidateQueries({ queryKey: ['admin', 'billing'], exact: true });
+      qc.setQueryData(['admin', 'billing', id], billing);
+      onSaved();
+    },
+    onSettled: () => {
+      busy.current = false;
+    },
+  });
+  const mutate = (input: T) => {
+    if (busy.current) return;
+    busy.current = true;
+    mutation.mutate(input);
+  };
+  return { ...mutation, mutate };
+}
 
 export const useSystemChecks = () =>
   useQuery({ queryKey: ['admin', 'system'], queryFn: adminSystemService.checks, refetchInterval: 30_000 });
