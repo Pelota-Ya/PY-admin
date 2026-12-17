@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { use } from 'react';
 import { BackToClubs } from '@/components/clubs/back-to-clubs';
 import { ClubDataSection } from '@/components/clubs/club-data-section';
@@ -12,9 +13,11 @@ import { PublicLink } from '@/components/clubs/public-link';
 import { QueryState } from '@/components/common/query-state';
 import { ClubDetailSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
+import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClub, useMe } from '@/hooks/use-admin-data';
 import { formatLastActivity } from '@/lib/format';
+import { cn } from '@/lib/utils';
 
 export default function ClubDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -69,6 +72,12 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
                   value={formatLastActivity(c.lastPanelActivityAt)}
                   className="col-span-2"
                 />
+                <Link
+                  href={`/clubes/${c.id}/embudo`}
+                  className={cn(buttonVariants({ variant: 'outline' }), 'col-span-2 h-11')}
+                >
+                  Ver embudo de reservas
+                </Link>
               </section>
               {canEdit && <LifecycleSection key={c.lifecycle} club={c} />}
             </aside>
