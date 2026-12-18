@@ -26,5 +26,7 @@ test('si no se pudo cerrar la sesión avisa y no va al login; al reintentar, sí
     // Enseguida, con el aviso todavía a la vista: no tiene que tapar el botón.
     await close.click({ timeout: 2_000 });
     await toLogin;
+    // Que el login termine de cargar: si no, el goto de la vuelta siguiente lo corta y falla de a ratos.
+    await expect(page).toHaveURL(/\/login$/);
   }
 });
