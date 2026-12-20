@@ -24,6 +24,8 @@ test('muestra el porcentaje de cada paso de un club, también por dispositivo', 
 
   await page.goto('/embudo');
   await expect(page.getByRole('heading', { level: 1, name: 'Embudo' })).toBeVisible();
+  // Suma todos los clubes de la base: se mira que esté, no sus números.
+  await expect(page.getByText('Desde dónde reservan')).toBeVisible();
   await page
     .getByRole('link', { name: new RegExp(club.name) })
     .filter({ visible: true })

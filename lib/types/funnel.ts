@@ -31,8 +31,20 @@ export interface FunnelClub {
   biggestLoss: BiggestLoss | null;
 }
 
+/** Todos los clubes juntos. Solo la web: lo que carga el club a mano no tiene dispositivo. */
+export interface FunnelDevice {
+  device: Device;
+  visits: number;
+  /** Visitas que reservaron. */
+  booked: number;
+  /** Reservas medidas: una visita puede hacer más de una. */
+  bookings: number;
+}
+
 export interface FunnelList {
   period: FunnelPeriod;
+  /** Siempre los dos: celular y computadora, en ese orden. */
+  devices: FunnelDevice[];
   clubs: FunnelClub[];
 }
 
