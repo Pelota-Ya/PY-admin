@@ -30,6 +30,7 @@ Es el sistema con más poder de toda la plataforma: puede ver los datos de todos
 - [x] Números del momento: clubes activos y en piloto, reservas de los últimos 7 días contra la semana anterior, % de reservas online y clubes en riesgo.
 - [x] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
 - [x] Estado del sistema resumido.
+- [x] **Turnos por semana:** los turnos jugados de las últimas 12 semanas, por origen (web, a mano, turno fijo), de todos los clubes o de uno, con la semana pasada contra el promedio de las anteriores.
 - [ ] Actividad reciente: clubes nuevos, primera reserva online de un club, cancelaciones de suscripción.
 
 ## 3. Clubes · MVP

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
+import { WeeklyTrend } from '@/components/home/weekly-trend';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
 import { formatLastActivity, percentChange } from '@/lib/format';
@@ -58,6 +59,8 @@ export default function HomePage() {
           <StatCard label="Clubes en riesgo" value={String(s.atRiskClubs)} hint="7+ días sin usar el panel" />
         </section>
       )}
+
+      <WeeklyTrend />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

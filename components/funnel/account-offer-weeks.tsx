@@ -4,9 +4,10 @@ import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton } from '@/components/common/skeletons';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useAccountOffer } from '@/hooks/use-admin-data';
-import { totalOf, weekLabel } from '@/lib/account-offer';
+import { totalOf } from '@/lib/account-offer';
 import { formatCount } from '@/lib/format';
 import { percent, share } from '@/lib/funnel';
+import { weekLabel } from '@/lib/weeks';
 import type { AccountOfferWeek } from '@/lib/types/funnel';
 
 /** Si la oferta de cuenta que aparece con el turno listo sirve: cuántos la ven, la tocan y vuelven con la cuenta. */
