@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
+import { ClubOccupancy } from '@/components/home/club-occupancy';
 import { WeeklyTrend } from '@/components/home/weekly-trend';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
@@ -61,6 +62,8 @@ export default function HomePage() {
       )}
 
       <WeeklyTrend />
+
+      <ClubOccupancy />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

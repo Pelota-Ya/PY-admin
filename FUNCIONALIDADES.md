@@ -31,6 +31,7 @@ Es el sistema con más poder de toda la plataforma: puede ver los datos de todos
 - [x] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
 - [x] Estado del sistema resumido.
 - [x] **Turnos por semana:** los turnos jugados de las últimas 12 semanas, por origen (web, a mano, turno fijo), de todos los clubes o de uno, con la semana pasada contra el promedio de las anteriores.
+- [x] **Ocupación de los clubes:** turnos vendidos sobre turnos ofrecidos de cada club en piloto o activo, en las últimas 4 semanas, este mes o el mes pasado, contra el período anterior. Al tocar un club se ven sus canchas y las horas más llenas y más flojas. Mismo cálculo que el resumen del panel del club.
 - [ ] Actividad reciente: clubes nuevos, primera reserva online de un club, cancelaciones de suscripción.
 
 ## 3. Clubes · MVP

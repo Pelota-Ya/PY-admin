@@ -200,3 +200,38 @@ export interface ClubPayment {
 export interface ClubBilling extends Billing {
   payments: ClubPayment[];
 }
+
+/** Turnos ofrecidos y vendidos de un período. `occupancy` va de 0 a 1. */
+export interface OccupancyPeriod {
+  /** Fechas locales del club, YYYY-MM-DD, las dos incluidas. */
+  from: string;
+  to: string;
+  openSlots: number;
+  bookedSlots: number;
+  occupancy: number;
+}
+
+/** Una hora de la semana. `hour` 24, 25… = madrugada de una franja que abre el día anterior. */
+export interface SlotOccupancy {
+  dayOfWeek: number;
+  hour: number;
+  occupancy: number;
+}
+
+export interface ClubOccupancy {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  current: OccupancyPeriod;
+  previous: OccupancyPeriod;
+  courts: { id: string; name: string; sportCode: Sport; openSlots: number; bookedSlots: number; occupancy: number }[];
+  busiestSlots: SlotOccupancy[];
+  quietestSlots: SlotOccupancy[];
+}
+
+/** Contrato: GET /admin/stats/occupancy. Clubes en piloto o activos, del más lleno al más vacío. */
+export interface OccupancyList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  clubs: ClubOccupancy[];
+}
