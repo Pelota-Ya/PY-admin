@@ -126,6 +126,7 @@ Cuando las señas con Mercado Pago estén activas:
 - [ ] Jugadores: buscar por teléfono, ver su historial y bloquear abusos (reservas falsas o no-shows repetidos).
 - [ ] **Datos personales (Ley 25.326):** exportar o borrar los datos de un jugador a pedido.
 - [x] Métricas de producto: embudo de reserva (vio el club → eligió horario → confirmó), por club y con la lista de todos los clubes.
+- [x] Desde dónde reservan: porcentaje de reservas web hechas desde el celular y desde la computadora, sumando todos los clubes (pantalla Embudo).
 - [ ] Exportes y reportes programados por email.
 - [ ] Clubes con varias sedes y franquicias.
 
