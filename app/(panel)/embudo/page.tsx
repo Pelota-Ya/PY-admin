@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton } from '@/components/common/skeletons';
 import { FilterPills } from '@/components/funnel/filter-pills';
+import { AccountOfferWeeks } from '@/components/funnel/account-offer-weeks';
 import { FunnelClubs } from '@/components/funnel/funnel-clubs';
 import { FunnelDevices } from '@/components/funnel/funnel-devices';
 import { useFunnelFilters } from '@/components/funnel/use-funnel-filters';
@@ -47,6 +48,7 @@ function FunnelList() {
           <FunnelClubs clubs={funnel.data.clubs} period={period} />
         </div>
       )}
+      <AccountOfferWeeks />
     </div>
   );
 }

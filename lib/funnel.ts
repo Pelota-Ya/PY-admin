@@ -67,6 +67,9 @@ const EVENT_LABEL: Record<Exclude<VisitEventName, 'confirm_error'>, string> = {
   court_selected: 'Eligió cancha',
   went_back: 'Volvió atrás',
   no_slots: 'Vio un día sin turnos',
+  account_offer_view: 'Vio la oferta de cuenta',
+  account_offer_tapped: 'Tocó «Guardar mis datos»',
+  account_ready: 'Volvió con la cuenta lista',
 };
 export const stepLabel = (step: FunnelStep) => EVENT_LABEL[step];
 
