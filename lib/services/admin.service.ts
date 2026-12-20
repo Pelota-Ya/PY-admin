@@ -15,6 +15,7 @@ import type {
   ClubLifecycle,
   Paginated,
   PasswordLink,
+  OccupancyList,
   PlatformStats,
   SystemCheck,
   WeeklyTrend,
@@ -80,6 +81,7 @@ export const adminStatsService = {
   overview: () => api<PlatformStats>('/admin/stats/overview'),
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
   accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
+  occupancy: (period: FunnelPeriod) => api<OccupancyList>(`/admin/stats/occupancy?period=${period}`),
   weekly: (clubId?: string) =>
     api<WeeklyTrend>(`/admin/stats/weekly${clubId ? `?clubId=${encodeURIComponent(clubId)}` : ''}`),
   clubFunnel: (id: string, period: FunnelPeriod, device?: Device) =>
