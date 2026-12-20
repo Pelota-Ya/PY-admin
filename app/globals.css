@@ -18,6 +18,9 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-source-web: var(--source-web);
+  --color-source-manual: var(--source-manual);
+  --color-source-recurring: var(--source-recurring);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -67,6 +70,10 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+  /* Origen de los turnos: los mismos del panel del club (validados para daltonismo sobre blanco). */
+  --source-web: #1f5fbf;
+  --source-manual: #8a5a00;
+  --source-recurring: #5b3bb5;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

@@ -24,6 +24,8 @@ test('muestra el porcentaje de cada paso de un club, también por dispositivo', 
 
   await page.goto('/embudo');
   await expect(page.getByRole('heading', { level: 1, name: 'Embudo' })).toBeVisible();
+  // Suma todos los clubes de la base: se mira que esté, no sus números.
+  await expect(page.getByText('Desde dónde reservan')).toBeVisible();
   await page
     .getByRole('link', { name: new RegExp(club.name) })
     .filter({ visible: true })
@@ -73,4 +75,23 @@ test('si falla, se puede reintentar; si el club no existe, lo dice', async ({ pa
   await page.goto(`/clubes/${randomUUID()}/embudo`);
   await expect(page.getByText(/^No encontramos ese club/)).toBeVisible();
   await expect(page.getByRole('group', { name: 'Período' })).toHaveCount(0);
+});
+
+test('muestra por semana cuántos vieron la oferta de cuenta y cuántos quedaron con cuenta', async ({ page }) => {
+  const week = (w: string, views: number, tapped: number, ready: number) => ({ week: w, views, tapped, ready });
+  const weeks = [
+    ...['2026-10-26', '2026-11-02', '2026-11-09', '2026-11-16', '2026-11-23', '2026-11-30'].map((w) =>
+      week(w, 0, 0, 0),
+    ),
+    week('2026-12-07', 20, 8, 5),
+    week('2026-12-14', 10, 2, 1),
+  ];
+  await page.route('**/admin/stats/account-offer', (route) => route.fulfill({ json: { weeks } }));
+  await page.goto('/embudo');
+  const section = page.getByRole('region', { name: 'Cuenta después de reservar' });
+  await expect(section.getByText('Quedaron con cuenta 20% (6 de 30)')).toBeVisible();
+  // La más nueva arriba.
+  await expect(section.getByText('Esta semana').filter({ visible: true })).toBeVisible();
+  await expect(section.getByText(/Semana del 7\/12/).filter({ visible: true })).toBeVisible();
+  await expect(section.getByText(/25% \(5\)|Con cuenta 5 \(25%\)/).filter({ visible: true })).toBeVisible();
 });

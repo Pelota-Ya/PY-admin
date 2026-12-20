@@ -135,6 +135,21 @@ export interface PlatformStats {
   atRiskClubs: number;
 }
 
+export type BookingOrigin = 'web' | 'manual' | 'recurring';
+
+/** Turnos jugados de una semana, por cómo entraron. Contrato: GET /admin/stats/weekly. */
+export interface WeeklyBookings extends Record<BookingOrigin, number> {
+  /** Lunes de la semana, YYYY-MM-DD. */
+  week: string;
+}
+
+export interface WeeklyTrend {
+  /** `null`: todos los clubes. */
+  club: { id: string; name: string } | null;
+  /** 12 semanas, de la más vieja a la actual (en curso). */
+  weeks: WeeklyBookings[];
+}
+
 export interface SystemCheck {
   key: string;
   label: string;

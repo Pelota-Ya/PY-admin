@@ -1,5 +1,5 @@
 import { api } from '@/lib/api-client';
-import type { ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
+import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
 import type {
   AdminMe,
   ClubInput,
@@ -17,6 +17,7 @@ import type {
   PasswordLink,
   PlatformStats,
   SystemCheck,
+  WeeklyTrend,
 } from '@/lib/types/admin';
 
 export interface ClubListFilters {
@@ -78,6 +79,9 @@ export const adminAuthService = {
 export const adminStatsService = {
   overview: () => api<PlatformStats>('/admin/stats/overview'),
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
+  accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
+  weekly: (clubId?: string) =>
+    api<WeeklyTrend>(`/admin/stats/weekly${clubId ? `?clubId=${encodeURIComponent(clubId)}` : ''}`),
   clubFunnel: (id: string, period: FunnelPeriod, device?: Device) =>
     api<ClubFunnel>(`${club(id)}/funnel?${new URLSearchParams({ period, ...(device && { device }) })}`),
 };
