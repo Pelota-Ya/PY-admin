@@ -262,3 +262,40 @@ export interface ApprovalsList {
   days: number;
   clubs: ClubApprovals[];
 }
+
+/** Visitas que buscaron un turno en un día de la semana (0 = domingo) y una hora local (0–23). */
+export interface DemandCell {
+  dayOfWeek: number;
+  hour: number;
+  visits: number;
+}
+
+export interface ClubDemand {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** El período, en fechas locales del club (YYYY-MM-DD). */
+  from: string;
+  to: string;
+  /** Visitas que vieron los horarios. */
+  timesVisits: number;
+  /** De esas, las que se fueron sin reservar. */
+  leftWithoutBooking: number;
+  /** Visitas que encontraron un día lleno. */
+  fullDayVisits: number;
+  /** Veces que el turno se ocupó mientras confirmaban. */
+  slotTaken: number;
+  /** Primer día del período con el día y la hora buscados medidos (YYYY-MM-DD), o null. */
+  measuredSince: string | null;
+  fullDays: { dayOfWeek: number; visits: number }[];
+  takenSlots: DemandCell[];
+  /** Horarios que eligieron en visitas que no terminaron reservando. */
+  wantedSlots: DemandCell[];
+}
+
+/** Contrato: GET /admin/stats/demand. Clubes en piloto o activos, primero los que más demanda perdieron. */
+export interface DemandList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  clubs: ClubDemand[];
+}
