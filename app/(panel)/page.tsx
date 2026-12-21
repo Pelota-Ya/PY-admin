@@ -6,6 +6,7 @@ import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
 import { ApprovalsAlert } from '@/components/home/approvals-alert';
 import { ClubOccupancy } from '@/components/home/club-occupancy';
+import { UnmetDemand } from '@/components/home/unmet-demand';
 import { WeeklyTrend } from '@/components/home/weekly-trend';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
@@ -65,6 +66,8 @@ export default function HomePage() {
       <WeeklyTrend />
 
       <ClubOccupancy />
+
+      <UnmetDemand />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

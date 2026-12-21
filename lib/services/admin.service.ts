@@ -3,6 +3,7 @@ import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod }
 import type {
   AdminMe,
   ApprovalsList,
+  DemandList,
   ClubInput,
   LoginNext,
   TwoFactorSetup,
@@ -18,6 +19,7 @@ import type {
   PasswordLink,
   OccupancyList,
   PlatformStats,
+  RevenueList,
   SystemCheck,
   WeeklyTrend,
 } from '@/lib/types/admin';
@@ -83,6 +85,7 @@ export const adminStatsService = {
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
   accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
   approvals: () => api<ApprovalsList>('/admin/stats/approvals'),
+  demand: (period: FunnelPeriod) => api<DemandList>(`/admin/stats/demand?period=${period}`),
   occupancy: (period: FunnelPeriod) => api<OccupancyList>(`/admin/stats/occupancy?period=${period}`),
   weekly: (clubId?: string) =>
     api<WeeklyTrend>(`/admin/stats/weekly${clubId ? `?clubId=${encodeURIComponent(clubId)}` : ''}`),
@@ -93,6 +96,7 @@ export const adminStatsService = {
 /** Cobros: solo superadmin y sales. Toda escritura devuelve el plan del club actualizado. */
 export const adminBillingService = {
   overview: () => api<BillingRow[]>('/admin/billing'),
+  revenue: () => api<RevenueList>('/admin/billing/revenue'),
   get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
   setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
     api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),
