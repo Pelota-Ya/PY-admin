@@ -2,6 +2,7 @@ import { api } from '@/lib/api-client';
 import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
 import type {
   AdminMe,
+  ApprovalsList,
   ClubInput,
   LoginNext,
   TwoFactorSetup,
@@ -15,6 +16,7 @@ import type {
   ClubLifecycle,
   Paginated,
   PasswordLink,
+  OccupancyList,
   PlatformStats,
   SystemCheck,
   WeeklyTrend,
@@ -80,6 +82,8 @@ export const adminStatsService = {
   overview: () => api<PlatformStats>('/admin/stats/overview'),
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
   accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
+  approvals: () => api<ApprovalsList>('/admin/stats/approvals'),
+  occupancy: (period: FunnelPeriod) => api<OccupancyList>(`/admin/stats/occupancy?period=${period}`),
   weekly: (clubId?: string) =>
     api<WeeklyTrend>(`/admin/stats/weekly${clubId ? `?clubId=${encodeURIComponent(clubId)}` : ''}`),
   clubFunnel: (id: string, period: FunnelPeriod, device?: Device) =>

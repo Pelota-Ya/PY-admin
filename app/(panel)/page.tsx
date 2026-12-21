@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
+import { ApprovalsAlert } from '@/components/home/approvals-alert';
+import { ClubOccupancy } from '@/components/home/club-occupancy';
 import { WeeklyTrend } from '@/components/home/weekly-trend';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useClubs, useOverview, useSystemChecks } from '@/hooks/use-admin-data';
@@ -62,6 +64,8 @@ export default function HomePage() {
 
       <WeeklyTrend />
 
+      <ClubOccupancy />
+
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
@@ -96,30 +100,32 @@ export default function HomePage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Estado del sistema</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2 text-sm">
-            <QueryState
-              isLoading={checks.isLoading}
-              error={checks.error}
-              onRetry={() => checks.refetch()}
-              loading={<RowsSkeleton count={2} />}
-            />
-            {checks.data?.map((c) => (
-              <div key={c.key} className="flex items-start gap-2">
-                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${STATUS[c.status].dot}`} aria-hidden />
-                <span className="w-32 shrink-0 font-medium sm:w-40">
-                  {c.label}
-                  <span className="sr-only"> — {STATUS[c.status].label}</span>
-                </span>
-                <span className="text-muted-foreground">{c.detail}</span>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+        <ApprovalsAlert />
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Estado del sistema</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <QueryState
+            isLoading={checks.isLoading}
+            error={checks.error}
+            onRetry={() => checks.refetch()}
+            loading={<RowsSkeleton count={2} />}
+          />
+          {checks.data?.map((c) => (
+            <div key={c.key} className="flex items-start gap-2">
+              <span className={`mt-1.5 size-2 shrink-0 rounded-full ${STATUS[c.status].dot}`} aria-hidden />
+              <span className="w-32 shrink-0 font-medium sm:w-40">
+                {c.label}
+                <span className="sr-only"> — {STATUS[c.status].label}</span>
+              </span>
+              <span className="text-muted-foreground">{c.detail}</span>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
     </div>
   );
 }
