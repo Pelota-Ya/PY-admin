@@ -19,6 +19,7 @@ import type {
   PasswordLink,
   OccupancyList,
   PlatformStats,
+  RevenueList,
   SystemCheck,
   WeeklyTrend,
 } from '@/lib/types/admin';
@@ -95,6 +96,7 @@ export const adminStatsService = {
 /** Cobros: solo superadmin y sales. Toda escritura devuelve el plan del club actualizado. */
 export const adminBillingService = {
   overview: () => api<BillingRow[]>('/admin/billing'),
+  revenue: () => api<RevenueList>('/admin/billing/revenue'),
   get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
   setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
     api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),

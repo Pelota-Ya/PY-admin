@@ -86,6 +86,9 @@ export const useClubFunnel = (id: string, period: FunnelPeriod, device?: Device)
 export const useBillingOverview = () =>
   useQuery({ queryKey: ['admin', 'billing'], queryFn: adminBillingService.overview });
 
+export const useRevenue = () =>
+  useQuery({ queryKey: ['admin', 'billing', 'revenue'], queryFn: adminBillingService.revenue });
+
 export const useClubBilling = (id: string) =>
   useQuery({ queryKey: ['admin', 'billing', id], queryFn: () => adminBillingService.get(id) });
 
