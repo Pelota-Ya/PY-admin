@@ -1,7 +1,8 @@
 import { percent } from '@/lib/funnel';
 import type { OccupancyPeriod, SlotOccupancy } from '@/lib/types/admin';
 
-const DAY = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+/** Día de la semana abreviado: 0 = domingo, como la API. */
+export const DAY = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
 /** "jue 21 h"; la madrugada de una franja nocturna queda con su noche: "vie 1 h (de madrugada)". */
 export function formatSlot({ dayOfWeek, hour }: Pick<SlotOccupancy, 'dayOfWeek' | 'hour'>) {
