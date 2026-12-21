@@ -235,3 +235,30 @@ export interface OccupancyList {
   period: 'last_4_weeks' | 'this_month' | 'last_month';
   clubs: ClubOccupancy[];
 }
+
+/** Contrato: GET /admin/stats/approvals. Reservas de jugadores nuevos que el club tiene que aprobar. */
+export interface ClubApprovals {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** Aprobadas en los últimos `days` días. */
+  approved: number;
+  /** Vencidas sin respuesta en los últimos `days` días. */
+  expired: number;
+  /** expired / (approved + expired), de 0 a 1. Las rechazadas no entran. */
+  expiredShare: number;
+  lostIncome: number;
+  medianMinutesToApprove: number | null;
+  /** Esperando ahora. */
+  pending: number;
+  /** Cuándo vence la pendiente más próxima, ISO. */
+  nextDeadline: string | null;
+  /** Deja vencer reservas seguido: hay que llamarlo. */
+  needsAttention: boolean;
+}
+
+export interface ApprovalsList {
+  days: number;
+  clubs: ClubApprovals[];
+}
