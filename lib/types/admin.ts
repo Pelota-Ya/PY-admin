@@ -299,3 +299,34 @@ export interface DemandList {
   period: 'last_4_weeks' | 'this_month' | 'last_month';
   clubs: ClubDemand[];
 }
+
+/** Plata de los turnos jugados de un club en un mes (pesos). */
+export interface MonthRevenue {
+  /** YYYY-MM, en la zona del club. */
+  month: string;
+  income: number;
+  /** La parte que entró por el link (reservas web, sin turnos fijos). */
+  webIncome: number;
+  bookings: number;
+  /** Turnos jugados sin precio cargado: no suman a `income`. */
+  unpriced: number;
+}
+
+export interface ClubRevenue {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** 6 meses, del más viejo al actual. */
+  months: MonthRevenue[];
+  /** Precio del plan sobre lo que cobró el último mes completo, de 0 a 1. null sin precio de plan o sin plata ese mes. */
+  planShare: number | null;
+}
+
+/** Contrato: GET /admin/billing/revenue (superadmin y sales). */
+export interface RevenueList {
+  months: string[];
+  planPrice: number | null;
+  total: MonthRevenue[];
+  clubs: ClubRevenue[];
+}

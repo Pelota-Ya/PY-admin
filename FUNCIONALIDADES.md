@@ -95,6 +95,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 - [ ] Cobro automático con Checkout Pro / suscripciones de Mercado Pago.
 - [ ] Clubes con pago vencido: recordatorio, días de gracia y suspensión automática con aviso.
 - [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).
+- [x] **Plata que pasa por Pelota Ya** (Suscripciones): lo que cobró cada club en piloto o activo por sus turnos jugados en los últimos 6 meses, la parte que entró por el link y cuánto es el plan sobre lo que cobró el último mes completo. Los faltazos y los turnos sin precio no suman.
 - [ ] Ingresos del mes (MRR), altas, bajas y proyección.
 
 ## 9. Ventas · Fase 2
