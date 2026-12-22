@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { seed } from './support';
 
-const STEPS = ['club_view', 'times_view', 'slot_selected', 'confirm_view', 'confirm_tapped', 'booked'];
+const STEPS = ['club_view', 'slot_selected', 'confirm_view', 'confirm_tapped', 'booked'];
 /** [dispositivo, hasta qué paso llegó]: reservan 1 de 4 en total y 1 de 2 en el celular. */
 const VISITS: [string, number][] = [
-  ['mobile', 6],
+  ['mobile', 5],
   ['mobile', 2],
   ['desktop', 2],
   ['desktop', 1],
@@ -35,7 +35,7 @@ test('muestra el porcentaje de cada paso de un club, también por dispositivo', 
   await expect(page.getByRole('heading', { level: 1, name: `Embudo de ${club.name}` })).toBeVisible();
   const step = (name: string) => page.getByRole('listitem').filter({ hasText: new RegExp(`^\\d\\. ${name}`) });
   await expect(step('Abrió el link')).toContainText('100%');
-  await expect(step('Entró a los horarios')).toContainText('75%');
+  await expect(step('Eligió horario')).toContainText('75%');
   await expect(step('Reservó')).toContainText('25%');
   await expect(page.getByText('Todavía hay pocas visitas para sacar conclusiones.')).toBeVisible();
 

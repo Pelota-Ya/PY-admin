@@ -1,7 +1,8 @@
 /** Contrato: pelota-ya-api/docs/contrato-api.md, sección Admin. */
 export type FunnelPeriod = 'last_4_weeks' | 'this_month' | 'last_month';
 export type Device = 'mobile' | 'desktop';
-export type FunnelStep = 'club_view' | 'times_view' | 'slot_selected' | 'confirm_view' | 'confirm_tapped' | 'booked';
+/** Desde 2026-12-22 el link del club ya muestra los horarios: no hay paso aparte para "entró a los horarios". */
+export type FunnelStep = 'club_view' | 'slot_selected' | 'confirm_view' | 'confirm_tapped' | 'booked';
 export type FunnelContact = 'call_tapped' | 'whatsapp_tapped' | 'directions_tapped';
 /** La oferta de cuenta con el turno listo. La API no los pone en los recorridos. */
 export type AccountEvent = 'account_offer_view' | 'account_offer_tapped' | 'account_ready';
@@ -17,7 +18,9 @@ export type VisitEventName =
   | 'court_selected'
   | 'went_back'
   | 'no_slots'
-  | 'confirm_error';
+  | 'confirm_error'
+  /** Paso viejo: solo aparece en los recorridos de visitas anteriores al cambio. */
+  | 'times_view';
 
 /** Paso en el que se quedó más gente. */
 export interface BiggestLoss {
@@ -90,7 +93,7 @@ export interface ClubFunnel {
   range: { from: string; to: string };
   device: Device | null;
   visits: number;
-  /** Los seis pasos, en orden. Cada uno cuenta a quienes llegaron hasta ahí o más allá. */
+  /** Los pasos, en orden. Cada uno cuenta a quienes llegaron hasta ahí o más allá. */
   steps: { step: FunnelStep; visits: number }[];
   biggestLoss: BiggestLoss | null;
   reasons: FunnelTally<FunnelReason>[];
