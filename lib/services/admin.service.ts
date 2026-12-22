@@ -3,6 +3,7 @@ import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod }
 import type {
   AdminMe,
   ApprovalsList,
+  CancellationsList,
   DemandList,
   ClubInput,
   LoginNext,
@@ -85,6 +86,7 @@ export const adminStatsService = {
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
   accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
   approvals: () => api<ApprovalsList>('/admin/stats/approvals'),
+  cancellations: (period: FunnelPeriod) => api<CancellationsList>(`/admin/stats/cancellations?period=${period}`),
   demand: (period: FunnelPeriod) => api<DemandList>(`/admin/stats/demand?period=${period}`),
   occupancy: (period: FunnelPeriod) => api<OccupancyList>(`/admin/stats/occupancy?period=${period}`),
   weekly: (clubId?: string) =>

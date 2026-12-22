@@ -330,3 +330,38 @@ export interface RevenueList {
   total: MonthRevenue[];
   clubs: ClubRevenue[];
 }
+
+/** Cancelaciones y faltazos de un club, por los turnos del período que ya empezaron. */
+export interface ClubCancellations {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** Horas de anticipación que pide el club para cancelar. */
+  cancellationHours: number;
+  /** Turnos tomados: confirmados, jugados, faltazos y cancelados. */
+  taken: number;
+  cancelled: number;
+  /** cancelled / taken, de 0 a 1. */
+  cancelledShare: number;
+  byCustomer: number;
+  byClub: number;
+  bySystem: number;
+  /** Cancelados con menos anticipación que `cancellationHours`. */
+  late: number;
+  played: number;
+  noShows: number;
+  /** Faltazos / (faltazos + jugados), de 0 a 1. */
+  noShowShare: number;
+  lostIncome: number;
+  repeatNoShowCustomers: number;
+  blockedCustomers: number;
+}
+
+/** Contrato: GET /admin/stats/cancellations. Primero los que más turnos perdieron. */
+export interface CancellationsList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  /** Faltazos en 90 días que frenan a un cliente. */
+  strikesToBlock: number;
+  clubs: ClubCancellations[];
+}
