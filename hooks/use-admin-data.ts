@@ -59,6 +59,13 @@ export const useWeekly = (clubId?: string) =>
 
 export const useApprovals = () => useQuery({ queryKey: ['admin', 'approvals'], queryFn: adminStatsService.approvals });
 
+export const useCancellations = (period: FunnelPeriod) =>
+  useQuery({
+    queryKey: ['admin', 'cancellations', period],
+    queryFn: () => adminStatsService.cancellations(period),
+    placeholderData: keepPreviousData,
+  });
+
 export const useDemand = (period: FunnelPeriod) =>
   useQuery({
     queryKey: ['admin', 'demand', period],

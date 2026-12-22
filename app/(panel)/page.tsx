@@ -5,6 +5,7 @@ import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton, StatCardsSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
 import { ApprovalsAlert } from '@/components/home/approvals-alert';
+import { CancellationsCard } from '@/components/home/cancellations-card';
 import { ClubOccupancy } from '@/components/home/club-occupancy';
 import { UnmetDemand } from '@/components/home/unmet-demand';
 import { WeeklyTrend } from '@/components/home/weekly-trend';
@@ -68,6 +69,8 @@ export default function HomePage() {
       <ClubOccupancy />
 
       <UnmetDemand />
+
+      <CancellationsCard />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
