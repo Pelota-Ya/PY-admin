@@ -57,7 +57,7 @@ export const CONTACT_LABEL: Record<FunnelContact, string> = {
 const EVENT_LABEL: Record<Exclude<VisitEventName, 'confirm_error'>, string> = {
   ...CONTACT_LABEL,
   club_view: 'Abrió el link',
-  times_view: 'Entró a los horarios',
+  times_view: 'Entró a los horarios (versión anterior)',
   slot_selected: 'Eligió horario',
   confirm_view: 'Llegó a «Confirmá tu turno»',
   confirm_tapped: 'Tocó «Confirmar turno»',
@@ -75,8 +75,8 @@ export const stepLabel = (step: FunnelStep) => EVENT_LABEL[step];
 
 /** Dónde estaba quien se fue: el último paso al que llegó. */
 export const LEFT_AT: Record<FunnelStep, string> = {
-  club_view: 'En el perfil del club',
-  times_view: 'Mirando los horarios',
+  // Neutro: en las visitas anteriores a la pantalla única, el link mostraba solo el perfil.
+  club_view: 'En el link del club, sin elegir horario',
   slot_selected: 'Con el horario elegido',
   confirm_view: 'En «Confirmá tu turno»',
   confirm_tapped: 'Después de tocar «Confirmar turno»',
