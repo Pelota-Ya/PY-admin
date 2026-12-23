@@ -1,6 +1,8 @@
 // Tipos del contrato con pelota-ya-api para las rutas /admin/**.
 // Espejo de pelota-ya-api/docs/contrato-api.md (sección Admin). Si la API cambia, actualizar acá en el mismo PR.
 
+import type { ClubImages } from './club-images';
+
 export type PlatformRole = 'superadmin' | 'support' | 'sales';
 
 /** Ciclo de vida comercial de un club en la plataforma. */
@@ -65,6 +67,7 @@ export interface AdminClubDetail extends AdminClubSummary {
   notes: string | null;
   owners: AdminOwner[];
   courts: AdminCourt[];
+  images: ClubImages;
   onboarding: OnboardingStep[];
 }
 
