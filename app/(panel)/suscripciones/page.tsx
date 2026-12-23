@@ -1,6 +1,7 @@
 'use client';
 
 import { BillingTable } from '@/components/billing/billing-table';
+import { RevenueSection } from '@/components/billing/revenue-section';
 import { QueryState } from '@/components/common/query-state';
 import { ClubsTableSkeleton } from '@/components/common/skeletons';
 import { StatCard } from '@/components/common/stat-card';
@@ -40,6 +41,7 @@ export default function SubscriptionsPage() {
           <BillingTable rows={rows} />
         </>
       )}
+      <RevenueSection />
     </div>
   );
 }

@@ -135,6 +135,21 @@ export interface PlatformStats {
   atRiskClubs: number;
 }
 
+export type BookingOrigin = 'web' | 'manual' | 'recurring';
+
+/** Turnos jugados de una semana, por cómo entraron. Contrato: GET /admin/stats/weekly. */
+export interface WeeklyBookings extends Record<BookingOrigin, number> {
+  /** Lunes de la semana, YYYY-MM-DD. */
+  week: string;
+}
+
+export interface WeeklyTrend {
+  /** `null`: todos los clubes. */
+  club: { id: string; name: string } | null;
+  /** 12 semanas, de la más vieja a la actual (en curso). */
+  weeks: WeeklyBookings[];
+}
+
 export interface SystemCheck {
   key: string;
   label: string;
@@ -184,4 +199,169 @@ export interface ClubPayment {
 
 export interface ClubBilling extends Billing {
   payments: ClubPayment[];
+}
+
+/** Turnos ofrecidos y vendidos de un período. `occupancy` va de 0 a 1. */
+export interface OccupancyPeriod {
+  /** Fechas locales del club, YYYY-MM-DD, las dos incluidas. */
+  from: string;
+  to: string;
+  openSlots: number;
+  bookedSlots: number;
+  occupancy: number;
+}
+
+/** Una hora de la semana. `hour` 24, 25… = madrugada de una franja que abre el día anterior. */
+export interface SlotOccupancy {
+  dayOfWeek: number;
+  hour: number;
+  occupancy: number;
+}
+
+export interface ClubOccupancy {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  current: OccupancyPeriod;
+  previous: OccupancyPeriod;
+  courts: { id: string; name: string; sportCode: Sport; openSlots: number; bookedSlots: number; occupancy: number }[];
+  busiestSlots: SlotOccupancy[];
+  quietestSlots: SlotOccupancy[];
+}
+
+/** Contrato: GET /admin/stats/occupancy. Clubes en piloto o activos, del más lleno al más vacío. */
+export interface OccupancyList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  clubs: ClubOccupancy[];
+}
+
+/** Contrato: GET /admin/stats/approvals. Reservas de jugadores nuevos que el club tiene que aprobar. */
+export interface ClubApprovals {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** Aprobadas en los últimos `days` días. */
+  approved: number;
+  /** Vencidas sin respuesta en los últimos `days` días. */
+  expired: number;
+  /** expired / (approved + expired), de 0 a 1. Las rechazadas no entran. */
+  expiredShare: number;
+  lostIncome: number;
+  medianMinutesToApprove: number | null;
+  /** Esperando ahora. */
+  pending: number;
+  /** Cuándo vence la pendiente más próxima, ISO. */
+  nextDeadline: string | null;
+  /** Deja vencer reservas seguido: hay que llamarlo. */
+  needsAttention: boolean;
+}
+
+export interface ApprovalsList {
+  days: number;
+  clubs: ClubApprovals[];
+}
+
+/** Visitas que buscaron un turno en un día de la semana (0 = domingo) y una hora local (0–23). */
+export interface DemandCell {
+  dayOfWeek: number;
+  hour: number;
+  visits: number;
+}
+
+export interface ClubDemand {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** El período, en fechas locales del club (YYYY-MM-DD). */
+  from: string;
+  to: string;
+  /** Visitas que vieron los horarios. */
+  timesVisits: number;
+  /** De esas, las que se fueron sin reservar. */
+  leftWithoutBooking: number;
+  /** Visitas que encontraron un día lleno. */
+  fullDayVisits: number;
+  /** Veces que el turno se ocupó mientras confirmaban. */
+  slotTaken: number;
+  /** Primer día del período con el día y la hora buscados medidos (YYYY-MM-DD), o null. */
+  measuredSince: string | null;
+  fullDays: { dayOfWeek: number; visits: number }[];
+  takenSlots: DemandCell[];
+  /** Horarios que eligieron en visitas que no terminaron reservando. */
+  wantedSlots: DemandCell[];
+}
+
+/** Contrato: GET /admin/stats/demand. Clubes en piloto o activos, primero los que más demanda perdieron. */
+export interface DemandList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  clubs: ClubDemand[];
+}
+
+/** Plata de los turnos jugados de un club en un mes (pesos). */
+export interface MonthRevenue {
+  /** YYYY-MM, en la zona del club. */
+  month: string;
+  income: number;
+  /** La parte que entró por el link (reservas web, sin turnos fijos). */
+  webIncome: number;
+  bookings: number;
+  /** Turnos jugados sin precio cargado: no suman a `income`. */
+  unpriced: number;
+}
+
+export interface ClubRevenue {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** 6 meses, del más viejo al actual. */
+  months: MonthRevenue[];
+  /** Precio del plan sobre lo que cobró el último mes completo, de 0 a 1. null sin precio de plan o sin plata ese mes. */
+  planShare: number | null;
+}
+
+/** Contrato: GET /admin/billing/revenue (superadmin y sales). */
+export interface RevenueList {
+  months: string[];
+  planPrice: number | null;
+  total: MonthRevenue[];
+  clubs: ClubRevenue[];
+}
+
+/** Cancelaciones y faltazos de un club, por los turnos del período que ya empezaron. */
+export interface ClubCancellations {
+  id: string;
+  name: string;
+  slug: string;
+  lifecycle: ClubLifecycle;
+  /** Horas de anticipación que pide el club para cancelar. */
+  cancellationHours: number;
+  /** Turnos tomados: confirmados, jugados, faltazos y cancelados. */
+  taken: number;
+  cancelled: number;
+  /** cancelled / taken, de 0 a 1. */
+  cancelledShare: number;
+  byCustomer: number;
+  byClub: number;
+  bySystem: number;
+  /** Cancelados con menos anticipación que `cancellationHours`. */
+  late: number;
+  played: number;
+  noShows: number;
+  /** Faltazos / (faltazos + jugados), de 0 a 1. */
+  noShowShare: number;
+  lostIncome: number;
+  repeatNoShowCustomers: number;
+  blockedCustomers: number;
+}
+
+/** Contrato: GET /admin/stats/cancellations. Primero los que más turnos perdieron. */
+export interface CancellationsList {
+  period: 'last_4_weeks' | 'this_month' | 'last_month';
+  /** Faltazos en 90 días que frenan a un cliente. */
+  strikesToBlock: number;
+  clubs: ClubCancellations[];
 }

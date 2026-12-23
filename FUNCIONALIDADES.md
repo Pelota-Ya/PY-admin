@@ -30,6 +30,11 @@ Es el sistema con más poder de toda la plataforma: puede ver los datos de todos
 - [x] Números del momento: clubes activos y en piloto, reservas de los últimos 7 días contra la semana anterior, % de reservas online y clubes en riesgo.
 - [x] **Clubes en riesgo de abandono:** pilotos o activos que llevan 7 días o más sin usar el panel. Es la alerta más importante al principio: un club que deja de usarlo vuelve al WhatsApp.
 - [x] Estado del sistema resumido.
+- [x] **Turnos por semana:** los turnos jugados de las últimas 12 semanas, por origen (web, a mano, turno fijo), de todos los clubes o de uno, con la semana pasada contra el promedio de las anteriores.
+- [x] **Ocupación de los clubes:** turnos vendidos sobre turnos ofrecidos de cada club en piloto o activo, en las últimas 4 semanas, este mes o el mes pasado, contra el período anterior. Al tocar un club se ven sus canchas y las horas más llenas y más flojas. Mismo cálculo que el resumen del panel del club.
+- [x] **Reservas para aprobar:** por club en piloto o activo, las aprobadas y las que dejó vencer en los últimos 30 días (con la plata sin cobrar), cuánto tarda en aprobar y las que esperan ahora con su vencimiento. Marca "Deja vencer reservas" con 2 o más vencidas y al menos el 20%. Las rechazadas no se cuentan: la base no las distingue de una cancelación del club.
+- [x] **Demanda no atendida:** por club en piloto o activo, las visitas que encontraron el día lleno, los turnos que se ocuparon al confirmar y las que vieron horarios y se fueron sin reservar. Al tocar un club: qué días estaban llenos y qué horarios se ocuparon al confirmar y cuáles eligieron sin terminar reservando (día de la semana y hora, nunca la fecha). El día y la hora se miden desde la versión de diciembre de 2026 de la web.
+- [x] **Cancelaciones y faltazos:** por club en piloto o activo, el % de turnos cancelados y el de faltazos con la plata perdida. Al tocar un club: quién canceló (jugador, club o sistema), las cancelaciones con menos anticipación que la política del club y los clientes frenados por faltazos o bloqueados a mano.
 - [ ] Actividad reciente: clubes nuevos, primera reserva online de un club, cancelaciones de suscripción.
 
 ## 3. Clubes · MVP
@@ -91,6 +96,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 - [ ] Cobro automático con Checkout Pro / suscripciones de Mercado Pago.
 - [ ] Clubes con pago vencido: recordatorio, días de gracia y suspensión automática con aviso.
 - [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).
+- [x] **Plata que pasa por Pelota Ya** (Suscripciones): lo que cobró cada club en piloto o activo por sus turnos jugados en los últimos 6 meses, la parte que entró por el link y cuánto es el plan sobre lo que cobró el último mes completo. Los faltazos y los turnos sin precio no suman.
 - [ ] Ingresos del mes (MRR), altas, bajas y proyección.
 
 ## 9. Ventas · Fase 2
@@ -126,6 +132,8 @@ Cuando las señas con Mercado Pago estén activas:
 - [ ] Jugadores: buscar por teléfono, ver su historial y bloquear abusos (reservas falsas o no-shows repetidos).
 - [ ] **Datos personales (Ley 25.326):** exportar o borrar los datos de un jugador a pedido.
 - [x] Métricas de producto: embudo de reserva (vio el club → eligió horario → confirmó), por club y con la lista de todos los clubes.
+- [x] Desde dónde reservan: porcentaje de reservas web hechas desde el celular y desde la computadora, sumando todos los clubes (pantalla Embudo).
+- [x] Cuenta después de reservar: por semana (últimas 8), cuántos vieron la oferta de guardar sus datos, cuántos la tocaron y cuántos volvieron con la cuenta lista, sumando todos los clubes (pantalla Embudo).
 - [ ] Exportes y reportes programados por email.
 - [ ] Clubes con varias sedes y franquicias.
 

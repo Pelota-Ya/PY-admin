@@ -1,7 +1,10 @@
 import { api } from '@/lib/api-client';
-import type { ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
+import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
 import type {
   AdminMe,
+  ApprovalsList,
+  CancellationsList,
+  DemandList,
   ClubInput,
   LoginNext,
   TwoFactorSetup,
@@ -15,8 +18,11 @@ import type {
   ClubLifecycle,
   Paginated,
   PasswordLink,
+  OccupancyList,
   PlatformStats,
+  RevenueList,
   SystemCheck,
+  WeeklyTrend,
 } from '@/lib/types/admin';
 
 export interface ClubListFilters {
@@ -78,6 +84,13 @@ export const adminAuthService = {
 export const adminStatsService = {
   overview: () => api<PlatformStats>('/admin/stats/overview'),
   funnel: (period: FunnelPeriod) => api<FunnelList>(`/admin/stats/funnel?period=${period}`),
+  accountOffer: () => api<AccountOfferWeekly>('/admin/stats/account-offer'),
+  approvals: () => api<ApprovalsList>('/admin/stats/approvals'),
+  cancellations: (period: FunnelPeriod) => api<CancellationsList>(`/admin/stats/cancellations?period=${period}`),
+  demand: (period: FunnelPeriod) => api<DemandList>(`/admin/stats/demand?period=${period}`),
+  occupancy: (period: FunnelPeriod) => api<OccupancyList>(`/admin/stats/occupancy?period=${period}`),
+  weekly: (clubId?: string) =>
+    api<WeeklyTrend>(`/admin/stats/weekly${clubId ? `?clubId=${encodeURIComponent(clubId)}` : ''}`),
   clubFunnel: (id: string, period: FunnelPeriod, device?: Device) =>
     api<ClubFunnel>(`${club(id)}/funnel?${new URLSearchParams({ period, ...(device && { device }) })}`),
 };
@@ -85,6 +98,7 @@ export const adminStatsService = {
 /** Cobros: solo superadmin y sales. Toda escritura devuelve el plan del club actualizado. */
 export const adminBillingService = {
   overview: () => api<BillingRow[]>('/admin/billing'),
+  revenue: () => api<RevenueList>('/admin/billing/revenue'),
   get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
   setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
     api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),
