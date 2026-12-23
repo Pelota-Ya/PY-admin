@@ -48,6 +48,7 @@ Es el sistema con más poder de toda la plataforma: puede ver los datos de todos
 - [~] Usuarios del club: sumar dueños, con o sin contraseña, y mandarles por WhatsApp un link de un solo uso para que la elijan o la cambien (vence a las 72 h, con motivo y auditado; el club figura "Incompleto" hasta que la eligen). Falta encargados, cambiar el rol y desactivar.
 - [x] Suspender, dar de baja o reactivar un club, **siempre con motivo**. Un club suspendido no recibe reservas nuevas y su link muestra un aviso.
 - [~] Notas internas por club. Falta el historial.
+- [x] Ver el logo, el banner y las fotos que subió el club (solo lectura; abren a tamaño completo). Falta poder sacar una foto inapropiada, con motivo.
 - [x] Cambiar de estado: contacto → configurando → piloto → activo.
 
 ## 4. Soporte · MVP

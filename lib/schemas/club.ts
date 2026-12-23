@@ -25,6 +25,7 @@ export const RESERVED_SLUGS = [
   'ayuda',
   'buscar',
   'login',
+  'mis-turnos',
   'panel',
   'privacidad',
   'reserva',
