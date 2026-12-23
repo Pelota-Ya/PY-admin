@@ -5,6 +5,7 @@ import { use } from 'react';
 import { PlanSection } from '@/components/billing/plan-section';
 import { BackToClubs } from '@/components/clubs/back-to-clubs';
 import { ClubDataSection } from '@/components/clubs/club-data-section';
+import { ClubImagesSection } from '@/components/clubs/club-images-section';
 import { CourtsSection } from '@/components/clubs/courts-section';
 import { LifecycleSection } from '@/components/clubs/lifecycle-section';
 import { OnboardingChecklist } from '@/components/clubs/onboarding-checklist';
@@ -56,6 +57,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
               <CourtsSection club={c} canEdit={canEdit} />
               <OwnersSection club={c} canEdit={canEdit} />
               <ClubDataSection club={c} canEdit={canEdit} />
+              <ClubImagesSection clubName={c.name} images={c.images} />
             </div>
             <aside className="flex flex-col gap-8">
               <Card>
