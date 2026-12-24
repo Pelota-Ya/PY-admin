@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { ClubsTable } from '@/components/clubs/clubs-table';
+import { Pagination } from '@/components/common/pagination';
 import { QueryState } from '@/components/common/query-state';
 import { ClubsTableSkeleton } from '@/components/common/skeletons';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
 import { LIFECYCLE_LABEL, plural } from '@/lib/format';
@@ -55,7 +56,7 @@ function ClubsList() {
   };
   // Para que "← Clubes" desde un club vuelva a esta misma vista.
   useEffect(() => {
-    rememberList(params.size ? `${pathname}?${params}` : pathname);
+    rememberList('/clubes', params.size ? `${pathname}?${params}` : pathname);
   }, [pathname, params]);
   const setLifecycle = (estado?: ClubLifecycle) => go({ q, estado });
   const setPage = (pagina: number) => {
@@ -70,7 +71,6 @@ function ClubsList() {
     go({ q: value, estado: lifecycle });
   };
   const clubs = useClubs({ q: debouncedQ, lifecycle, page });
-  // Mientras la búsqueda espera, la paginación todavía es la de la búsqueda anterior: no sirve tocarla.
   const searching = q !== debouncedQ;
   const d = clubs.data;
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
@@ -143,29 +143,7 @@ function ClubsList() {
       {d && (
         <div className={cn('flex flex-col gap-4', clubs.isPlaceholderData && 'opacity-60')}>
           <ClubsTable clubs={d.items} />
-          {pages > 1 && (
-            <nav className="flex items-center justify-between gap-3 text-sm md:justify-start" aria-label="Páginas">
-              <Button
-                variant="outline"
-                className="h-11 px-4"
-                disabled={searching || page <= 1}
-                onClick={() => setPage(page - 1)}
-              >
-                Anterior
-              </Button>
-              <span className="whitespace-nowrap tabular-nums">
-                Página {page} de {pages}
-              </span>
-              <Button
-                variant="outline"
-                className="h-11 px-4"
-                disabled={searching || page >= pages}
-                onClick={() => setPage(page + 1)}
-              >
-                Siguiente
-              </Button>
-            </nav>
-          )}
+          <Pagination page={page} pages={pages} disabled={searching} onChange={setPage} />
         </div>
       )}
     </div>
