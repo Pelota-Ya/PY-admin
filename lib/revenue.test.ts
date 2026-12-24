@@ -26,11 +26,11 @@ describe('plata que pasa por Pelota Ya', () => {
     expect(changeLine([m('2026-10', 0), m('2026-11', 90), m('2026-12', 1)])).toBeNull();
   });
 
-  it('el plan en proporción, con decimal si es chico', () => {
-    expect(planLine(0.02)).toBe('El plan es el 2% de lo que cobró');
-    expect(planLine(0.004)).toBe('El plan es el 0,4% de lo que cobró');
-    expect(planLine(2.08)).toBe('El plan cuesta más de lo que cobró');
-    expect(planLine(1)).toBe('El plan cuesta más de lo que cobró');
+  it('la cuota en proporción, con decimal si es chico', () => {
+    expect(planLine(0.02)).toBe('La cuota es el 2% de lo que cobró');
+    expect(planLine(0.004)).toBe('La cuota es el 0,4% de lo que cobró');
+    expect(planLine(2.08)).toBe('La cuota es más de lo que cobró');
+    expect(planLine(1)).toBe('La cuota es más de lo que cobró');
     expect(planLine(null)).toBeNull();
   });
 

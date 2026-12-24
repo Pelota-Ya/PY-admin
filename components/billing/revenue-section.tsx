@@ -5,13 +5,12 @@ import { QueryState } from '@/components/common/query-state';
 import { RowsSkeleton } from '@/components/common/skeletons';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useRevenue } from '@/hooks/use-admin-data';
-import { formatPesos } from '@/lib/billing';
 import { changeLine, incomeLine, lastFull, planLine, unpricedLine } from '@/lib/revenue';
 import { MonthBars } from './month-bars';
 
 /**
  * Plata que pasa por Pelota Ya: lo que cobró cada club por sus turnos jugados, mes a mes. Es el argumento para el
- * precio del plan ("por acá pasaron $2,1M y nos pagás $25.000").
+ * precio de la cuota ("por acá pasaron $2,1M y nos pagás $64.000").
  */
 export function RevenueSection() {
   const revenue = useRevenue();
@@ -25,7 +24,6 @@ export function RevenueSection() {
         <CardTitle>Plata que pasa por Pelota Ya</CardTitle>
         <CardDescription>
           Lo que cobró cada club por sus turnos jugados, en los últimos 6 meses. Los faltazos no suman.
-          {data?.planPrice ? ` El plan cuesta ${formatPesos(data.planPrice)} por mes.` : ''}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 text-sm">
