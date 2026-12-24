@@ -1,4 +1,5 @@
 import { api } from '@/lib/api-client';
+import type { PlayerDetail, PlayerFilters, PlayerList } from '@/lib/types/players';
 import type { AccountOfferWeekly, ClubFunnel, Device, FunnelList, FunnelPeriod } from '@/lib/types/funnel';
 import type {
   AdminMe,
@@ -109,6 +110,15 @@ export const adminBillingService = {
       method: 'POST',
       body: JSON.stringify({ reason }),
     }),
+};
+
+/** Personas que reservaron, de todos los clubes: solo superadmin y soporte. */
+export const adminPlayersService = {
+  list: ({ q, clubId, sort, page }: PlayerFilters) =>
+    api<PlayerList>(
+      `/admin/players?${new URLSearchParams({ ...(q && { q }), ...(clubId && { clubId }), sort, page: String(page) })}`,
+    ),
+  get: (id: string) => api<PlayerDetail>(`/admin/players/${encodeURIComponent(id)}`),
 };
 
 export const adminSystemService = {

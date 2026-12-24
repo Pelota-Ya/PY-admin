@@ -6,11 +6,13 @@ import {
   adminAuthService,
   adminBillingService,
   adminClubsService,
+  adminPlayersService,
   adminStatsService,
   adminSystemService,
   type ClubListFilters,
 } from '@/lib/services/admin.service';
 import type { AdminClubDetail, ClubBilling } from '@/lib/types/admin';
+import type { PlayerFilters } from '@/lib/types/players';
 import type { Device, FunnelPeriod } from '@/lib/types/funnel';
 
 export const useMe = () => useQuery({ queryKey: ['admin', 'me'], queryFn: adminAuthService.me, staleTime: 5 * 60_000 });
@@ -39,6 +41,16 @@ export const useClubs = (filters: ClubListFilters) =>
 
 export const useClub = (id: string) =>
   useQuery({ queryKey: ['admin', 'club', id], queryFn: () => adminClubsService.get(id) });
+
+export const usePlayers = (filters: PlayerFilters) =>
+  useQuery({
+    queryKey: ['admin', 'players', filters],
+    queryFn: () => adminPlayersService.list(filters),
+    placeholderData: keepPreviousData,
+  });
+
+export const usePlayer = (id: string) =>
+  useQuery({ queryKey: ['admin', 'player', id], queryFn: () => adminPlayersService.get(id) });
 
 export const useOverview = () =>
   useQuery({ queryKey: ['admin', 'overview'], queryFn: adminStatsService.overview, refetchInterval: 60_000 });

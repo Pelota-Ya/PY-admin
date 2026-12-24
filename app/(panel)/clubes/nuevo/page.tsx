@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { BackToClubs } from '@/components/clubs/back-to-clubs';
+import { BackToList } from '@/components/common/back-to-list';
 import { ClubFields } from '@/components/clubs/club-fields';
 import { OwnerFields } from '@/components/clubs/owner-fields';
 import { FormError } from '@/components/common/field';
@@ -105,7 +105,7 @@ export default function NewClubPage() {
     // post: si se toca antes de que cargue el JS, la contraseña del dueño no queda en la URL.
     <form method="post" onSubmit={submit} noValidate className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
-        <BackToClubs />
+        <BackToList path="/clubes" label="Clubes" />
         <h1 className="mt-2 text-2xl font-semibold">Nuevo club</h1>
       </header>
 
