@@ -27,12 +27,15 @@ export function MonthBars({
         {months.map((m, i) => (
           <div
             key={m.month}
-            className={cn('flex min-w-0 flex-1 flex-col justify-end', i === last && 'opacity-45')}
+            className={cn('flex min-w-0 flex-1 flex-col justify-end', i === last && 'opacity-45 dark:opacity-60')}
             style={{ height: `${(m.income / max) * 100}%` }}
           >
             {m.income > 0 && (
               <>
-                <span className="min-h-0.5 rounded-t bg-source-manual/40" style={{ flex: m.income - m.webIncome }} />
+                <span
+                  className="min-h-0.5 rounded-t bg-source-manual/40 dark:bg-source-manual/60"
+                  style={{ flex: m.income - m.webIncome }}
+                />
                 <span className="min-h-0.5 bg-source-web" style={{ flex: m.webIncome }} />
               </>
             )}

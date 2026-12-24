@@ -49,7 +49,9 @@ export function ApprovalsAlert() {
                 <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{c.name}</span>
                 <LifecycleBadge lifecycle={c.lifecycle} />
                 {c.needsAttention && (
-                  <Badge className="border-red-200 bg-red-50 text-red-800">Deja vencer reservas</Badge>
+                  <Badge className="border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+                    Deja vencer reservas
+                  </Badge>
                 )}
               </span>
               {lines.map((l) => (
