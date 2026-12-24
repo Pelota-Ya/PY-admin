@@ -25,6 +25,13 @@ export function formatLastActivity(iso: string | null, now: Date = new Date()): 
 /** "vie 11/12 · 21:30" en hora argentina. */
 export const formatDayTime = (iso: string) => format(new TZDate(iso, ARG_TZ), 'EEE d/M · HH:mm', { locale: es });
 
+/** Como formatDayTime, con el año si no es el actual: "sáb 4/9/2025 · 21:00". Para historiales largos. */
+export function formatDayTimeYear(iso: string, now: Date = new Date()): string {
+  const date = new TZDate(iso, ARG_TZ);
+  const sameYear = date.getFullYear() === new TZDate(now, ARG_TZ).getFullYear();
+  return format(date, sameYear ? 'EEE d/M · HH:mm' : 'EEE d/M/yyyy · HH:mm', { locale: es });
+}
+
 export function percentChange(current: number, previous: number): number | null {
   if (previous === 0) return null;
   return Math.round(((current - previous) / previous) * 100);

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { use } from 'react';
 import { PlanSection } from '@/components/billing/plan-section';
-import { BackToClubs } from '@/components/clubs/back-to-clubs';
+import { BackToList } from '@/components/common/back-to-list';
 import { ClubDataSection } from '@/components/clubs/club-data-section';
 import { ClubImagesSection } from '@/components/clubs/club-images-section';
 import { CourtsSection } from '@/components/clubs/courts-section';
@@ -32,7 +32,7 @@ export default function ClubDetailPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="flex flex-col gap-6">
-      <BackToClubs />
+      <BackToList path="/clubes" label="Clubes" />
       <QueryState
         isLoading={club.isLoading || me.isLoading}
         error={club.error ?? me.error}

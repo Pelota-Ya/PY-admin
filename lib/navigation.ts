@@ -9,6 +9,7 @@ import {
   Megaphone,
   ScrollText,
   Settings,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import type { PlatformRole } from '@/lib/types/admin';
@@ -55,6 +56,15 @@ export const NAV: NavModule[] = [
     phase: 'MVP',
     roles: ALL,
     summary: 'En qué paso se van los jugadores antes de reservar.',
+    features: [],
+  },
+  {
+    href: '/jugadores',
+    label: 'Jugadores',
+    icon: Users,
+    phase: 'MVP',
+    roles: ['superadmin', 'support'],
+    summary: 'Quiénes reservan y cuántos turnos sacó cada uno.',
     features: [],
   },
   {
