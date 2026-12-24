@@ -52,7 +52,10 @@ export function WeeklyChart({ weeks }: { weeks: WeeklyBookings[] }) {
               <span className="text-xs font-semibold tabular-nums">{total > 0 ? formatCount(total) : ''}</span>
               {/* La semana en curso, más clara: todavía no terminó y no es una caída. */}
               <span
-                className={cn('flex w-[min(40px,80%)] flex-col-reverse gap-0.5', i === last && 'opacity-45')}
+                className={cn(
+                  'flex w-[min(40px,80%)] flex-col-reverse gap-0.5',
+                  i === last && 'opacity-45 dark:opacity-60',
+                )}
                 style={{ height: `${(total / max) * 80}%` }}
               >
                 {ORIGINS.map(

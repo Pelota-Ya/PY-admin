@@ -25,7 +25,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {children}
       {/* Arriba: en el celular, abajo tapa los botones de guardar. Sin richColors: el verde y el rojo claros no
           pasaban el contraste AA. */}
-      <Toaster position="top-center" />
+      <Toaster position="top-center" theme="system" />
     </QueryClientProvider>
   );
 }

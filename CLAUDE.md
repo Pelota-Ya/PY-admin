@@ -59,6 +59,7 @@ npm run e2e        # Playwright contra la API real (login con 2FA, clubes); skil
 - **Clubes (lista, alta y ficha) es mobile-first** (decidido el 2026-12-03): los clubes se cargan y se manejan desde el celular, en la visita de venta. Campos de `components/common/field.tsx`, áreas táctiles de 44px (`min-h-11`), listas como tarjetas en el celular y tabla desde `md`, guardado por partes y nada que se pierda si se corta la señal. Probar a 375px antes de dar algo por terminado.
 - El resto de los módulos (soporte, auditoría, sistema…) puede pensarse primero para la compu, pero tiene que poder usarse en el celular: navegación en fila horizontal, tablas con scroll propio.
 - Al implementar un módulo planificado: reemplazar su `ModulePlaceholder`, sacar sus `features` de `navigation.ts` y marcar el checkbox en `FUNCIONALIDADES.md`.
+- **Modo oscuro:** sigue el tema del sistema, sin selector (bloque `prefers-color-scheme` de `app/globals.css`). Colores por token; sobre `bg-destructive` va `text-destructive-foreground`, nunca `text-white`. Logo con `components/common/logo.tsx`.
 
 ## Skills de este repo
 

@@ -9,7 +9,7 @@ const STYLE: Record<ClubLifecycle, string> = {
   onboarding: 'border-transparent bg-secondary text-secondary-foreground',
   pilot: 'border-primary bg-transparent text-foreground',
   active: 'border-transparent bg-primary text-primary-foreground',
-  suspended: 'border-transparent bg-destructive text-white',
+  suspended: 'border-transparent bg-destructive text-destructive-foreground',
   churned: 'border-transparent bg-muted text-foreground line-through decoration-foreground/40',
 };
 

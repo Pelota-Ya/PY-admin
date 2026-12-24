@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Eye, EyeOff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -8,6 +7,7 @@ import { BackupCodesStep } from '@/components/auth/backup-codes-step';
 import { SetupStep } from '@/components/auth/setup-step';
 import { VerifyStep } from '@/components/auth/verify-step';
 import { control, Field, FormError } from '@/components/common/field';
+import { Logo } from '@/components/common/logo';
 import { Button } from '@/components/ui/button';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { safeNext } from '@/lib/safe-next';
@@ -91,16 +91,7 @@ export default function LoginPage() {
       <main className="flex min-h-dvh items-center justify-center p-4">
         <div className="flex w-full max-w-sm flex-col gap-4">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
-            <Image
-              src="/brand/logo-claro.svg"
-              alt="Pelota Ya"
-              width={969}
-              height={209}
-              priority
-              unoptimized
-              className="h-8 w-auto"
-            />{' '}
-            <span>Admin</span>
+            <Logo className="h-8" /> <span>Admin</span>
           </h1>
           {step === 'totp' && <VerifyStep onDone={goNext} onExpired={backToPassword} />}
           {step === 'setup' && <SetupStep onCodes={(codes) => setStep({ codes })} onExpired={backToPassword} />}
@@ -120,16 +111,7 @@ export default function LoginPage() {
       <form className="flex w-full max-w-sm flex-col gap-4" method="post" noValidate onSubmit={submit}>
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
-            <Image
-              src="/brand/logo-claro.svg"
-              alt="Pelota Ya"
-              width={969}
-              height={209}
-              priority
-              unoptimized
-              className="h-8 w-auto"
-            />{' '}
-            <span>Admin</span>
+            <Logo className="h-8" /> <span>Admin</span>
           </h1>
           <p className="text-sm text-muted-foreground">Acceso solo para el equipo.</p>
         </div>
