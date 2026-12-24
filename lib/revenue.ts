@@ -44,14 +44,14 @@ export function changeLine(months: MonthRevenue[]) {
   return `${change > 0 ? '+' : '−'}${Math.abs(change)}% contra ${monthName(prev.month)}`;
 }
 
-/** "El plan es el 2% de lo que cobró" (con un decimal si es menos del 1%; si pasa el 100%, que cuesta más), o null. */
+/** "La cuota es el 2% de lo que cobró" (con un decimal si es menos del 1%; si pasa el 100%, que cuesta más), o null. */
 export function planLine(share: number | null) {
   if (share === null) return null;
   const pct = share * 100;
   // Un club que casi no cobró: "el 208%" no se entiende en una visita de venta.
-  if (pct >= 100) return 'El plan cuesta más de lo que cobró';
+  if (pct >= 100) return 'La cuota es más de lo que cobró';
   const text = pct < 1 ? pct.toFixed(1).replace('.', ',') : String(Math.round(pct));
-  return `El plan es el ${text}% de lo que cobró`;
+  return `La cuota es el ${text}% de lo que cobró`;
 }
 
 /** "3 turnos sin precio no suman", o null. */

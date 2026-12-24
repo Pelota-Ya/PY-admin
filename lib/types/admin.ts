@@ -179,11 +179,25 @@ export interface Billing {
   daysLeft: number | null;
 }
 
+/** La cuota del club con los precios que tiene cargados hoy. La calcula la API. */
+export interface ClubFee {
+  monthly: number;
+  semester: number;
+  annual: number;
+  /** Canchas activas, tengan o no horarios. */
+  activeCourts: number;
+  /** Las que pagan, de la más cara a la más barata. `topPrice` = su turno más caro; paga el `percent`% de eso. */
+  courts: { name: string; sportCode: Sport; topPrice: number; percent: number; amount: number }[];
+}
+
 export interface BillingRow extends Billing {
   id: string;
   name: string;
   slug: string;
   lifecycle: ClubLifecycle;
+  fee: ClubFee;
+  /** Lo que nos pagó, por fecha de pago, sin los anulados. */
+  paid: { thisMonth: number; lastMonth: number; total: number };
 }
 
 export interface ClubPayment {
@@ -322,14 +336,13 @@ export interface ClubRevenue {
   lifecycle: ClubLifecycle;
   /** 6 meses, del más viejo al actual. */
   months: MonthRevenue[];
-  /** Precio del plan sobre lo que cobró el último mes completo, de 0 a 1. null sin precio de plan o sin plata ese mes. */
+  /** Su cuota de hoy sobre lo que cobró el último mes completo (1 = 100%). null sin cuota o sin plata ese mes. */
   planShare: number | null;
 }
 
 /** Contrato: GET /admin/billing/revenue (superadmin y sales). */
 export interface RevenueList {
   months: string[];
-  planPrice: number | null;
   total: MonthRevenue[];
   clubs: ClubRevenue[];
 }
