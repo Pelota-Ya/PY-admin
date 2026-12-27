@@ -17,6 +17,7 @@ test.describe('alta de un club', () => {
     await expect(page.getByLabel('Link: pelotaya.com.ar/…')).toHaveValue(slug); // se arma solo con el nombre
     await page.getByLabel('Dirección').fill('Av. Siempreviva 742');
     await page.getByLabel('Localidad').fill('Pueblo E2E');
+    await page.getByLabel('Provincia').selectOption({ label: 'Buenos Aires' });
     await page.getByLabel('Nombre y apellido').fill('Dueño Nuevo');
     await page.getByLabel('Email').fill(`dueno-${suffix}-${Date.now().toString(36)}@e2e.pelotaya.com.ar`);
     await page.getByRole('button', { name: 'Crear club y cargar canchas' }).click();

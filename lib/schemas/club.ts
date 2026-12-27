@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isArPhone, PERSON_NAME, PERSON_NAME_MESSAGE, PHONE_MESSAGE } from '@/lib/input-rules';
+import { PROVINCES, type ProvinceCode } from '@/lib/provinces';
 import type { AdminClubDetail, ClubInput, OwnerInput } from '@/lib/types/admin';
 
 /** "Club Ñandú 5 de Mayo" → "club-nandu-5-de-mayo" */
@@ -75,6 +76,10 @@ export const clubSchema = z.object({
     .refine((s) => !RESERVED_SLUGS.includes(s), 'Ese link está reservado. Elegí otro.'),
   address: text(2, MAX.address, 'Ingresá la dirección.'),
   city: text(2, MAX.city, 'Ingresá la localidad.'),
+  province: z
+    .string()
+    .refine((p) => p in PROVINCES, 'Elegí la provincia.')
+    .transform((p) => p as ProvinceCode),
   phone: z
     .string()
     .trim()
@@ -97,6 +102,7 @@ export const toClubForm = (c?: AdminClubDetail): ClubForm => ({
   slug: c?.slug ?? '',
   address: c?.address ?? '',
   city: c?.city ?? '',
+  province: c?.province ?? '',
   phone: c?.phone ?? '',
   cancellationHours: String(c?.cancellationHours ?? 3),
   notes: c?.notes ?? '',

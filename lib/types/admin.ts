@@ -1,6 +1,7 @@
 // Tipos del contrato con pelota-ya-api para las rutas /admin/**.
 // Espejo de pelota-ya-api/docs/contrato-api.md (sección Admin). Si la API cambia, actualizar acá en el mismo PR.
 
+import type { ProvinceCode } from '@/lib/provinces';
 import type { ClubImages } from './club-images';
 
 export type PlatformRole = 'superadmin' | 'support' | 'sales';
@@ -60,6 +61,8 @@ export interface OnboardingStep {
 
 export interface AdminClubDetail extends AdminClubSummary {
   address: string;
+  /** Null en los clubes de antes de este dato: se carga al editar. */
+  province: ProvinceCode | null;
   phone: string | null;
   timezone: string;
   cancellationHours: number;
@@ -105,6 +108,7 @@ export interface ClubInput {
   slug: string;
   address: string;
   city: string;
+  province: ProvinceCode;
   phone?: string;
   cancellationHours: number;
   notes?: string;
