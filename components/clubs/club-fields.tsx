@@ -1,6 +1,7 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { control, Field } from '@/components/common/field';
 import { type ClubForm, type ClubValues, MAX } from '@/lib/schemas/club';
+import { PROVINCES } from '@/lib/provinces';
 import { cn } from '@/lib/utils';
 import { inputRule } from '@/lib/input-rules';
 
@@ -41,6 +42,18 @@ export function ClubFields({
       </Field>
       <Field label="Localidad" error={errors.city?.message}>
         <input {...register('city')} autoComplete="off" maxLength={MAX.city} className={control} />
+      </Field>
+      <Field label="Provincia" hint="Los jugadores filtran los clubes por provincia." error={errors.province?.message}>
+        <select {...register('province')} className={control}>
+          <option value="" disabled>
+            Elegí la provincia
+          </option>
+          {Object.entries(PROVINCES).map(([code, name]) => (
+            <option key={code} value={code}>
+              {name}
+            </option>
+          ))}
+        </select>
       </Field>
       <Field label="WhatsApp del club (opcional)" hint="Lo ven los jugadores." error={errors.phone?.message}>
         <input

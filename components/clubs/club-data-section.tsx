@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useSaveClub } from '@/hooks/use-admin-data';
 import { clearDraft, editDraftKey, hasDraft, useDraft } from '@/hooks/use-draft';
 import { type ClubForm, clubSchema, type ClubValues, toClubForm, toClubInput } from '@/lib/schemas/club';
+import { PROVINCES } from '@/lib/provinces';
 import { ApiError } from '@/lib/api-client';
 import { CLUB_FIELD } from '@/lib/server-fields';
 import { adminClubsService } from '@/lib/services/admin.service';
@@ -24,6 +25,7 @@ export function ClubDataSection({ club, canEdit }: { club: AdminClubDetail; canE
   }, [canEdit, club.id]);
   const rows: [string, React.ReactNode][] = [
     ['Dirección', `${club.address}, ${club.city}`],
+    ['Provincia', club.province ? PROVINCES[club.province] : 'Sin cargar'],
     ['WhatsApp', club.phone ? <WhatsAppLink key="wa" phone={club.phone} /> : 'Sin cargar'],
     ['Cancelación', `Hasta ${club.cancellationHours} h antes`],
     ['Notas internas', club.notes ?? 'Sin notas'],
