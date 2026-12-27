@@ -79,6 +79,7 @@ describe('clubSchema: topes y links reservados', () => {
     slug: 'club-x',
     address: 'Calle 1',
     city: 'Pueblo',
+    province: 'B',
     phone: '',
     cancellationHours: '3',
     notes: '',
@@ -90,6 +91,10 @@ describe('clubSchema: topes y links reservados', () => {
   });
   it('rechaza los links que usa la web pública', () => {
     expect(first({ slug: 'admin' })).toBe('Ese link está reservado. Elegí otro.');
+  });
+  it('la provincia es obligatoria y de la lista', () => {
+    expect(first({ province: '' })).toBe('Elegí la provincia.');
+    expect(first({ province: 'I' })).toBe('Elegí la provincia.');
   });
   it('más de 72 horas dice el tope', () => {
     expect(first({ cancellationHours: '100' })).toBe('Hasta 72 horas.');
