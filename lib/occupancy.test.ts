@@ -25,6 +25,7 @@ describe('ocupación', () => {
     expect(pointsChange(p(20, 100), p(10, 100))).toBe(10);
     expect(pointsChange(p(5, 100), p(0, 0))).toBeNull();
     expect(changeLabel(10)).toBe('+10 pts contra el período anterior');
+    expect(changeLabel(1)).toBe('+1 pt contra el período anterior');
     expect(changeLabel(-4)).toBe('−4 pts contra el período anterior');
     expect(changeLabel(0)).toBe('Igual que el período anterior');
   });

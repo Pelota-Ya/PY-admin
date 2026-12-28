@@ -25,5 +25,6 @@ export function pointsChange(current: OccupancyPeriod, previous: OccupancyPeriod
 export function changeLabel(points: number | null) {
   if (points === null) return 'Sin período anterior para comparar';
   if (points === 0) return 'Igual que el período anterior';
-  return `${points > 0 ? '+' : '−'}${Math.abs(points)} pts contra el período anterior`;
+  const size = Math.abs(points);
+  return `${points > 0 ? '+' : '−'}${size === 1 ? '1 pt' : `${size} pts`} contra el período anterior`;
 }

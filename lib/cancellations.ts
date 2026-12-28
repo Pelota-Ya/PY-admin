@@ -13,6 +13,7 @@ export function cancelledLine(c: ClubCancellations) {
 export function noShowLine(c: ClubCancellations) {
   if (c.noShows === 0) return 'Ningún faltazo marcado';
   const share = `(${percent(c.noShows, c.noShows + c.played)}%)`;
+  // plural-ok: es plata, nunca vale $ 1
   const money = c.lostIncome ? ` · ${formatPesos(c.lostIncome)} perdidos` : '';
   return `${plural(c.noShows, 'faltazo', 'faltazos')} ${share}${money}`;
 }
