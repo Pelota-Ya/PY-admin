@@ -25,6 +25,7 @@ export const RESERVED_SLUGS = [
   'api',
   'ayuda',
   'buscar',
+  'cuenta',
   'login',
   'mis-turnos',
   'panel',
