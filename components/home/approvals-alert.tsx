@@ -34,6 +34,7 @@ export function ApprovalsAlert() {
         />
         {data?.clubs.length === 0 && (
           <p className="text-muted-foreground">
+            {/* plural-ok: la API siempre mira 30 días */}
             Ningún club tuvo reservas para aprobar en los últimos {data.days} días.
           </p>
         )}
@@ -62,6 +63,7 @@ export function ApprovalsAlert() {
         })}
         {data && data.clubs.length > 0 && (
           <p className="px-2 pt-1 text-xs text-muted-foreground">
+            {/* plural-ok: la API siempre mira 30 días */}
             Últimos {data.days} días. Las que el club rechazó no se cuentan.
           </p>
         )}
