@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Logo } from '@/components/common/logo';
 import { cn } from '@/lib/utils';
 import { useNav } from '@/hooks/use-nav';
 
@@ -12,14 +12,7 @@ export function Sidebar() {
   return (
     <aside className="hidden w-60 shrink-0 flex-col gap-1 border-r bg-sidebar p-3 md:flex">
       <div className="px-2 pb-4 pt-1">
-        <Image
-          src="/brand/logo-claro.svg"
-          alt="Pelota Ya"
-          width={969}
-          height={209}
-          unoptimized
-          className="h-6 w-auto"
-        />
+        <Logo className="h-6" />
         <p className="mt-1 text-xs text-muted-foreground">Admin interno</p>
       </div>
       <nav className="flex flex-col gap-0.5" aria-label="Módulos">

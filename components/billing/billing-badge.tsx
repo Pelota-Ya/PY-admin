@@ -17,7 +17,7 @@ export function BillingBadge({ billing }: { billing: Billing }) {
     <Badge
       className={cn(
         'border',
-        billing.state === 'overdue' && 'border-transparent bg-destructive text-white',
+        billing.state === 'overdue' && 'border-transparent bg-destructive text-destructive-foreground',
         billing.state === 'active' && !soon && 'border-transparent bg-primary text-primary-foreground',
         billing.state === 'trial' && !soon && 'border-primary bg-transparent text-foreground',
         billing.state === 'none' && 'border-dashed border-foreground/40 bg-transparent text-foreground',

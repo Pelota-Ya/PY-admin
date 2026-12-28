@@ -48,7 +48,8 @@ export function RevenueSection() {
                 Por el link
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="size-2.5 rounded-[3px] bg-source-manual/40" />A mano y turnos fijos
+                <span aria-hidden className="size-2.5 rounded-[3px] bg-source-manual/40 dark:bg-source-manual/60" />
+                <span>A mano y turnos fijos</span>
               </li>
             </ul>
             <MonthBars months={total} label="Plata de todos los clubes por mes" />
