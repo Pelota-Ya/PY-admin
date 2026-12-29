@@ -1,6 +1,7 @@
 import {
   Activity,
   Building2,
+  Calculator,
   CreditCard,
   Filter,
   Handshake,
@@ -104,6 +105,15 @@ export const NAV: NavModule[] = [
     phase: 'MVP',
     roles: ['superadmin', 'sales'],
     summary: 'Prueba gratis y pagos de cada club.',
+    features: [],
+  },
+  {
+    href: '/calculadora',
+    label: 'Calculadora',
+    icon: Calculator,
+    phase: 'MVP',
+    roles: ['superadmin', 'sales'],
+    summary: 'Cuánto pagaría por mes un club que pregunta.',
     features: [],
   },
   {

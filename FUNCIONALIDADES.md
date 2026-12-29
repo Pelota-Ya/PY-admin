@@ -100,6 +100,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 - [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).
 - [x] **Plata que pasa por Pelota Ya** (Suscripciones): lo que cobró cada club en piloto o activo por sus turnos jugados en los últimos 6 meses, la parte que entró por el link y cuánto es la cuota sobre lo que cobró el último mes completo. Los faltazos y los turnos sin precio no suman.
 - [x] **Lo que ganamos con cada club** (Suscripciones): canchas, cuota por mes y cómo se calcula (100/60/40/20 % del turno más caro de cada cancha, con los precios de hoy), lo que nos pagó este mes y en total, lo que cobró el club y su vencimiento. Arriba: cobrado este mes, suma de cuotas, vencido sin cobrar y lo que vence en 7 días.
+- [x] **Calculadora** (solo superadmin y sales): cuánto pagaría por mes un club con tantas canchas por deporte y su turno más caro, el precio por 6 meses y por año, con cuántos turnos se paga y el mensaje listo para copiar o mandar por WhatsApp. La cuenta la hace la API con la misma fórmula de la cuota.
 - [ ] Altas, bajas y proyección de ingresos.
 
 ## 9. Ventas · Fase 2

@@ -194,6 +194,15 @@ export interface ClubFee {
   courts: { name: string; sportCode: Sport; topPrice: number; percent: number; amount: number }[];
 }
 
+/** Canchas de un deporte para la calculadora. `topPrice` = su turno más caro. */
+export interface QuoteGroup {
+  sportCode: Sport;
+  count: number;
+  topPrice: number;
+}
+
+export type FeeQuote = Omit<ClubFee, 'courts'>;
+
 /** Lo que hay que cobrarle al club por su próximo mes: la cuota más alta del último mes, o el monto puesto a mano. */
 export interface Charge {
   /** Primer día de ese mes (YYYY-MM-DD). null = sin prueba ni pagos cargados. */
