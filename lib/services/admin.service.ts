@@ -103,6 +103,11 @@ export const adminBillingService = {
   get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
   setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
     api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),
+  /** `periodFrom` es el mes que se está viendo: si ya no es el que se cobra, la API responde CHARGE_PERIOD_CHANGED. */
+  adjustCharge: (id: string, input: { periodFrom: string | null; amount: number; reason: string }) =>
+    api<ClubBilling>(`${club(id)}/charge`, { method: 'PUT', body: JSON.stringify(input) }),
+  resetCharge: (id: string, input: { periodFrom: string | null; reason: string }) =>
+    api<ClubBilling>(`${club(id)}/charge/reset`, { method: 'POST', body: JSON.stringify(input) }),
   addPayment: (id: string, payment: { amount: number; method: PaymentMethod; paidOn: string; note?: string }) =>
     api<ClubBilling>(`${club(id)}/payments`, { method: 'POST', body: JSON.stringify(payment) }),
   voidPayment: (id: string, paymentId: string, reason: string) =>

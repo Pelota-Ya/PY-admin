@@ -28,7 +28,7 @@ describe('aprobaciones', () => {
   });
 
   it('vencidas con su proporción y la plata, y nada si no venció ninguna', () => {
-    expect(expiredLine(club())).toBe('2 vencidas de 5 (40%) · $ 60.000 sin cobrar');
+    expect(expiredLine(club())).toBe('2 vencidas de 5 (40%) · $\u00a060.000 sin cobrar');
     expect(expiredLine(club({ expired: 1, approved: 0, lostIncome: 0 }))).toBe('1 vencida de 1 (100%)');
     expect(expiredLine(club({ expired: 0 }))).toBeNull();
   });

@@ -16,8 +16,10 @@ import type { PaymentMethod } from '@/lib/types/admin';
 const today = () => format(new TZDate(new Date(), ARG_TZ), 'yyyy-MM-dd');
 
 /** Cargar un pago que ya llegó. La API decide qué mes cubre: el primero sin cubrir. */
-export function PaymentForm({ clubId, onDone }: { clubId: string; onDone: () => void }) {
-  const [amount, setAmount] = useState('');
+export function PaymentForm({ clubId, due, onDone }: { clubId: string; due: number; onDone: () => void }) {
+  const [typed, setAmount] = useState<string | null>(null);
+  // Hasta que se escriba otro, el monto a cobrar (también si cambia con el formulario abierto).
+  const amount = typed ?? (due ? due.toLocaleString('es-AR') : '');
   const [method, setMethod] = useState<PaymentMethod>('transfer');
   const [paidOn, setPaidOn] = useState(today);
   const [note, setNote] = useState('');

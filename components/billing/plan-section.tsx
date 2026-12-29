@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { BillingBadge } from '@/components/billing/billing-badge';
+import { ChargeCard } from '@/components/billing/charge-card';
 import { PaymentForm } from '@/components/billing/payment-form';
 import { PaymentsList } from '@/components/billing/payments-list';
 import { TrialForm } from '@/components/billing/trial-form';
@@ -10,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useClubBilling } from '@/hooks/use-admin-data';
 import { billingSummary } from '@/lib/billing';
 
-/** Prueba gratis y pagos del club. Solo superadmin y sales (la API rechaza al resto). */
+/** Lo que hay que cobrar, prueba gratis y pagos del club. Solo superadmin y sales (la API rechaza al resto). */
 export function PlanSection({ clubId }: { clubId: string }) {
   const billing = useClubBilling(clubId);
   const [adding, setAdding] = useState(false);
@@ -30,11 +31,12 @@ export function PlanSection({ clubId }: { clubId: string }) {
               {billingSummary(b)}
             </p>
           </div>
+          <ChargeCard clubId={clubId} billing={b} />
           <TrialForm key={b.trialEndsOn ?? 'none'} clubId={clubId} trialEndsOn={b.trialEndsOn} />
           <div className="flex flex-col gap-3">
             <h3 className="font-medium">Pagos</h3>
             {adding ? (
-              <PaymentForm clubId={clubId} onDone={() => setAdding(false)} />
+              <PaymentForm clubId={clubId} due={b.charge.amount} onDone={() => setAdding(false)} />
             ) : (
               <Button className="h-11" onClick={() => setAdding(true)}>
                 Cargar un pago

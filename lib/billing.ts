@@ -11,7 +11,8 @@ export const METHOD_LABEL: Record<PaymentMethod, string> = {
 export const formatLocalDate = (date: string) => date.split('-').reverse().join('/');
 
 /** 25000 → '$ 25.000'. */
-export const formatPesos = (n: number) => `$ ${n.toLocaleString('es-AR')}`;
+/** Con espacio duro: el $ no queda en otro renglón que el número. */
+export const formatPesos = (n: number) => `$\u00a0${n.toLocaleString('es-AR')}`;
 
 /** El día anterior a periodTo, que no está incluido. */
 export function lastCoveredDay(periodTo: string): string {
@@ -41,7 +42,7 @@ export function billingSummary(b: Billing): string {
 export function parseAmount(text: string): number | string {
   if (text.includes(',')) return 'Sin centavos: el monto va en pesos enteros.';
   const digits = text.replace(/[.$\s]/g, '');
-  if (!/^\d+$/.test(digits)) return 'Ingresá el monto que pagó.';
+  if (!/^\d+$/.test(digits)) return 'Ingresá el monto.';
   if (Number(digits) < 1) return 'El monto tiene que ser mayor a $ 0.';
   if (Number(digits) > 10_000_000) return 'Hasta $ 10.000.000.';
   return Number(digits);

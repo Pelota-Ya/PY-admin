@@ -194,12 +194,24 @@ export interface ClubFee {
   courts: { name: string; sportCode: Sport; topPrice: number; percent: number; amount: number }[];
 }
 
+/** Lo que hay que cobrarle al club por su próximo mes: la cuota más alta del último mes, o el monto puesto a mano. */
+export interface Charge {
+  /** Primer día de ese mes (YYYY-MM-DD). null = sin prueba ni pagos cargados. */
+  periodFrom: string | null;
+  amount: number;
+  calculated: number;
+  /** La cuota anterior de la que sale `calculated` y hasta cuándo rigió. null = la de hoy. */
+  peak: { fee: ClubFee; until: string } | null;
+  adjustment: { amount: number; reason: string } | null;
+}
+
 export interface BillingRow extends Billing {
   id: string;
   name: string;
   slug: string;
   lifecycle: ClubLifecycle;
   fee: ClubFee;
+  charge: Charge;
   /** Lo que nos pagó, por fecha de pago, sin los anulados. */
   paid: { thisMonth: number; lastMonth: number; total: number };
 }
@@ -219,6 +231,8 @@ export interface ClubPayment {
 }
 
 export interface ClubBilling extends Billing {
+  fee: ClubFee;
+  charge: Charge;
   payments: ClubPayment[];
 }
 

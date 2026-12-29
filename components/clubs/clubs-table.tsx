@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { formatPesos } from '@/lib/billing';
+import { amountDue } from '@/lib/charge';
 import { formatLastActivity, SPORT_LABEL, plural } from '@/lib/format';
-import type { AdminClubSummary } from '@/lib/types/admin';
+import type { AdminClubSummary, BillingRow } from '@/lib/types/admin';
 import { cn } from '@/lib/utils';
 
 /** Algún dueño no eligió su contraseña: todavía no puede entrar a su panel. */
@@ -13,8 +15,18 @@ const Incomplete = ({ club }: { club: AdminClubSummary }) =>
 
 const sports = (c: AdminClubSummary) => c.sports.map((s) => SPORT_LABEL[s]).join(', ') || 'Sin canchas';
 
+/** Los cobros de todos los clubes; `rows` llega aparte de la lista. Sin esto (soporte), no se muestra plata. */
+export type ClubsBilling = { rows?: BillingRow[] };
+
+/** "$ 76.000", "—" si no hay nada que cobrar, o "…" mientras no llegó. */
+function due({ rows }: ClubsBilling, clubId: string) {
+  if (!rows) return '…';
+  const amount = amountDue(rows.find((r) => r.id === clubId));
+  return amount === null ? '—' : formatPesos(amount);
+}
+
 /** En el celular, una tarjeta por club que se toca entera. Desde md, la tabla completa. */
-export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
+export function ClubsTable({ clubs, billing }: { clubs: AdminClubSummary[]; billing?: ClubsBilling }) {
   if (clubs.length === 0) return <p className="py-8 text-sm text-muted-foreground">No hay clubes con esos filtros.</p>;
   return (
     <>
@@ -37,6 +49,11 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
                     panel: {formatLastActivity(c.lastPanelActivityAt)}
                   </span>
                 </p>
+                {billing && (
+                  <p className="text-sm tabular-nums">
+                    A cobrar: <span className="font-medium">{due(billing, c.id)}</span>
+                  </p>
+                )}
               </div>
               <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
@@ -51,6 +68,7 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
               <TableHead>Club</TableHead>
               <TableHead>Estado</TableHead>
               <TableHead>Deportes</TableHead>
+              {billing && <TableHead className="text-right">A cobrar</TableHead>}
               <TableHead className="text-right">Reservas 7 d</TableHead>
               <TableHead className="text-right">Online 30 d</TableHead>
               <TableHead>Último uso del panel</TableHead>
@@ -59,7 +77,7 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
           <TableBody>
             {clubs.map((c) => (
               <TableRow key={c.id}>
-                <TableCell>
+                <TableCell className="min-w-44 whitespace-normal">
                   <Link href={`/clubes/${c.id}`} className="font-medium hover:underline">
                     {c.name}
                   </Link>
@@ -73,7 +91,8 @@ export function ClubsTable({ clubs }: { clubs: AdminClubSummary[] }) {
                     <Incomplete club={c} />
                   </span>
                 </TableCell>
-                <TableCell className="text-sm">{sports(c)}</TableCell>
+                <TableCell className="min-w-28 text-sm whitespace-normal">{sports(c)}</TableCell>
+                {billing && <TableCell className="text-right font-medium tabular-nums">{due(billing, c.id)}</TableCell>}
                 <TableCell className="text-right tabular-nums">{c.bookingsLast7d}</TableCell>
                 <TableCell className="text-right tabular-nums">{c.onlineShare30d}%</TableCell>
                 <TableCell className={c.atRisk ? 'font-medium text-destructive' : 'text-muted-foreground'}>
