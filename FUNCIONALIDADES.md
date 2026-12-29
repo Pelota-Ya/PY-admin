@@ -94,6 +94,7 @@ Lo que más se va a usar en el día a día con los pilotos.
 - [ ] Planes: nombre, precio mensual, límite de canchas y qué funciones incluye.
 - [x] Período de prueba y fecha de fin del piloto (ficha del club → Plan). El aviso 7 días antes lo ve el club en "Mi plan" del panel.
 - [x] Registrar y anular pagos manuales (transferencia, Mercado Pago o efectivo) con auditoría. Pantalla Suscripciones: todos los clubes, los que vencen antes primero.
+- [x] **A cobrar** (lista de clubes, ficha → Plan y Suscripciones; solo superadmin y sales): la cuota más alta del último mes, así borrar una cancha o bajar un precio antes de pagar recién baja la cuota del mes siguiente. Se puede cambiar el monto de un mes, con motivo y auditoría, y volver al calculado.
 - [ ] Cobro automático con Checkout Pro / suscripciones de Mercado Pago.
 - [ ] Clubes con pago vencido: recordatorio, días de gracia y suspensión automática con aviso.
 - [ ] **Facturación electrónica con ARCA** (ya resuelta en Juanita Deco: reutilizar ese conocimiento).

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BillingBadge } from '@/components/billing/billing-badge';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
 import { billingSummary, formatPesos } from '@/lib/billing';
+import { amountDue } from '@/lib/charge';
 import { clubIncome, courtsLine } from '@/lib/earnings';
 import { monthName, planLine } from '@/lib/revenue';
 import type { BillingRow, RevenueList } from '@/lib/types/admin';
@@ -20,6 +21,7 @@ function Item({ label, value }: { label: string; value: string }) {
 /** Un club en el celular: los mismos datos que la fila de la tabla. */
 export function BillingCard({ row, revenue }: { row: BillingRow; revenue?: RevenueList }) {
   const club = clubIncome(revenue, row.id);
+  const due = amountDue(row);
   const share = club && planLine(club.planShare);
   return (
     <li className="flex flex-col gap-2 rounded-lg border p-4 text-sm">
@@ -34,6 +36,7 @@ export function BillingCard({ row, revenue }: { row: BillingRow; revenue?: Reven
       <p className="text-muted-foreground tabular-nums">{billingSummary(row)}</p>
       <dl className="flex flex-col gap-1.5 tabular-nums">
         <Item label="Cuota por mes" value={row.fee.monthly ? formatPesos(row.fee.monthly) : '—'} />
+        {due !== null && due !== row.fee.monthly && <Item label="A cobrar" value={formatPesos(due)} />}
         <Item label="Nos pagó este mes" value={formatPesos(row.paid.thisMonth)} />
         <Item label="Nos pagó en total" value={formatPesos(row.paid.total)} />
         {club && <Item label={`Cobró el club en ${monthName(club.month)}`} value={formatPesos(club.income)} />}

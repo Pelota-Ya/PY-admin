@@ -37,7 +37,7 @@ describe('fechas y plata', () => {
     expect(formatLocalDate('2026-03-01')).toBe('01/03/2026'));
   it('el último día cubierto es el anterior a periodTo, también al cambiar de mes', () =>
     expect(lastCoveredDay('2026-03-01')).toBe('2026-02-28'));
-  it('pesos con punto de miles', () => expect(formatPesos(25000)).toBe('$ 25.000'));
+  it('pesos con punto de miles', () => expect(formatPesos(25000)).toBe('$\u00a025.000'));
 });
 
 describe('parseAmount', () => {
@@ -46,7 +46,7 @@ describe('parseAmount', () => {
     ['$ 25000', 25000],
     ['25000,50', 'Sin centavos: el monto va en pesos enteros.'],
     ['0', 'El monto tiene que ser mayor a $ 0.'],
-    ['', 'Ingresá el monto que pagó.'],
+    ['', 'Ingresá el monto.'],
     ['10.000.001', 'Hasta $ 10.000.000.'],
   ])('%s', (text, expected) => expect(parseAmount(text)).toBe(expected));
 });

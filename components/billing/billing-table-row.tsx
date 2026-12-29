@@ -7,6 +7,7 @@ import { BillingBadge } from '@/components/billing/billing-badge';
 import { LifecycleBadge } from '@/components/common/lifecycle-badge';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { billingSummary, formatPesos } from '@/lib/billing';
+import { amountDue } from '@/lib/charge';
 import { clubIncome, courtsLine } from '@/lib/earnings';
 import { monthName, planLine } from '@/lib/revenue';
 import type { BillingRow, RevenueList } from '@/lib/types/admin';
@@ -21,6 +22,7 @@ const Sub = ({ children }: { children: React.ReactNode }) => (
 export function BillingTableRow({ row, revenue }: { row: BillingRow; revenue?: RevenueList }) {
   const [open, setOpen] = useState(false);
   const club = clubIncome(revenue, row.id);
+  const due = amountDue(row);
   const detailId = `cuota-${row.id}`;
   return (
     <>
@@ -49,6 +51,7 @@ export function BillingTableRow({ row, revenue }: { row: BillingRow; revenue?: R
         </TableCell>
         <TableCell className="text-right font-medium tabular-nums">
           {row.fee.monthly ? formatPesos(row.fee.monthly) : '—'}
+          {due !== null && due !== row.fee.monthly && <Sub>A cobrar: {formatPesos(due)}</Sub>}
         </TableCell>
         <TableCell className="text-right tabular-nums">
           {formatPesos(row.paid.thisMonth)} este mes
