@@ -29,7 +29,7 @@ describe('cancelaciones y faltazos', () => {
     expect(cancelledLine(club())).toBe('8 de 40 turnos cancelados (20%)');
     expect(cancelledLine(club({ cancelled: 1, taken: 1 }))).toBe('1 de 1 turno cancelado (100%)');
     expect(cancelledLine(club({ cancelled: 0 }))).toBe('Ninguna cancelación en 40 turnos');
-    expect(noShowLine(club())).toBe('3 faltazos (10%) · $ 90.000 perdidos');
+    expect(noShowLine(club())).toBe('3 faltazos (10%) · $\u00a090.000 perdidos');
     expect(noShowLine(club({ noShows: 1, played: 0, lostIncome: 0 }))).toBe('1 faltazo (100%)');
     expect(noShowLine(club({ noShows: 0 }))).toBe('Ningún faltazo marcado');
   });

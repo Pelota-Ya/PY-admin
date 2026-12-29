@@ -16,7 +16,7 @@ describe('plata que pasa por Pelota Ya', () => {
   });
 
   it('plata del mes con la parte del link', () => {
-    expect(incomeLine(m('2026-11', 1_250_000, 500_000))).toBe('$ 1.250.000 en noviembre · 40% por el link');
+    expect(incomeLine(m('2026-11', 1_250_000, 500_000))).toBe('$\u00a01.250.000 en noviembre · 40% por el link');
     expect(incomeLine(m('2026-11', 0))).toBe('Sin turnos jugados con precio en noviembre');
   });
 

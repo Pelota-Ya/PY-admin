@@ -16,6 +16,14 @@ const fee = (monthly: number, activeCourts = 1, paying = activeCourts): ClubFee 
   })),
 });
 
+const charge = (amount: number) => ({
+  periodFrom: '2027-01-21',
+  amount,
+  calculated: amount,
+  peak: null,
+  adjustment: null,
+});
+
 const row = (over: Partial<BillingRow>): BillingRow => ({
   id: 'a',
   name: 'Club',
@@ -26,16 +34,17 @@ const row = (over: Partial<BillingRow>): BillingRow => ({
   dueOn: '2027-01-20',
   daysLeft: 28,
   fee: fee(10_000),
+  charge: charge(10_000),
   paid: { thisMonth: 0, lastMonth: 0, total: 0 },
   ...over,
 });
 
 describe('resumen de lo que ganamos', () => {
-  it('suma cuotas, pagos y lo que falta cobrar', () => {
+  it('suma cuotas de hoy, pagos y lo que falta cobrar (el monto a cobrar, no la cuota de hoy)', () => {
     const s = earningsSummary([
       row({ paid: { thisMonth: 9_000, lastMonth: 8_000, total: 17_000 } }),
-      row({ lifecycle: 'pilot', state: 'trial', daysLeft: 5, fee: fee(20_000) }),
-      row({ lifecycle: 'suspended', state: 'overdue', daysLeft: -3, fee: fee(40_000) }),
+      row({ lifecycle: 'pilot', state: 'trial', daysLeft: 5, fee: fee(20_000), charge: charge(25_000) }),
+      row({ lifecycle: 'suspended', state: 'overdue', daysLeft: -3, fee: fee(40_000), charge: charge(50_000) }),
       row({ lifecycle: 'churned', state: 'overdue', daysLeft: -90, fee: fee(80_000) }),
       row({ lifecycle: 'lead', state: 'none', dueOn: null, daysLeft: null, fee: fee(0, 0) }),
     ]);
@@ -46,9 +55,9 @@ describe('resumen de lo que ganamos', () => {
       monthlyFees: 30_000,
       trials: 1,
       overdue: 1,
-      overdueFees: 40_000,
+      overdueFees: 50_000,
       dueSoon: 1,
-      dueSoonFees: 20_000,
+      dueSoonFees: 25_000,
     });
   });
 });
@@ -73,5 +82,5 @@ describe('fila de un club', () => {
     expect(clubIncome(undefined, 'a')).toBeNull();
   });
 
-  it('la parte de una cancha, sin centavos', () => expect(formatPart(14_400.4)).toBe('$ 14.400'));
+  it('la parte de una cancha, sin centavos', () => expect(formatPart(14_400.4)).toBe('$\u00a014.400'));
 });

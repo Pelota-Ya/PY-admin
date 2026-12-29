@@ -9,7 +9,7 @@ import { QueryState } from '@/components/common/query-state';
 import { ClubsTableSkeleton } from '@/components/common/skeletons';
 import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useClubs, useDebouncedValue } from '@/hooks/use-admin-data';
+import { useBillingOverview, useClubs, useDebouncedValue, useMe } from '@/hooks/use-admin-data';
 import { LIFECYCLE_LABEL, plural } from '@/lib/format';
 import { rememberList } from '@/lib/last-list';
 import type { ClubLifecycle } from '@/lib/types/admin';
@@ -71,6 +71,9 @@ function ClubsList() {
     go({ q: value, estado: lifecycle });
   };
   const clubs = useClubs({ q: debouncedQ, lifecycle, page });
+  const role = useMe().data?.platformRole;
+  const canBill = role === 'superadmin' || role === 'sales';
+  const billing = useBillingOverview(canBill);
   const searching = q !== debouncedQ;
   const d = clubs.data;
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
@@ -142,7 +145,13 @@ function ClubsList() {
       />
       {d && (
         <div className={cn('flex flex-col gap-4', clubs.isPlaceholderData && 'opacity-60')}>
-          <ClubsTable clubs={d.items} />
+          {billing.error && !billing.data && (
+            <QueryState isLoading={false} error={billing.error} onRetry={() => billing.refetch()} />
+          )}
+          <ClubsTable
+            clubs={d.items}
+            billing={canBill && (billing.data || !billing.error) ? { rows: billing.data } : undefined}
+          />
           <Pagination page={page} pages={pages} disabled={searching} onChange={setPage} />
         </div>
       )}

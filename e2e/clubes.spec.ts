@@ -20,4 +20,19 @@ test.describe('clubes', () => {
     await page.getByRole('button', { name: /^Generar link para / }).click();
     await expect(page.getByRole('status').filter({ hasText: /^Link listo para / })).toBeVisible();
   });
+
+  test('cambia lo que se le cobra al club y vuelve al monto calculado', async ({ page }) => {
+    await page.goto(`/clubes/${seed().club.id}`);
+    await page.getByRole('button', { name: 'Cambiar monto' }).click();
+    await page.getByLabel('Monto nuevo').fill('12.345');
+    await page.getByLabel('Motivo').fill('Precio mal cargado');
+    await page.getByRole('button', { name: 'Cobrar $ 12.345 ese mes' }).click();
+    await expect(page.getByText('Ajustado a mano')).toBeVisible();
+    await expect(page.getByText('Motivo: Precio mal cargado')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Volver al calculado' }).click();
+    await page.getByLabel('Motivo').fill('Ya lo corrigieron');
+    await page.getByRole('button', { name: /^Cobrar .* ese mes$/ }).click();
+    await expect(page.getByText('Ajustado a mano')).toBeHidden();
+  });
 });

@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
+import { ApiError } from '@/lib/api-client';
 import {
   adminAuthService,
   adminBillingService,
@@ -26,6 +27,8 @@ export function useSaveClub<T>(save: (input: T) => Promise<AdminClubDetail>, onS
       qc.setQueryData(['admin', 'club', club.id], club);
       void qc.invalidateQueries({ queryKey: ['admin', 'clubs'] });
       void qc.invalidateQueries({ queryKey: ['admin', 'overview'] });
+      // Cambiar una cancha cambia la cuota.
+      void qc.invalidateQueries({ queryKey: ['admin', 'billing'] });
       onSaved(club);
     },
   });
@@ -102,8 +105,9 @@ export const useClubFunnel = (id: string, period: FunnelPeriod, device?: Device)
     placeholderData: keepPreviousData,
   });
 
-export const useBillingOverview = () =>
-  useQuery({ queryKey: ['admin', 'billing'], queryFn: adminBillingService.overview });
+/** `enabled`: soporte no ve cobros y la API le responde 403. */
+export const useBillingOverview = (enabled = true) =>
+  useQuery({ queryKey: ['admin', 'billing'], queryFn: adminBillingService.overview, enabled });
 
 export const useRevenue = () =>
   useQuery({ queryKey: ['admin', 'billing', 'revenue'], queryFn: adminBillingService.revenue });
@@ -122,6 +126,11 @@ export function useSaveBilling<T>(id: string, save: (input: T) => Promise<ClubBi
       void qc.invalidateQueries({ queryKey: ['admin', 'billing'], exact: true });
       qc.setQueryData(['admin', 'billing', id], billing);
       onSaved();
+    },
+    // Otra persona cargó un pago mientras tanto: se trae el mes que ahora toca cobrar.
+    onError: (e) => {
+      if (e instanceof ApiError && e.code === 'CHARGE_PERIOD_CHANGED')
+        void qc.invalidateQueries({ queryKey: ['admin', 'billing', id] });
     },
     onSettled: () => {
       busy.current = false;

@@ -4,7 +4,7 @@ import { lastFull } from '@/lib/revenue';
 import type { BillingRow, ClubFee, RevenueList } from '@/lib/types/admin';
 
 const sum = (rows: BillingRow[], value: (r: BillingRow) => number) => rows.reduce((acc, r) => acc + value(r), 0);
-const fee = (r: BillingRow) => r.fee.monthly;
+const due = (r: BillingRow) => r.charge.amount;
 
 /** Los números de arriba de Suscripciones. */
 export function earningsSummary(rows: BillingRow[]) {
@@ -17,12 +17,12 @@ export function earningsSummary(rows: BillingRow[]) {
     paidThisMonth: sum(rows, (r) => r.paid.thisMonth),
     paidLastMonth: sum(rows, (r) => r.paid.lastMonth),
     billable: billable.length,
-    monthlyFees: sum(billable, fee),
+    monthlyFees: sum(billable, (r) => r.fee.monthly),
     trials: billable.filter((r) => r.state === 'trial').length,
     overdue: overdue.length,
-    overdueFees: sum(overdue, fee),
+    overdueFees: sum(overdue, due),
     dueSoon: dueSoon.length,
-    dueSoonFees: sum(dueSoon, fee),
+    dueSoonFees: sum(dueSoon, due),
   };
 }
 
