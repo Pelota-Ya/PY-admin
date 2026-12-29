@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   // El workspace de arriba tiene su propio package-lock.json: la raíz de esta app es esta carpeta.
   outputFileTracingRoot: __dirname,
+  // La imagen de Docker lleva solo lo que hace falta para correr.
+  output: 'standalone',
   async headers() {
     return [
       {
