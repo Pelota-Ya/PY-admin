@@ -15,6 +15,8 @@ import type {
   AdminClubSummary,
   BillingRow,
   ClubBilling,
+  FeeQuote,
+  QuoteGroup,
   PaymentMethod,
   ClubLifecycle,
   Paginated,
@@ -100,6 +102,12 @@ export const adminStatsService = {
 export const adminBillingService = {
   overview: () => api<BillingRow[]>('/admin/billing'),
   revenue: () => api<RevenueList>('/admin/billing/revenue'),
+  /** Solo calcula, no guarda nada. */
+  quote: (groups: QuoteGroup[]) =>
+    api<FeeQuote>('/admin/billing/quote', {
+      method: 'POST',
+      body: JSON.stringify({ groups: groups.map(({ count, topPrice }) => ({ count, topPrice })) }),
+    }),
   get: (id: string) => api<ClubBilling>(`${club(id)}/billing`),
   setTrial: (id: string, trialEndsOn: string | null, reason: string) =>
     api<ClubBilling>(`${club(id)}/trial`, { method: 'PATCH', body: JSON.stringify({ trialEndsOn, reason }) }),

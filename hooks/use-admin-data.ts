@@ -12,7 +12,7 @@ import {
   adminSystemService,
   type ClubListFilters,
 } from '@/lib/services/admin.service';
-import type { AdminClubDetail, ClubBilling } from '@/lib/types/admin';
+import type { AdminClubDetail, ClubBilling, QuoteGroup } from '@/lib/types/admin';
 import type { PlayerFilters } from '@/lib/types/players';
 import type { Device, FunnelPeriod } from '@/lib/types/funnel';
 
@@ -111,6 +111,17 @@ export const useBillingOverview = (enabled = true) =>
 
 export const useRevenue = () =>
   useQuery({ queryKey: ['admin', 'billing', 'revenue'], queryFn: adminBillingService.revenue });
+
+/** Mantiene la cuota anterior mientras llega la nueva (`isPlaceholderData`); por eso trae las canchas de las que salió. */
+export const useQuote = (groups: QuoteGroup[]) =>
+  useQuery({
+    queryKey: ['admin', 'quote', groups],
+    queryFn: async () => ({ groups, fee: await adminBillingService.quote(groups) }),
+    enabled: groups.length > 0,
+    // Las mismas canchas dan siempre la misma cuota: volver de WhatsApp sin señal no la borra.
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  });
 
 export const useClubBilling = (id: string) =>
   useQuery({ queryKey: ['admin', 'billing', id], queryFn: () => adminBillingService.get(id) });
