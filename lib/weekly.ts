@@ -36,8 +36,10 @@ export function lastWeekSummary(weeks: WeeklyBookings[]) {
     week: last.week,
     total,
     webShare: percent(last.web, total),
-    /** % contra el promedio de las anteriores; `null` si antes no hubo turnos. */
-    change: percentChange(total, average),
+    /** % contra el promedio de las anteriores; `null` si antes hubo menos de uno por semana (daría "+3650%"). */
+    change: average < 1 ? null : percentChange(total, average),
+    /** Antes no hubo ningún turno (con `change` en null, puede haber habido alguno suelto). */
+    noneBefore: average === 0,
     average: Math.round(average),
     few: total < FEW_BOOKINGS,
   };

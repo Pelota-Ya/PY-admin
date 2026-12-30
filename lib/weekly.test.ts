@@ -11,6 +11,7 @@ describe('tendencia semanal', () => {
       total: 60,
       webShare: 50,
       change: 100, // promedio 30
+      noneBefore: false,
       average: 30,
       few: false,
     });
@@ -18,7 +19,16 @@ describe('tendencia semanal', () => {
 
   it('sin turnos antes no hay comparación; con pocos, lo avisa', () => {
     const s = lastWeekSummary([w('2026-11-30', 0), w('2026-12-07', 3, 1), w('2026-12-14', 0)]);
-    expect(s).toMatchObject({ total: 4, webShare: 75, change: null, few: true });
+    expect(s).toMatchObject({ total: 4, webShare: 75, change: null, noneBefore: true, few: true });
+  });
+
+  it('con menos de un turno por semana antes, no muestra un porcentaje disparatado', () => {
+    const before = [w('2026-11-16', 1), w('2026-11-23', 0), w('2026-11-30', 0)];
+    const s = lastWeekSummary([...before, w('2026-12-07', 12), w('2026-12-14', 0)]);
+    expect(s).toMatchObject({ change: null, noneBefore: false });
+    // Con uno por semana ya se compara.
+    const one = lastWeekSummary([w('2026-11-30', 1), w('2026-12-07', 2), w('2026-12-14', 0)]);
+    expect(one).toMatchObject({ change: 100 });
   });
 
   it('nombra cada origen con su cantidad', () => {
