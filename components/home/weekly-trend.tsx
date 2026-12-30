@@ -73,7 +73,7 @@ function Summary({ weeks }: { weeks: WeeklyBookings[] }) {
   if (!s) return null;
   const change =
     s.change === null
-      ? 'Las semanas anteriores no tuvieron turnos: todavía no hay con qué comparar.'
+      ? `Las semanas anteriores ${s.noneBefore ? 'no' : 'casi no'} tuvieron turnos: todavía no hay con qué comparar.`
       : s.change === 0
         ? `Igual que el promedio de las semanas anteriores (${formatCount(s.average)}).`
         : `${s.change > 0 ? '+' : ''}${s.change}% contra el promedio de las semanas anteriores (${formatCount(s.average)}).`;

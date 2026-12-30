@@ -33,6 +33,22 @@ test('muestra los turnos por semana, y cambia al elegir un club', async ({ page 
   await expect(card.getByText('Con pocos turnos, la diferencia se mueve mucho.', { exact: false })).toBeVisible();
 });
 
+test('en un celular chico la página no se arrastra de costado, y con casi nada antes no inventa un porcentaje', async ({
+  page,
+}) => {
+  const weeks = weeksWith([12, 6, 2]).map((w, i) => (i < 10 ? { ...w, web: i === 0 ? 1 : 0, manual: 0 } : w));
+  await page.route('**/admin/stats/weekly*', (route) => route.fulfill({ json: { club: null, weeks } }));
+  await page.goto('/');
+  const card = page.locator('[data-slot="card"]', { hasText: 'Turnos por semana' });
+  await expect(card.getByText('Las semanas anteriores casi no tuvieron turnos', { exact: false })).toBeVisible();
+  await expect(card.getByText('%', { exact: false }).filter({ hasText: 'contra el promedio' })).toHaveCount(0);
+  await expect(card.getByRole('table')).toContainText('Semana del 7/12');
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
 test('sin turnos en las 12 semanas lo dice, y si falla se puede reintentar', async ({ page }) => {
   const api = '**/admin/stats/weekly*';
   await page.route(api, (route) => route.abort());

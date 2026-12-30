@@ -88,31 +88,34 @@ export function WeeklyChart({ weeks }: { weeks: WeeklyBookings[] }) {
         {picked === null ? 'Tocá una semana para ver el detalle.' : detail(weeks[picked], picked === last)}
       </p>
 
-      <table className="sr-only">
-        <caption>Turnos jugados por semana y por origen</caption>
-        <thead>
-          <tr>
-            <th scope="col">Semana</th>
-            {ORIGINS.map((o) => (
-              <th key={o} scope="col">
-                {ORIGIN_LABEL[o]}
-              </th>
-            ))}
-            <th scope="col">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map((w, i) => (
-            <tr key={w.week}>
-              <th scope="row">{`${weekLabel(w.week, i === last)}${i === last ? ' (en curso)' : ''}`}</th>
+      {/* sr-only va en la caja y no en la tabla: una tabla no se achica a 1 px y ensanchaba la página en el celular. */}
+      <div className="sr-only">
+        <table>
+          <caption>Turnos jugados por semana y por origen</caption>
+          <thead>
+            <tr>
+              <th scope="col">Semana</th>
               {ORIGINS.map((o) => (
-                <td key={o}>{w[o]}</td>
+                <th key={o} scope="col">
+                  {ORIGIN_LABEL[o]}
+                </th>
               ))}
-              <td>{totalOf(w)}</td>
+              <th scope="col">Total</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {weeks.map((w, i) => (
+              <tr key={w.week}>
+                <th scope="row">{`${weekLabel(w.week, i === last)}${i === last ? ' (en curso)' : ''}`}</th>
+                {ORIGINS.map((o) => (
+                  <td key={o}>{w[o]}</td>
+                ))}
+                <td>{totalOf(w)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
